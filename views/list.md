@@ -38,4 +38,7 @@ class TeamList(AdminListView):
     template_name = 'admin/team/team/team_list.html'
 ```
 
-The `columns` tuple specify which field we want to display in each table column. The first item is the field **display name** and the second item if the **attribute name**.
+- `columns`: a tuple specifying which field we want to display in each table column. The first item is the field **display name** and the second item if the **attribute name**.
+- `model`: the model we want to display in the list
+- `permission_required`: the permission required by the logged in user to access the list
+- `template_name`: the custom (project level) template required to display the list

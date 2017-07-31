@@ -3,10 +3,10 @@
 When creating a new model list view in a project, the view file must organised in the following fashion:
 
 ```
-app/
+<app>/
   views/
     admin/
-      model.py
+      <model>.py
 ```
 
 So for example, if we have a `Task` model inside the `Schedule` app, then the hierarchy will be as follows:

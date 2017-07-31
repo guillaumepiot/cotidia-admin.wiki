@@ -22,3 +22,18 @@ schedule/
 
 We inherit from `AdminListView` in `cotidia.admin.views` to create our view. `AdminListView` already does the authentication work and also set some generic context data. Reference [AdminListView](
 https://code.cotidia.com/cotidia/admin/blob/master/cotidia/admin/views/generic.py#L6)
+
+```python
+from cotidia.admin.views import AdminListView
+
+
+class TeamList(AdminListView):
+    columns = (
+        ('Name', 'name'),
+        ('Date Created', 'created_at'),
+        ('Active', 'active'),
+    )
+    model = Team
+    permission_required = 'team.change_team'
+    template_name = 'admin/team/team/team_list.html'
+```

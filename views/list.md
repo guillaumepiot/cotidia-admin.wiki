@@ -37,3 +37,5 @@ class TeamList(AdminListView):
     permission_required = 'team.change_team'
     template_name = 'admin/team/team/team_list.html'
 ```
+
+The `columns` tuple specify which field we want to display in each table column. The first item is the field **display name** and the second item if the **attribute name**.

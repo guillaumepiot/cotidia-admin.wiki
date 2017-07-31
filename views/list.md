@@ -21,4 +21,4 @@ schedule/
 ## Create the view class
 
 We inherit from `AdminListView` in `cotidia.admin.views` to create our view. `AdminListView` already does the authentication work and also set some generic context data. Reference [AdminListView](
-/cotidia/admin/blob/master/cotidia/admin/views/generic.py#L6)
+https://code.cotidia.com/cotidia/admin/blob/master/cotidia/admin/views/generic.py#L6)

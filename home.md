@@ -2,4 +2,4 @@
 
 ## Creating views
 
-- (List view](views/list)
+- [List view](views/list)

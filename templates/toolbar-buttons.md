@@ -45,7 +45,7 @@ Attributes:
 ```html
 {% load admin_tags %}
 {% block toolbar %}
-    {% toolbar_custom_button "/admin" "Download CSV" "" %}
+    {% toolbar_custom_button "/admin" "Download CSV" %}
     {% toolbar_custom_button "/admin" "Import CSV" "team.add_team" "plus" %}
     {% toolbar_custom_button "/admin" "Delete all" "" "trash" "delete" %}
 {% endblock toolbar %}

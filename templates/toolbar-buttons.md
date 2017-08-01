@@ -38,7 +38,7 @@ Attributes:
 
 - `url` *required*: the url to link to
 - `text` *required*: the text to display in the button
-- `permission` *required*: the permission required to see the button. E.g. `app.add_modelname`. Leave blank `""` if no permission is required.
+- `permission` *optional*: the permission required to see the button. E.g. `app.add_modelname`. Leave blank `""` if no permission is required.
 - `icon` *optional*: the Font Awesome icon classname. For example, use `plus` for class "fa-plus"
 - `classname` *optional*: the Sixteen button classname. For example, use `delete` for class "btn--delete"
 

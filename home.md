@@ -7,3 +7,7 @@ The UI is using Sixteen for styling, although a dedicate set of styles is create
 ## Creating views
 
 - [List view](views/list)
+
+## Templates
+
+- [Toolbar buttons](templates/toolbar-buttons)

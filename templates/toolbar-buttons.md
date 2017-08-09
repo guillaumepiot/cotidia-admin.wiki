@@ -2,7 +2,7 @@
 
 A set of template tags to render toolbar buttons.
 
-> You will need to import `admin_tags` first to make the toolbar button tags available in the context.
+> You will need to import `admin_toolbar_tags` first to make the toolbar button tags available in the context.
 
 ```
 {% load admin_tags %}
@@ -43,7 +43,7 @@ Attributes:
 - `classname` *optional*: the Sixteen button classname. For example, use `delete` for class "btn--delete"
 
 ```html
-{% load admin_tags %}
+{% load admin_toolbar_tags %}
 {% block toolbar %}
     {% toolbar_custom_button "/admin" "Download CSV" %}
     {% toolbar_custom_button "/admin" "Import CSV" "team.add_team" "plus" %}

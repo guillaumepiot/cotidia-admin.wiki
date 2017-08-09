@@ -66,8 +66,8 @@ def admin_menu(context):
 
 Each menu item accept the following attributes:
 
-*  `text`: the text display in the menu (required).
-*  `url`: the menu link to (required if no sub items).
+*  `text`: the text display in the menu **(required)**.
+*  `url`: the menu link to **(required if no sub items)**.
 *  `icon`: the icon to display on the left of the text, must be a Font Awesome type, for example for "fa-plus", add "plus".
 *  `permissions`: a list of Django permissions to check if the user can see the link, leave an empty list `[]` if no permissions are required.
 *  `align_right`: if `True` then the menu item will be floated to the right hand side.

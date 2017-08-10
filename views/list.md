@@ -62,3 +62,31 @@ class TeamList(AdminListView):
     permission_required = 'team.change_team'
     template_name = 'admin/team/team/team_list.html'
 ```
+
+## Custom column templates
+
+If you wish to render a column value using a custom template, you can create a template with the following format:
+
+`admin/<app_label>/<model_name>/columns/<column_name>.html`
+
+For example, for the `status` attribute of the `Page` model in the `CMS` app, the file path should be:
+
+`admin/cms/page/columns/status.html`
+
+The template should **only** output the value, with no table html code. For example:
+
+```html
+{% if object.status == 'APPROVAL_NEEDED' %}
+    <span class="label label--warning">
+        {{object.status_verbal}}
+    </span>
+{% elif object.status == 'PUBLISHED' %}
+    <span class="label label--success">
+        {{object.status_verbal}}
+    </span>
+{% else %}
+    <span class="label">
+        {{object.status_verbal}}
+    </span>
+{% endif %}
+```

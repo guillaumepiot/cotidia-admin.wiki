@@ -2,7 +2,7 @@
 
 The admin menu is a function that takes the context of the current view. Being called as a template tag originally, it will simply pass its context to each menu instance.
 
-The context is passed as it may be useful for determining things like whether the user is logged in (and, if so, their name) or whether they have items in a shopping basket, etc..
+The context is passed as it may be useful for determining things like whether the user is logged in (and, if so, their name) or whether they have items in a shopping basket, etc.
 
 ## Loading up menus
 

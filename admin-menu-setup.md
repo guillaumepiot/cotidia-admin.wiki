@@ -2,13 +2,15 @@
 
 The admin menu is a function that takes the context of the current view. Being called as a template tag originally, it will simply pass its context to each menu instance.
 
+The context is passed as it may be useful for determining things like whether the user is logged in (and, if so, their name) or whether they have items in a shopping basket, etc..
+
 ## Loading up menus
 
 By default, the admin menu template tag will go through each installed app and then look for a function called `admin_menu` in `menu.py`. If the app doesn't have it, then it will simply ignore it. Naturally, the menu will appear in the same order as the apps config list them.
 
 Given an app called `cotidia.account`, then the menu will be searched in `cotidia.account.menu` and then try to import the function `from cotidia.account.menu import admin_menu`. Then it will call the function with the context as first argument as such `admin_menu(context)`.
 
-In order to setup a menu, add `menu.py` in your app, and then create the `admin_menu` function that returns a list of menu organised in dictionaries. See example below:
+In order to set up a menu, add `menu.py` in your app, and then create the `admin_menu` function that returns a list of menu items as dictionaries. See example below:
 
 ```python
 from django.core.urlresolvers import reverse
@@ -47,28 +49,26 @@ def admin_menu(context):
                 {
                     "text": "Profile",
                     "url": reverse("account-admin:edit"),
-                    "permissions": [],
                 },
                 {
                     "text": "Change password",
                     "url": reverse("account-admin:password_change"),
-                    "permissions": [],
                 },
                 {
                     "text": "Logout",
                     "url": reverse("account-admin:logout"),
-                    "permissions": [],
                 }
             ]
         }
     ]
 ```
 
-Each menu item accept the following attributes:
+Each menu item can have the following attributes:
 
-*  `text`: the text display in the menu **(required)**.
-*  `url`: the menu link to **(required if no sub items)**.
-*  `icon`: the icon to display on the left of the text, must be a Font Awesome type, for example for "fa-plus", add "plus".
-*  `permissions`: a list of Django permissions to check if the user can see the link, leave an empty list `[]` if no permissions are required.
-*  `align_right`: if `True` then the menu item will be floated to the right hand side.
-*  `nav_items`: a list of sub items, following the same item structure.
+* `text`: the text display in the menu **(required)**.
+* `icon`: the icon to display on the left of the text, must be a Font Awesome type, for example for "fa-plus", add "plus". If no icon is required, simply leave this key out of the dictionary.
+* `permissions`: a list of Django permissions to check if the user can see the link. If no permissions are required, either use an empty list (`[]`) or do not include the key in the dictionary.
+* `align_right`: if `True` then the menu item will be floated to the right hand side.
+* One of  **(required)**:
+    * `url`: an absolute URL that the item should link to.
+    * `nav_items`: a list of sub items, following the same item structure as defined here. Note that it is possible to nest multiple levels of `nav_items`. However, this is not a currently supported feature, so the actual output may not work well (or at all).

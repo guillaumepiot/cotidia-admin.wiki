@@ -12,6 +12,13 @@ The UI is using Sixteen for styling, although a dedicate set of styles is create
 
 - [Toolbar buttons](templates/toolbar-buttons)
 
+## Templates tags
+
+- [Form tags](templates/form-tags)
+- [List tags](templates/list-tags)
+- [Menu tags](templates/menu-tags)
+- [Toolbar tags](templates/toolbar-tags)
+
 ## Menu
 
 Each application in the project will able to have its own menu, which is pluggable by simply adding `menu.py` in the app top folder. Read the following guide to learn about how to setup the admin menu.

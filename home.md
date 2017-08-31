@@ -7,6 +7,10 @@ The UI is using Sixteen for styling, although a dedicate set of styles is create
 ## Creating views
 
 - [List view](views/list)
+- [Detail view](views/detail)
+- [Add view](views/add)
+- [Update view](views/update)
+- [Delete view](views/delete)
 
 ## Templates
 

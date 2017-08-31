@@ -26,6 +26,8 @@ https://code.cotidia.com/cotidia/admin/blob/master/cotidia/admin/views/generic.p
 ```python
 from cotidia.admin.views import AdminListView
 
+from cotidia.team.models import Team
+
 
 class TeamList(AdminListView):
     columns = (

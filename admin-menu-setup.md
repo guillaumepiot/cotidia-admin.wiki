@@ -4,6 +4,8 @@ The admin menu is a function that takes the context of the current view. Being c
 
 The context is passed as it may be useful for determining things like whether the user is logged in (and, if so, their name) or whether they have items in a shopping basket, etc.
 
+Each application in the project will able to have its own menu, which is pluggable by simply adding `menu.py` in the app top folder. Read the following guide to learn about how to setup the admin menu.
+
 ## Loading up menus
 
 By default, the admin menu template tag will go through each installed app and then look for a function called `admin_menu` in `menu.py`. If the app doesn't have it, then it will simply ignore it. Naturally, the menu will appear in the same order as the apps config list them.

@@ -25,6 +25,4 @@ The UI is using Sixteen for styling, although a dedicate set of styles is create
 
 ## Menu
 
-Each application in the project will able to have its own menu, which is pluggable by simply adding `menu.py` in the app top folder. Read the following guide to learn about how to setup the admin menu.
-
 - [Admin menu setup](admin-menu-setup)

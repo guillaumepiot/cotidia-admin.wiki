@@ -21,7 +21,7 @@ schedule/
 ## Create the view class
 
 We inherit from `AdminListView` in `cotidia.admin.views` to create our view. `AdminDeleteView` already does the authentication work and also set some generic context data. Reference [AdminDeleteView](
-https://code.cotidia.com/cotidia/admin/blob/master/cotidia/admin/views/generic.py#L148)
+https://code.cotidia.com/cotidia/admin/blob/master/cotidia/admin/views/generic.py)
 
 ```python
 from cotidia.admin.views import AdminDeleteView

@@ -35,6 +35,29 @@ class TeamCreate(AdminCreateView):
     form_class = TeamAddForm
 ```
 
+### Example form
+
+```python
+from django import forms
+
+from betterforms.forms import BetterModelForm
+
+from team.models import Team
+
+
+class TeamAddForm(BetterModelForm):
+
+    name = forms.CharField(max_length=255, help_text='Must be unique.')
+    active = forms.BooleanField(required=False)
+
+    class Meta:
+        model = Team
+        fields = ["name", "active"]
+        fieldsets = (
+            ('info', {'fields': ('name', 'active'), 'legend': 'Team details'}),
+        )
+```
+
 ### Required attributes:
 
 - `form_class`: a ModelForm with fields to add.

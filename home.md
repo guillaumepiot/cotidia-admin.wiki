@@ -4,7 +4,7 @@ This wiki describes how to implement the Cotidia Admin into a new backend projec
 
 The UI is using Sixteen for styling, although a dedicate set of styles is created for the admin.
 
-## Creating views
+## Admin views
 
 - [List view](views/list)
 - [Detail view](views/detail)

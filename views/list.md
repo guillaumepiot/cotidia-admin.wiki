@@ -125,7 +125,6 @@ If you wish to have a custom filter query, for example filtering name looking up
 ```python
 class MemberFilter(django_filters.FilterSet):
     name = django_filters.CharFilter(
-        lookup_expr="icontains",
         label="Name",
         method="filter_name"
     )

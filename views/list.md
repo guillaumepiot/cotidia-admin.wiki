@@ -117,3 +117,26 @@ class PageList(AdminListView):
     ...
     filterset = PageFilter
 ```
+
+### Custom filter queryset
+
+If you wish to have a custom filter query, for example filtering name looking up both first name and last name, you can pass a `method` argument to a field, with reference to the custom filter method.
+
+```python
+class MemberFilter(django_filters.FilterSet):
+    name = django_filters.CharFilter(
+        lookup_expr="icontains",
+        label="Name",
+        method="filter_name"
+    )
+
+    class Meta:
+        model = Member
+        fields = ['name', 'active']
+
+    def filter_name(self, queryset, name, value):
+        return queryset.filter(
+            Q(first_name__icontains=value) |
+            Q(last_name__icontains=value)
+        )
+```

@@ -93,3 +93,27 @@ The template should **only** output the value, with no table html code. For exam
     </span>
 {% endif %}
 ```
+
+## Add filters
+
+Create a filterset using `django_filters`:
+
+```python
+class PageFilter(django_filters.FilterSet):
+    display_title = django_filters.CharFilter(
+        lookup_expr="icontains",
+        label="Title"
+    )
+
+    class Meta:
+        model = Page
+        fields = ['display_title']
+```
+
+Then, include that filter in the view attributes:
+
+```python
+class PageList(AdminListView):
+    ...
+    filterset = PageFilter
+```

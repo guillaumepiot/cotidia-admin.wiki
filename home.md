@@ -26,3 +26,7 @@ The UI is using Sixteen for styling, although a dedicate set of styles is create
 ## Menu
 
 - [Admin menu setup](admin-menu-setup)
+
+## Settings
+
+- `ADMIN_MENU_ORDER` *(default: [])*: specify a list of application in the order to appear in the menu

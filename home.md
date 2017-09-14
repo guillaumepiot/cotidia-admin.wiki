@@ -29,4 +29,4 @@ The UI is using Sixteen for styling, although a dedicate set of styles is create
 
 ## Settings
 
-- `ADMIN_MENU_ORDER` *(default: [])*: specify a list of application in the order to appear in the menu
+- `ADMIN_MENU_DEFINITION` *(default: {})*: specify a list of application in the order to appear in the menu

@@ -74,3 +74,35 @@ Each menu item can have the following attributes:
 * One of  **(required)**:
     * `url`: an absolute URL that the item should link to.
     * `nav_items`: a list of sub items, following the same item structure as defined here. Note that it is possible to nest multiple levels of `nav_items`. However, this is not a currently supported feature, so the actual output may not work well (or at all).
+
+## Menu definition
+
+In the project settings, you can set up the menu organistion using `ADMIN_MENU_DEFINITION`.
+
+For example: 
+
+```python
+ADMIN_MENU_DEFINITION = {
+    'Booking Management': [
+        "akommo",
+        "invoice"
+    ],
+    'Content Management': [
+        "accommodation",
+        "events",
+        "reports",
+        "offers",
+        "team",
+        "cotidia.testimonial",
+        "faq",
+        "cotidia.cms",
+    ],
+    'Mail': [
+        "cotidia.mail",
+    ],
+    'Account': [
+        "cotidia.account"
+    ],
+
+}
+```

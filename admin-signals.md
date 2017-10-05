@@ -4,7 +4,7 @@
 
 When ordering is complete, it sends the signal `ordering_complete`.
 
-```console
+```python
 from django.dispatch import receiver
 
 from cotidia.admin.signals import ordering_complete

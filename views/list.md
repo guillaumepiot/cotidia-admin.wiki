@@ -48,6 +48,8 @@ class TeamList(AdminListView):
 - `permission_required`: the permission required by the logged in user to access the list. 
 - `template_name`: the custom (project level) template required to display the list.
 - `template_type`: only applies if the template name is not overridden. Options are: `fluid` or `centered`.
+- `row_click_action`: the behaviour when a row is clicked: `update` (default) or `detail`.
+- `row_actions`: which action to have on the item row. Options are: `view`, `update` and `delete`.
 
 Example with defaults:
 

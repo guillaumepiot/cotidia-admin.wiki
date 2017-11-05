@@ -141,3 +141,19 @@ class MemberFilter(django_filters.FilterSet):
             Q(last_name__icontains=value)
         )
 ```
+
+## Actions
+
+* Create an action method that take the object as argument.
+* Declare this action in the `actions` list.
+
+```python
+class TeamList(AdminListView):
+    actions = ["delete_item"]
+
+    def delete_item(self, object):
+        object.delete()
+
+    delete_item.action_name = "Delete application"
+
+```

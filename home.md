@@ -34,3 +34,7 @@ The UI is using Sixteen for styling, although a dedicate set of styles is create
 ## Signals
 
 - [Admin signals](admin-signals)
+
+## Generic Search Dashboard
+
+- [Generic Search Dashboard](Docs)

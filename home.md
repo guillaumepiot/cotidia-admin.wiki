@@ -37,4 +37,4 @@ The UI is using Sixteen for styling, although a dedicate set of styles is create
 
 ## Generic Search Dashboard
 
-- [Generic Search Dashboard](Docs)
+- [Docs](Generic Search Dashboard)

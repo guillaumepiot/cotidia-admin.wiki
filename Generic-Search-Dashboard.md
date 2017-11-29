@@ -36,7 +36,7 @@
                 - `"-d"` which means before `d` 
                 - `"d-"` which means after `d`
     - `options`: An array (list) of key-value pairs of options for this field if it is a
-      `choice`-type filter.
+      `choice`-type filter. Each entry in the array should be an object (dict) with `value` and `label` keys.
 
 It is possible that we will need to extend the above spec to include minimum and maximum values allowable for number and date filters (and step for number filters). As such, we may introduce a key that handles all filter options, rather than having the filter options on the main config object for a column.
 

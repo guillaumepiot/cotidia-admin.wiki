@@ -23,7 +23,7 @@
         - `text`: This is a simple 'icontains'-style text lookup.
         - `choice`: The user can pick from a defined list of options (see `options` below).
         - `boolean`: The user can select from "Yes" and "No" (or both), but the value will be sent
-        - `range`: This is a filter in one of three formats: `number` less than `number` `number1-number2` between `number1` and `number2` or `number-` which means greater than `number` 
+        - `range`: This is a filter in one of three formats: `"number"` less than `number` `"number1-number2"` between `number1` and `number2` or `"number-"` which means greater than `number` 
     - `options`: An array (list) of key-value pairs of options for this field if it is a
       `choice`-type filter.
 

@@ -2,7 +2,7 @@
 
 ### Config spec
 
-- `auth_token`: The currently-authenticated user's authorisation token to be sent with API requests as the bearer token.
+- `authToken`: The currently-authenticated user's authorisation token to be sent with API requests as the bearer token.
 - `endpoint`: search URL API endpoint. This needs to include anything that will uniquely identify
   the entity being searched (e.g. `?model=investor`)
 - `defaultColumns`: an array (list) of the columns that should always show/show by default. Each

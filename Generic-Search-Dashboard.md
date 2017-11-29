@@ -23,10 +23,16 @@
         - `text`: This is a simple 'icontains'-style text lookup.
         - `choice`: The user can pick from a defined list of options (see `options` below).
         - `boolean`: The user can select from "Yes" and "No" (or both), but the value will be sent
-        - `range`: This is a filter in one of three formats: 
-            - `"n"` less than `n` 
+        - `number`: This is a filter in one of three formats: 
+            - `"n"` exactly `n`
             - `"n1-n2"` between `n1` and `n2`
-            - `"n-"` which means greater than `n` 
+            - `"-n"` which means less than `n` 
+            - `"n-"` which means greater than `n`
+        - `date`
+            - `"d"` exactly the date `d`
+            - `"d1-d2"` between `d1` and `d2`
+            - `"-d"` which means before `d` 
+            - `"d-"` which means after `d`
     - `options`: An array (list) of key-value pairs of options for this field if it is a
       `choice`-type filter.
 

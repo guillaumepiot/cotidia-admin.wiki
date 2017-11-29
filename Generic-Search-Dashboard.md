@@ -22,19 +22,22 @@
     - `filter`: The type of filter this column uses. Possible values:
         - `text`: This is a simple 'icontains'-style text lookup.
         - `choice`: The user can pick from a defined list of options (see `options` below).
-        - `boolean`: The user can select from "Yes" and "No" (or both), but the value will be sent
-        - [TBDeveloped] `number`: This is a filter in one of three formats: 
-            - `"n"` exactly `n`
-            - `"n1-n2"` between `n1` and `n2`
-            - `"-n"` which means less than `n` 
-            - `"n-"` which means greater than `n`
-        - [TBDeveloped] `date`
-            - `"d"` exactly the date `d`
-            - `"d1-d2"` between `d1` and `d2`
-            - `"-d"` which means before `d` 
-            - `"d-"` which means after `d`
+        - `boolean`: The user can select from "Yes" and "No" (or both), but the value will be passed into the search query as `"1"` and `"0"` respectively.
+        - Will not yet be handled by the frontend:
+            - `number`: This is a numeric filter and will pass its value into the search query in one of four formats: 
+                - `"n"` exactly `n`
+                - `"m-n"` between `m` and `n`
+                - `"-n"` less than `n` (inclusive)
+                - `"n-"` greater than `n` (inclusive)
+            - `date`: This is a filter where a date picker will be presented to the user allowing them to choose a specific date or a date range. The filter's value will be passed into the search query in the same four formats as for numeric filters, and the dates will be formatted in ISO 8601 `YYYY-MM-DD` format:
+                - `"d"` exactly the date `d`
+                - `"d1-d2"` between `d1` and `d2`
+                - `"-d"` which means before `d` 
+                - `"d-"` which means after `d`
     - `options`: An array (list) of key-value pairs of options for this field if it is a
       `choice`-type filter.
+
+It is possible that we will need to extend the above spec to include minimum and maximum values allowable for number and date filters (and step for number filters). As such, we may introduce a key that handles all filter options, rather than having the filter options on the main config object for a column.
 
 ## Example JS config
 

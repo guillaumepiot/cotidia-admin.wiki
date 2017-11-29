@@ -24,9 +24,9 @@
         - `choice`: The user can pick from a defined list of options (see `options` below).
         - `boolean`: The user can select from "Yes" and "No" (or both), but the value will be sent
         - `range`: This is a filter in one of three formats: 
-            - `"number"` less than `number` 
-            - `"number1-number2"` between `number1` and `number2`
-            - `"number-"` which means greater than `number` 
+            - `"n"` less than `n` 
+            - `"n1-n2"` between `n1` and `n2`
+            - `"n-"` which means greater than `n` 
     - `options`: An array (list) of key-value pairs of options for this field if it is a
       `choice`-type filter.
 

@@ -23,12 +23,12 @@
         - `text`: This is a simple 'icontains'-style text lookup.
         - `choice`: The user can pick from a defined list of options (see `options` below).
         - `boolean`: The user can select from "Yes" and "No" (or both), but the value will be sent
-        - `number`: This is a filter in one of three formats: 
+        - [TBDeveloped] `number`: This is a filter in one of three formats: 
             - `"n"` exactly `n`
             - `"n1-n2"` between `n1` and `n2`
             - `"-n"` which means less than `n` 
             - `"n-"` which means greater than `n`
-        - `date`
+        - [TBDeveloped] `date`
             - `"d"` exactly the date `d`
             - `"d1-d2"` between `d1` and `d2`
             - `"-d"` which means before `d` 

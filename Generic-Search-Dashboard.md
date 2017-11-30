@@ -4,6 +4,7 @@
 
 - `authToken`: The currently-authenticated user's authorisation token to be sent with API requests as the bearer token.
 - `endpoint`: search URL API endpoint. This needs to include anything that will uniquely identify
+- `detailURL`: A prototype URL that is used to generate the actual URL that clicking on a row will take the user to. If this is not specified or is `null`, the rows are not clickable. Otherwise it is in the following form `"/path/to/detail-page/:field"` where any dynamic parts of the URL are specified as 'tag' syntax with a colon followed by the field name to lookup on the final item. Example: `/admin/person/:uuid` will create the URL by replacing `:uuid` with the result item's `uuid` field.
   the entity being searched (e.g. `?model=investor`)
 - `defaultColumns`: an array (list) of the columns that should always show/show by default. Each
   entry should be the 'internal' identifier of the column (i.e. the keys of the columns array) in

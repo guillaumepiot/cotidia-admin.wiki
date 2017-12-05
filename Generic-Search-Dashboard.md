@@ -26,16 +26,16 @@
         - `choice`: The user can pick from a defined list of options (see `options` below).
         - `boolean`: The user can select from "Yes" and "No" (or both), but the value will be passed into the search query as `"1"` and `"0"` respectively.
         - Will not yet be handled by the frontend:
-            - `number`: This is a numeric filter and will pass its value into the search query in one of four formats: 
+            - `number`: This is a numeric filter and will pass its value into the search query in one of four formats, mimicking Python slice syntax:
                 - `"n"` exactly `n`
-                - `"m-n"` between `m` and `n`
-                - `"-n"` less than `n` (inclusive)
-                - `"n-"` greater than `n` (inclusive)
-            - `date`: This is a filter where a date picker will be presented to the user allowing them to choose a specific date or a date range. The filter's value will be passed into the search query in the same four formats as for numeric filters, and the dates will be formatted in ISO 8601 `YYYY-MM-DD` format:
+                - `"m:n"` between `m` and `n`
+                - `":n"` less than `n` (inclusive)
+                - `"n:"` greater than `n` (inclusive)
+            - `date`: This is a filter where a date picker will be presented to the user allowing them to choose a specific date or a date range. The filter's value will be passed into the search query in the same four (slice-like) formats as for numeric filters, and the dates will be formatted in ISO 8601 `YYYY-MM-DD` format:
                 - `"d"` exactly the date `d`
-                - `"d1-d2"` between `d1` and `d2`
-                - `"-d"` which means before `d` 
-                - `"d-"` which means after `d`
+                - `"d1:d2"` between `d1` and `d2`
+                - `":d"` which means before `d` 
+                - `"d:"` which means after `d`
     - `options`: An array (list) of key-value pairs of options for this field if it is a
       `choice`-type filter. Each entry in the array should be an object (dict) with `value` and `label` keys.
 
@@ -45,8 +45,10 @@ It is possible that we will need to extend the above spec to include minimum and
 
 ```js
 {
+    authToken: '184a578daa474379a5a8e86ba553f879',
     endpoint: '/api/search',
-    default_columns: ['name', 'email'],
+    detailURL: '/admin/person/list/:id',
+    defaultColumns: ['name', 'email'],
     columns: {
         name: {
             label: 'Name',

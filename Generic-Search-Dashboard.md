@@ -211,3 +211,5 @@ class SomeSerializer(serializers.ModelSerializer)
         default_columns = [ "model_field1", "model_field2", "model_field3"]
 ```
 Where the model fields are the internal field names on `SomeModel`
+### Sub serializers
+Sub serializers are currently being tested. To use them just add the sub serializer to the model serializer and the fields should automatically be detected. Currently the view imports sub-serializers up to 2 deep. This can be configured in cotidia.admin.utils using the `MAX_SUBSERIALIZER_DEPTH` variable there are plans to add a configuration setting for this in settings.py but this is currently not implemented. 

@@ -177,7 +177,7 @@ class __meta__:
 
 There are two things to note here:
  - The import is inside a function (with no arguments). This is to prevent circular import exceptions due to `ModelSerializers` needing to import the model themselves
-- This option is defined in the __meta__ class, not the django Meta class. This is because the django Meta class cannot have arbitrary fields added to it.
+- This option is defined in the `__meta__` class, not the django `Meta` class. This is because the django Meta class cannot have arbitrary fields added to it.
 
 ### Customizing serializer fields
 
@@ -198,4 +198,16 @@ class SomeSerializer(serializers.ModelSerializer)
                 }
             }
 ```
-Where model field is a field on the given model. Again note the use of `__meta__` not `Meta`
+Where model field is the internal name of a field on `SomeModel`. Again note the use of `__meta__` not `Meta`
+
+You can also set the default fields to be displayed on the page by adding the `default_columns` field to the `__meta__` class:
+```python
+class SomeSerializer(serializers.ModelSerializer)
+    class Meta:
+        model = SomeModel
+
+        fields = '__all__'
+    class __meta__:
+        default_columns = [ "model_field1", "model_field2", "model_field3"]
+```
+Where the model fields are the internal field names on `SomeModel`

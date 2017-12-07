@@ -165,7 +165,7 @@ url(
 You will also need to ensure you have the up to date admin installed. Once you have included the URLS you will be able to access the dynamic admin search at `/your/defined/url/list-object/:content_type_id`
 
 ## Custom serializers
-
+### Using a custom serializer
 To use a custom serializer for a model, you must point to it like this:
 
 ```python
@@ -178,3 +178,24 @@ class __meta__:
 There are two things to note here:
  - The import is inside a function (with no arguments). This is to prevent circular import exceptions due to `ModelSerializers` needing to import the model themselves
 - This option is defined in the __meta__ class, not the django Meta class. This is because the django Meta class cannot have arbitrary fields added to it.
+
+### Customizing serializer fields
+
+You can override any of the default data about a field like so:
+
+```python
+class SomeSerializer(serializers.ModelSerializer)
+    class Meta:
+        model = SomeModel
+
+        fields = '__all__'
+    class __meta__:
+        field_representation = {
+            "model_field": {
+                "label": "label",
+                "display": "verbatim",
+                "filter": "text",
+                }
+            }
+```
+Where model field is a field on the given model. Again note the use of `__meta__` not `Meta`

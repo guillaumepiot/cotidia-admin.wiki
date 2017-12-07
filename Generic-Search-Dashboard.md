@@ -146,3 +146,35 @@ The results JSON should return the following structure:
     ]
 }
 ```
+
+
+## Including in the project
+
+To include the generic admin dashboard in a project, you must include the following url groups:
+
+```
+url(
+    r'some-url-for-generic-admin',
+    include('cotidia.admin.urls.admin', namespace="generic-admin")
+),
+url(
+    r'some-url-for-generic-api',
+    include('cotidia.admin.urls.api', namespace="generic-api")
+),
+```
+You will also need to ensure you have the up to date admin installed. Once you have included the URLS you will be able to access the dynamic admin search at `/your/defined/url/list-object/:content_type_id`
+
+## Custom serializers
+
+To use a custom serializer for a model, you must point to it like this:
+
+```python
+class __meta__:
+    def serializer():
+        from cotidia.admin.tests.serializers import GenericRecordSerializer
+        return GenericRecordSerializer
+````
+
+There are two things to note here:
+ - The import is inside a function (with no arguments). This is to prevent circular import exceptions due to `ModelSerializers` needing to import the model themselves
+- This option is defined in the __meta__ class, not the django Meta class. This is because the django Meta class cannot have arbitrary fields added to it.

@@ -173,8 +173,8 @@ To use a custom serialiser for a model, you must point to it like this:
 ```python
 class SearchProvider:
     def serializer():
-        from cotidia.admin.tests.serializers import GenericRecordSerializer
-        return GenericRecordSerializer
+        from finance.serializers import LenderSerializer
+        return LenderSerializer
 ````
 
 There are two things to note here:

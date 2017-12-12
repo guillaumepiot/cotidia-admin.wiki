@@ -168,13 +168,14 @@ You will also need to ensure you have the up to date admin installed. Once you h
 
 ### Using a custom serialiser
 
-To use a custom serialiser for a model, you must point to it like this:
+To use a custom serialiser for a model, you must point to it like this from the model:
 
 ```python
-class SearchProvider:
-    def serializer():
-        from finance.serializers import LenderSerializer
-        return LenderSerializer
+class Lender(models.Model):
+    class SearchProvider:
+        def serializer():
+            from invest.serializers import LenderSerializer
+            return LenderSerializer
 ````
 
 There are two things to note here:
@@ -187,19 +188,19 @@ There are two things to note here:
 You can override any of the default data about a field like so:
 
 ```python
-class SomeSerializer(serializers.ModelSerializer)
+class SomeSerializer(serializers.ModelSerializer):
     class Meta:
         model = SomeModel
         fields = '__all__'
 
     class SearchProvider:
         field_representation = {
-            "model_field": {
-                "label": "label",
-                "display": "verbatim",
-                "filter": "text",
-                }
+            'model_field': {
+                'label': 'label',
+                'display': 'verbatim',
+                'filter': 'text',
             }
+        }
 ```
 
 Where model field is the internal name of a field on `SomeModel`.
@@ -207,13 +208,13 @@ Where model field is the internal name of a field on `SomeModel`.
 You can also set the default fields to be displayed on the page by adding the `default_columns` field to the `SearchProvider` class:
 
 ```python
-class SomeSerializer(serializers.ModelSerializer)
+class SomeSerializer(serializers.ModelSerializer):
     class Meta:
         model = SomeModel
         fields = '__all__'
 
     class SearchProvider:
-        default_columns = [ "model_field1", "model_field2", "model_field3"]
+        default_columns = ['model_field1', 'model_field2', 'model_field3']
 ```
 
 Where the model fields are the internal field names on `SomeModel`.

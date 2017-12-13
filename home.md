@@ -26,6 +26,7 @@ The UI is using Sixteen for styling, although a dedicate set of styles is create
 ## Menu
 
 - [Admin menu setup](admin-menu-setup)
+- [Shortcuts](shortcuts)
 
 ## Settings
 

@@ -13,8 +13,10 @@ ADMIN_GLOBAL_SEARCH = [
 ]
 ```
 
-> This feature relies on the `generic-admin` urls to be added to your project:
-> `url(
+This feature relies on the `generic-admin` urls to be added to your project:
+```python
+url(
         r'^admin/generic/',
         include('cotidia.admin.urls.admin', namespace="generic-admin")
-    ),`
+    ),
+```

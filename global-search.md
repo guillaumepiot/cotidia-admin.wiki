@@ -15,7 +15,7 @@ ADMIN_GLOBAL_SEARCH = [
 
 This feature relies on the `generic-admin` urls to be added to your project:
 ```python
-url(
+    url(
         r'^admin/generic/',
         include('cotidia.admin.urls.admin', namespace="generic-admin")
     ),

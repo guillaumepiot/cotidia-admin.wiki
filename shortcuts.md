@@ -1,6 +1,8 @@
 You can add shorcuts from the main menu by adding a setting to your project:
 
 ```python
+from django.core.urlresolvers import reverse_lazy
+
 ADMIN_SHORTCUTS = [
     {
         "url": reverse_lazy("lender-admin:lender-add"),

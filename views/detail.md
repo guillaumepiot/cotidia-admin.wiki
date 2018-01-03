@@ -72,7 +72,7 @@ You can add a custom action at the bottom of a fieldset, using the `actions` par
 Example action dict:
 
 ```python
-actions = [
+'actions': [
     {
         'label': 'Add item',
         'url': '/some/url',

@@ -64,3 +64,40 @@ class TeamDetail(AdminDetailView):
 - `permission_required`: the permission required by the logged in user to access the list. 
 - `template_name`: the custom (project level) template required to display the list.
 - `template_type`: only applies if the template name is not overridden. Options are: `fluid` or `centered`.
+
+## Fieldset actions
+
+You can add a custom action at the bottom of a fieldset, using the `actions` parameter. It must be a list dictionary.
+
+Example action dict:
+
+```
+{
+    'label': 'Add item',
+    'url': '/some/url',
+    'class': 'btn--create'
+}
+```
+
+```python
+class ExampleDetail(AdminDetailView):
+    def get_fieldsets(self):
+        fieldsets = self.fieldsets.copy()
+
+        obj = self.get_object()
+
+        fieldsets.append(
+            {
+                "legend": "People",
+                "template_name": "admin/account/user/profile.html",
+                "actions": [
+                    {
+                        'label': "Add item",
+                        'url': reverse('example-admin:item-add', kwargs={'user_id': obj.id}),
+                        'class': "btn--create",
+                    }
+                ]
+            }
+        )
+    return fieldsets
+```

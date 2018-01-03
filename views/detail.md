@@ -90,9 +90,9 @@ class ExampleDetail(AdminDetailView):
 
         fieldsets.append(
             {
-                "legend": "People",
-                "template_name": "admin/account/user/profile.html",
-                "actions": [
+                'legend': "People",
+                'template_name': "admin/account/user/profile.html",
+                'actions': [
                     {
                         'label': "Add item",
                         'url': reverse('example-admin:item-add', kwargs={'user_id': obj.id}),

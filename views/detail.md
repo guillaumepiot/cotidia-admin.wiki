@@ -101,5 +101,5 @@ class ExampleDetail(AdminDetailView):
                 ]
             }
         )
-    return fieldsets
+        return fieldsets
 ```

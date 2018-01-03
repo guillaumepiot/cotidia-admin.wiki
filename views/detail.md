@@ -71,12 +71,14 @@ You can add a custom action at the bottom of a fieldset, using the `actions` par
 
 Example action dict:
 
-```
-{
-    'label': 'Add item',
-    'url': '/some/url',
-    'class': 'btn--create'
-}
+```python
+actions = [
+    {
+        'label': 'Add item',
+        'url': '/some/url',
+        'class': 'btn--create'
+    }
+]
 ```
 
 ```python

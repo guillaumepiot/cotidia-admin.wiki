@@ -4,23 +4,18 @@
 
 - `authToken`: The currently-authenticated user's authorisation token to be sent with API requests as the bearer token.
 - `endpoint`: search URL API endpoint. This needs to include anything that will uniquely identify
-- `detailURL`: A prototype URL that is used to generate the actual URL that clicking on a row will take the user to. If this is not specified or is `null`, the rows are not clickable. Otherwise it is in the following form `"/path/to/detail-page/:field"` where any dynamic parts of the URL are specified as 'tag' syntax with a colon followed by the field name to lookup on the final item. Example: `/admin/person/:uuid` will create the URL by replacing `:uuid` with the result item's `uuid` field.
-  the entity being searched (e.g. `?model=investor`)
-- `defaultColumns`: an array (list) of the columns that should always show/show by default. Each
-  entry should be the 'internal' identifier of the column (i.e. the keys of the columns array) in
-  the correct order.
-- `columns`: an object (dict) of all available columns with configuration options for each. The key
-  for each entry is the 'internal' identifier, which will be the field in the results JSON that we
-  use to read the value, and the GET parameter we use to perform any filtering/ordering.
+- `detailURL`: A prototype URL that is used to generate the actual URL that clicking on a row will take the user to. If this is not specified or is `null`, the rows are not clickable. Otherwise it is in the following form `"/path/to/detail-page/:field"` where any dynamic parts of the URL are specified as 'tag' syntax with a colon followed by the field name to lookup on the final item. Example: `/admin/person/:uuid` will create the URL by replacing `:uuid` with the result item's `uuid` field. the entity being searched (e.g. `?model=investor`)
+- `defaultColumns`: an array (list) of the default (initial) columns that should on the page. Each entry should be the 'internal' identifier of the column (i.e. the keys of the columns array) in the correct order.
+- `defaultOrderBy`: a string that represents the default (initial) sort column and direction, in the same format as that which is provided to the eventual search API endpoint (see below), e.g. `-name` for `name` descending.
+- `defaultFilters`: an object (dict) that represents the default (initial) filters - the object should be keyed by the columns' internal names and have values that are the filtered values. These should be native types where appropriate (i.e. `boolean`s for boolean filters, `number`s for numeric ones) and only `string`s where the filter's value cannot be represented natively (e.g. dates).
+- `overrideStoredConfig`: an optional boolean value (defaults to `false`) that specified whether the above `default*` configurations should override any remembered configuration.
+- `columns`: an object (dict) of all available columns with configuration options for each. The key for each entry is the 'internal' identifier, which will be the field in the results JSON that we use to read the value, and the GET parameter we use to perform any filtering/ordering.
     - `label`: The human-readable label for the column.
     - `display`: How the field's value should be displayed. Possible values:
         - `verbatim`: The value as sent in the JSON results should be output as-is.
-        - `date`: The value in the results JSON should be parsed as an ISO 8601 date/datetime and
-          output as a date.
-        - `datetime`: The value in the results JSON should be parsed as an ISO 8601 date/datetime
-          and output as a datetime.
-        - `boolean`: The value of this field in the results JSON is either `true` or `false`, and
-          should be displayed as a green tick or red cross respectively.
+        - `date`: The value in the results JSON should be parsed as an ISO 8601 date/datetime and output as a date.
+        - `datetime`: The value in the results JSON should be parsed as an ISO 8601 date/datetime and output as a datetime.
+        - `boolean`: The value of this field in the results JSON is either `true` or `false`, and should be displayed as a green tick or red cross respectively.
     - `filter`: The type of filter this column uses. Possible values:
         - `text`: This is a simple 'icontains'-style text lookup.
         - `choice`: The user can pick from a defined list of options (see `options` below).

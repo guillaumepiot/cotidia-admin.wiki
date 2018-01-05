@@ -44,6 +44,11 @@ It is possible that we will need to extend the above spec to include minimum and
     endpoint: '/api/search',
     detailURL: '/admin/person/list/:id',
     defaultColumns: ['name', 'email'],
+    defaultOrderBy: '-name',
+    defaultFilters: {
+        email: '@cotidia.com',
+        type: ['unsubscribed'],
+    },
     columns: {
         name: {
             label: 'Name',

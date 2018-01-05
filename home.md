@@ -21,6 +21,7 @@ The UI is using Sixteen for styling, although a dedicate set of styles is create
 - [Form tags](templates/form-tags)
 - [List tags](templates/list-tags)
 - [Toolbar tags](templates/toolbar-tags)
+- [Menu tags](templates/menu-tags)
 
 ## Menu
 

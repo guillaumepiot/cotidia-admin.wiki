@@ -49,7 +49,7 @@ class SomeSerializer(AdminModelSerializer):
 ```
 Fields from the model in the sub-serializer can now be displayed, or used to filter or order data in the api.
 
-Fields are accessed using the `__` syntax of the 
+Fields are accessed using the `__` syntax of the django ORM 
 ## Customizing serializer fields
 
 You can override any of the default data about a field like so:
@@ -89,7 +89,9 @@ The options for field representation are as follows:
  - `naming_field` - Defines the attribute of the model the field
  - `label` - The text used to label the column representing the field
  - `display` - The way the field should be displayed see the API documentation for options
- - `filter` - The type of filter that should be used on the model see the API documention for otions
+ - `filter` - The type of filter that should be used on the model see the API documentation for options
+
+NOTE: Field representations are not inherited from sub-serializers. You must define field representations for sub-serializers in the top level serializer
 
 ### default_columns
 

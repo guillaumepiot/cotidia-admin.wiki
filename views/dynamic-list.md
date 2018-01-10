@@ -33,6 +33,10 @@ There are two things to note here:
 - The import is inside a function (with no arguments). This is to prevent circular import exceptions due to `ModelSerializers` needing to import the model themselves.
 - This option is defined in the `SearchProvider` class, not the Django `Meta` class.
 
+### Sub serialisers
+
+Sub serialisers are currently being tested. To use them just add the sub serialiser to the model serializer and the fields should automatically be detected. Currently the view imports sub-serializers up to 2 deep. This can be configured in `cotidia.admin.utils` using the `MAX_SUBSERIALIZER_DEPTH` variable there are plans to add a configuration setting for this in `settings.py` but this is currently not implemented.
+
 ### Customizing serializer fields
 
 You can override any of the default data about a field like so:
@@ -76,10 +80,4 @@ The options for field representation are as follows:
 
 #### default_columns
 
-This is a list of columns to be displayed on the page. The order they are listed dictates the order they will be displayed.
-You can also set the default fields to be displayed on the page by adding the `default_columns` field to the `SearchProvider` class:
-
-
-### Sub serialisers
-
-Sub serialisers are currently being tested. To use them just add the sub serialiser to the model serializer and the fields should automatically be detected. Currently the view imports sub-serializers up to 2 deep. This can be configured in `cotidia.admin.utils` using the `MAX_SUBSERIALIZER_DEPTH` variable there are plans to add a configuration setting for this in `settings.py` but this is currently not implemented. 
+This is the default list of columns to be displayed on the page. The order they are listed dictates the order they will be displayed.

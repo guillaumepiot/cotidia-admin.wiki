@@ -2,7 +2,7 @@
 
 To include the generic admin dashboard in a project, you must include the following url groups:
 
-```
+```python
 url(
     r'some-url-for-generic-admin',
     include('cotidia.admin.urls.admin', namespace="generic-admin")

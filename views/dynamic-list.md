@@ -47,8 +47,9 @@ class SomeSerializer(AdminModelSerializer):
     class SearchProvider:
         display_field = 'name',
 ```
-Fields from a sub serializer can be accessed using the double underscore (`__`) syntax of the django ORM.
+Fields from the model in the sub-serializer can now be displayed, or used to filter or order data in the api.
 
+Fields are accessed using the `__` syntax of the 
 ## Customizing serializer fields
 
 You can override any of the default data about a field like so:

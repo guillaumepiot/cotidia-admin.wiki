@@ -38,7 +38,8 @@ There are two things to note here:
 You can override any of the default data about a field like so:
 
 ```python
-class SomeSerializer(serializers.ModelSerializer):
+from cotidia.admin.serializers import AdminModelSerializer
+class SomeSerializer(AdminModelSerializer):
     class Meta:
         model = SomeModel
         fields = '__all__'

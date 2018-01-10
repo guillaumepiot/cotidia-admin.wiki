@@ -50,11 +50,14 @@ class SomeSerializer(serializers.ModelSerializer):
                 'label': 'label',
                 'display': 'verbatim',
                 'filter': 'text', # The 
-            }
+            },
+            default_columns = ['model_field1', 'model_field2', 'model_field3']
         }
 ```
 
 Where model field is the internal name of a field on `SomeModel`.
+
+#### field_representation
 
 The options for field representation are as follows:
  - `naming_field` - Defines the attribute of the model the field
@@ -62,19 +65,11 @@ The options for field representation are as follows:
  - `display` - The way the field should be displayed see the API documentation for options
  - `filter` - The type of filter that should be used on the model see the API documention for otions
 
+#### default_columns
+
+This is a list of columns to be displayed on the page. The order they are listed dictates the order they will be displayed.
 You can also set the default fields to be displayed on the page by adding the `default_columns` field to the `SearchProvider` class:
 
-```python
-class SomeSerializer(serializers.ModelSerializer):
-    class Meta:
-        model = SomeModel
-        fields = '__all__'
-
-    class SearchProvider:
-        default_columns = ['model_field1', 'model_field2', 'model_field3']
-```
-
-Where the model fields are the internal field names on `SomeModel`.
 
 ### Sub serialisers
 

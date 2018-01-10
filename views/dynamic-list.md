@@ -64,13 +64,13 @@ class SomeSerializer(AdminModelSerializer):
 ```
 
 Where model field is the internal name of a field on `SomeModel`.
-#### display_field
+#### `display_field`
 
 This is the field that is used to display the serializer if the serializer is used as a sub serializer with `many=True`.
 
 While technically an optional attribute, if this is ommited and the serializer is included as a sub serializer with `many=True` an `AttributeError` will be thrown.
 
-#### field_representation
+#### `field_representation`
 
 The options for field representation are as follows:
  - `naming_field` - Defines the attribute of the model the field
@@ -78,6 +78,6 @@ The options for field representation are as follows:
  - `display` - The way the field should be displayed see the API documentation for options
  - `filter` - The type of filter that should be used on the model see the API documention for otions
 
-#### default_columns
+#### `default_columns`
 
 This is the default list of columns to be displayed on the page. The order they are listed dictates the order they will be displayed.

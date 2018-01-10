@@ -62,9 +62,9 @@ class SomeSerializer(AdminModelSerializer):
 Where model field is the internal name of a field on `SomeModel`.
 #### display_field
 
-This is the field that is used to display the serializer if the serializer is used as a sub serializer with many=True.
+This is the field that is used to display the serializer if the serializer is used as a sub serializer with `many=True`.
 
-While technically an optional attribute, if this is ommited and the serializer is included as a sub serializer with many=True an `AttributeError` will be thrown.
+While technically an optional attribute, if this is ommited and the serializer is included as a sub serializer with `many=True` an `AttributeError` will be thrown.
 
 #### field_representation
 

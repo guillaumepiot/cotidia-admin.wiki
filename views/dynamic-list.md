@@ -46,14 +46,21 @@ class SomeSerializer(serializers.ModelSerializer):
     class SearchProvider:
         field_representation = {
             'model_field': {
+                'naming_field': 'name', 
                 'label': 'label',
                 'display': 'verbatim',
-                'filter': 'text',
+                'filter': 'text', # The 
             }
         }
 ```
 
 Where model field is the internal name of a field on `SomeModel`.
+
+The options for field representation are as follows:
+ - `naming_field` - Defines the attribute of the model the field
+ - `label` - The text used to label the column representing the field
+ - `display` - The way the field should be displayed see the API documentation for options
+ - `filter` - The type of filter that should be used on the model see the API documention for otions
 
 You can also set the default fields to be displayed on the page by adding the `default_columns` field to the `SearchProvider` class:
 

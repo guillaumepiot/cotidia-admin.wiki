@@ -7,6 +7,7 @@ The UI is using Sixteen for styling, although a dedicate set of styles is create
 ## Admin views
 
 - [List view](views/list)
+- [Dynamic List View](views/dynamic-list)
 - [Detail view](views/detail)
 - [Add view](views/add)
 - [Update view](views/update)

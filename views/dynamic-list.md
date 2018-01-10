@@ -35,7 +35,19 @@ There are two things to note here:
 
 ### Sub serialisers
 
-Sub serialisers are currently being tested. To use them just add the sub serialiser to the model serializer and the fields should automatically be detected. Currently the view imports sub-serializers up to 2 deep. This can be configured in `cotidia.admin.utils` using the `MAX_SUBSERIALIZER_DEPTH` variable there are plans to add a configuration setting for this in `settings.py` but this is currently not implemented.
+To display a model through a foreign field, you must use a sub-serializer. Just define the sub-serializer as you normally would in rest_framework. Any sub serializers must extend `AdminModelSerializer`. While not extending this does not currently throw an exception, it may lead to unexpected behavior.
+```python
+from cotidia.admin.serializers import AdminModelSerializer
+class SomeSerializer(AdminModelSerializer):
+    foreign_field = OtherModelSerializer() # Other model can now be accessed by the API
+    class Meta:
+        model = SomeModel
+        fields = '__all__'
+
+    class SearchProvider:
+        display_field = 'name',
+```
+Fields from a sub serializer can be accessed using the double underscore (`__`) syntax of the django ORM.
 
 ## Customizing serializer fields
 

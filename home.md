@@ -39,6 +39,9 @@ The UI is using Sixteen for styling, although a dedicate set of styles is create
 
 - [Admin signals](admin-signals)
 
+## Management Commands
+- [generatemodelmanagement](generatemodelmanagement)
+
 ## Generic Search Dashboard
 
 - [Docs](Generic Search Dashboard)

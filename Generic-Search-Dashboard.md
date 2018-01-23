@@ -23,14 +23,14 @@
         - Will not yet be handled by the frontend:
             - `number`: This is a numeric filter and will pass its value into the search query in one of four formats, mimicking Python slice syntax:
                 - `"n"` exactly `n`
-                - `"m:n"` between `m` and `n`
+                - `"m:n"` between `m` and `n` (inclusive)
                 - `":n"` less than `n` (inclusive)
                 - `"n:"` greater than `n` (inclusive)
             - `date`: This is a filter where a date picker will be presented to the user allowing them to choose a specific date or a date range. The filter's value will be passed into the search query in the same four (slice-like) formats as for numeric filters, and the dates will be formatted in ISO 8601 `YYYY-MM-DD` format:
                 - `"d"` exactly the date `d`
-                - `"d1:d2"` between `d1` and `d2`
-                - `":d"` which means before `d` 
-                - `"d:"` which means after `d`
+                - `"d1:d2"` between `d1` and `d2` (inclusive)
+                - `":d"` which means on or before `d` 
+                - `"d:"` which means on or after `d`
     - `options`: An array (list) of key-value pairs of options for this field if it is a
       `choice`-type filter. Each entry in the array should be an object (dict) with `value` and `label` keys.
 

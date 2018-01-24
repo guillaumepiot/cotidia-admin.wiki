@@ -1,13 +1,20 @@
 Generate model management can be used to create the boilerplate code for managing the model.
 
-# What it  creates
+## What it does
 
 It generates:
- - views
- - forms
- - urls
- - tests
+ - `app_label/views/admin/model_name.py'
+ - `app_label/forms/admin/model_name.py'
+ - `app_label/urls/admin/model_name.py'
+ - `app_label/tests/admin/test_model_name.py'
  - Snippets for including urls
  - Snippets for including the model into the admin menu
 
-The model generation code is not smart. There is no guarantee the code generated will be work. The generation aims to be overly verbose when it comes to adding fields, as it is quicker to delete lines than write them.
+## What it doesn't do
+
+The model generation code is not smart. There is no guarantee the code generated will be work. The code names and creates the above files by putting the model name, app label and fields into a static template. It does not insert code into existing files (that is what the snippets are created for) and it does not replace a pre-existing file.
+
+The generation aims to be overly verbose when it comes to adding fields, as it is quicker to delete lines than write them. The exception to this is non-editable fields such as uuids, created and deleted field. This is due to the fact that in testing, including these lead to far more time fixing errors with these than was saved by including them.
+
+## Usage
+To use this management command you must have cotidia admin installed on the project with a version after commit 94ad7a17c09e6c0c9156dfa4801045e5435b1e2a

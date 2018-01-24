@@ -89,3 +89,11 @@ Path is the path the file should be rendered to, template is the the template to
 
 The format of the snippets is:
 ```python
+snippets = [
+    {
+        'snippet_name': "URL snippet: %s/urls/admin/%s.py" %
+        (app_label, model_name.lower()),
+        'template': "generation/snippets/url_snippet.py"
+    },
+]
+```

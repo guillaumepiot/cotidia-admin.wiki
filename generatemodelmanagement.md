@@ -97,3 +97,5 @@ snippets = [
     },
 ]
 ```
+
+Templates are currently made using django-template syntax, in the future it may be worth moving over to jinja2 templates as the syntax is similar but there are more controls for whitespace.

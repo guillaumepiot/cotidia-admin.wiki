@@ -87,6 +87,9 @@ To add a new template, place the file in `cotidia/admin/templates/generation/` f
 ```
 Path is the path the file should be rendered to, template is the the template to be rendered
 
+##Adding snippets
+Snippets are short sections of code that must be inserted into other files. These are not inserted into existing file to maintain the saftey of the command (the code may generate non-working code, but will not destroy existing code)
+
 The format of the snippets is:
 ```python
 snippets = [

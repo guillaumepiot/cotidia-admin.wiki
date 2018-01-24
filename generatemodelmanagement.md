@@ -67,3 +67,25 @@ Menu snippet: someapp/menu.py
                     "someapp.change_somemodel"],
 },
 ```
+
+## Adding new templates
+In the management command there is a list of templates to render and a list of snippets.
+To add a new template, place the file in `cotidia/admin/templates/generation/` for file templates and `cotidia/admin/templates/generation/snippets` for snippets then add the file to the list in the management command:
+```python
+ structure = [
+            {
+                "path": os.path.join(
+                    app_label,
+                    'views',
+                    'admin',
+                    model_name.lower()+".py"
+                ),
+                "template": "generation/views.py"
+            },
+]
+
+```
+Path is the path the file should be rendered to, template is the the template to be rendered
+
+The format of the snippets is:
+```python

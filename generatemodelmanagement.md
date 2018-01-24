@@ -18,7 +18,7 @@ The model generation code is not smart. There is no guarantee the code generated
 
 The generation aims to be overly verbose when it comes to adding fields, as it is quicker to delete lines than write them. The exception to this is non-editable fields such as uuids, created and deleted field. This is due to the fact that in testing, including these lead to far more time fixing errors with these than was saved by including them.
 
-There is currently very limited support for verbose_name and verbose_name_plural. The fields are passed to the context, but the tags have not been used in all of the relevant places see issue 
+There is currently very limited support for verbose_name and verbose_name_plural. The fields are passed to the context, but the tags have not been used in all of the relevant places see issue #44
 
 ## Usage
 To use this management command you must have cotidia admin installed on the project with a version after commit 94ad7a17c09e6c0c9156dfa4801045e5435b1e2a

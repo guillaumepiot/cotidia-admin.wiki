@@ -29,41 +29,41 @@ You will then be prompted to enter the app_label and model_name of the model you
 
 ```bash
 $ python manage.py generatemodelmanagement
-Please enter the app label: some_app                                                                                                                                                                                  Please enter the model name: somemodel
+Please enter the app label: someapp                                                                                                                                                                                  Please enter the model name: somemodel
 ```
 
 The app_label is case sensitive the model name is not.
 ```bash
 
 $ python manage.py generatemodelmanagement
-Please enter the app label: some_app                                                                                                                                                                                  Please enter the model name: somemodel
+Please enter the app label: someapp                                                                                                                                                                                  Please enter the model name: somemodel
 
-Skipping myfarewell/views/admin/testmodel.py as file already exists
-Skipping myfarewell/forms/admin/testmodel.py as file already exists
-Skipping myfarewell/tests/admin/test_testmodel.py as file already exists
-Skipping myfarewell/urls/admin/testmodel.py as file already exists
+Skipping someapp/views/admin/somemodel.py as file already exists
+Skipping someapp/forms/admin/somemodel.py as file already exists
+Skipping someapp/tests/admin/test_somemodel.py as file already exists
+Skipping someapp/urls/admin/somemodel.py as file already exists
 
 =========
 Snippets
 =========
 
 ===============================================
-URL snippet: myfarewell/urls/admin/testmodel.py
+URL snippet: someapp/urls/admin/somemodel.py
 ===============================================
 url( r'^testmodel/',
-    include('myfarewell.urls.admin.testmodel'),
+    include('someapp.urls.admin.somemodel'),
 ),
 
 
 
 ================================
-Menu snippet: myfarewell/menu.py
+Menu snippet: someapp/menu.py
 ================================
 {
-    "text": "test model",
+    "text": "some model",
     "icon": "warning",
-    "url": reverse("myfarewell-admin:testmodel-list"),
-    "permissions": ["myfarewell.add_testmodel",
-                    "myfarewell.change_testmodel"],
+    "url": reverse("someapp-admin:somemodel-list"),
+    "permissions": ["someapp.add_somemodel",
+                    "someapp.change_somemodel"],
 },
 ```

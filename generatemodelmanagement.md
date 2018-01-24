@@ -20,3 +20,8 @@ The generation aims to be overly verbose when it comes to adding fields, as it i
 
 ## Usage
 To use this management command you must have cotidia admin installed on the project with a version after commit 94ad7a17c09e6c0c9156dfa4801045e5435b1e2a
+
+When you have the correct version of the admin installed you can run the command using:  
+```bash
+$ python manage.py generatemodelmanagement
+```

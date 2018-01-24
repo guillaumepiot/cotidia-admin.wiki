@@ -3,10 +3,10 @@ Generate model management can be used to create the boilerplate code for managin
 ## What it does
 
 It generates:
- - `app_label/views/admin/model_name.py'
- - `app_label/forms/admin/model_name.py'
- - `app_label/urls/admin/model_name.py'
- - `app_label/tests/admin/test_model_name.py'
+ - `app_label/views/admin/model_name.py`
+ - `app_label/forms/admin/model_name.py`
+ - `app_label/urls/admin/model_name.py`
+ - `app_label/tests/admin/test_model_name.py`
  - Snippets for including urls
  - Snippets for including the model into the admin menu
 

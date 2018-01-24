@@ -50,7 +50,7 @@ Snippets
 ===============================================
 URL snippet: someapp/urls/admin/somemodel.py
 ===============================================
-url( r'^testmodel/',
+url( r'^somemodel/',
     include('someapp.urls.admin.somemodel'),
 ),
 

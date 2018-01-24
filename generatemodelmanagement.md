@@ -38,7 +38,8 @@ The app_label is case sensitive the model name is not.
 $ python manage.py generatemodelmanagement
 Please enter the app label: someapp                                                                                                                                                                                  Please enter the model name: somemodel
 
-Skipping someapp/tests/admin/test_somemodel.py as file already exists # Files that are not generated are displayed here
+# Files that are not generated are displayed here
+Skipping someapp/tests/admin/test_somemodel.py as file already exists 
 
 =========
 Snippets

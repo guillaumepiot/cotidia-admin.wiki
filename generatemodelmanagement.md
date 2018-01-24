@@ -10,6 +10,8 @@ It generates:
  - Snippets for including urls
  - Snippets for including the model into the admin menu
 
+Correctly naming all of the created classes and methods, and filling in the models fields. The  aim of this is to save time when a new model is added.
+
 ## What it doesn't do
 
 The model generation code is not smart. There is no guarantee the code generated will be work. The code names and creates the above files by putting the model name, app label and fields into a static template. It does not insert code into existing files (that is what the snippets are created for) and it does not replace a pre-existing file.

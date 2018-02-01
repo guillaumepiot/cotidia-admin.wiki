@@ -48,8 +48,17 @@ It is possible that we will need to extend the above spec to include minimum and
 ```js
 {
     authToken: '184a578daa474379a5a8e86ba553f879',
-    endpoint: '/api/search',
+    endpoint: '/api/products/search',
     detailURL: '/admin/person/list/:id',
+    batchActions: [
+        {
+            action: 'match',
+            label: 'Match products',
+            endpoint: '/api/admin/loan/1/match',
+            onSuccess: function () { window.postMessage({ target: 'SearchDashboard',endpoint: '/api/loans/matches', action: 'refresh' }, location.origin) },
+            onError: function (error) { alert(error) },
+        },
+    ],
     defaultColumns: ['name', 'email'],
     defaultOrderBy: '-name',
     defaultFilters: {

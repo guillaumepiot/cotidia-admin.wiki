@@ -65,6 +65,27 @@ class TeamDetail(AdminDetailView):
 - `template_name`: the custom (project level) template required to display the list.
 - `template_type`: only applies if the template name is not overridden. Options are: `fluid` or `centered`.
 
+### Display types:
+
+You can decide to display specific fields with a preset HTML markup:
+
+- `currency`: output a pound display before the value and format the number using `intcomma`. 
+- `percent`: prepend the value with `%`.
+- `number`: verbatim.
+- `email`: output email link.
+- `link`: output anchor link.
+- `image`: output image tag.
+
+Example:
+
+```
+{
+    "label": "Active",
+    "field": "active",
+    "display_type": "image"
+}
+```
+
 ## Fieldset actions
 
 You can add a custom action at the bottom of a fieldset, using the `actions` parameter. It must be a list dictionary.

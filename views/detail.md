@@ -78,7 +78,7 @@ You can decide to display specific fields with a preset HTML markup:
 
 Example:
 
-```
+```python
 {
     "label": "Active",
     "field": "active",

@@ -69,7 +69,7 @@ class TeamDetail(AdminDetailView):
 
 You can decide to display specific fields with a preset HTML markup:
 
-- `currency`: output a pound display before the value and format the number using `intcomma`. 
+- `currency`: output a pound symbol before the value and format the number using `intcomma`. 
 - `percent`: prepend the value with `%`.
 - `number`: verbatim.
 - `email`: output email link.

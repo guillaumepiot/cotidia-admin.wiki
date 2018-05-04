@@ -76,7 +76,7 @@ class SomeSerializer(AdminModelSerializer):
         default_columns = ['model_field1', 'model_field2', 'model_field3']
         list_fields = {
             "left": {
-                "top": "naee",
+                "top": "name",
                 "bottom": "type",
             },
             "right": {

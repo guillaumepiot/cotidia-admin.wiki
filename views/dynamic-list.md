@@ -74,6 +74,15 @@ class SomeSerializer(AdminModelSerializer):
 
         }
         default_columns = ['model_field1', 'model_field2', 'model_field3']
+        list_fields = {
+            "left": {
+                "top": "naee",
+                "bottom": "type",
+            },
+            "right": {
+                "top": "price",
+            },
+        }
 ```
 
 Where model field is the internal name of a field on `SomeModel`.
@@ -96,3 +105,24 @@ NOTE: Field representations are not inherited from sub-serializers. You must def
 ### default_columns
 
 This is the default list of columns to be displayed on the page. The order they are listed dictates the order they will be displayed.
+
+### list_fields
+
+This is a way to define how the "list" view mode of the search dashboard should work. It can either be not specified or `None`, or can be a dict with the following shape:
+
+```python
+list_fields = {
+    "left": {
+        "top": "[column_name]",
+        "bottom": "[column_name]",
+    },
+    "right": {
+        "top": "[column_name]",
+        "bottom": "[column_name]",
+    },
+}
+```
+
+The column names can be any of the ones that are specified in the column config to the search dashboard, including ones that follow relationships (e.g. `company__name`).
+
+Any of the keys can be excluded, but they must be provided in that shape. If you only want one item of detail on the left or right, just include one of `top` or `bottom` for that sub-dict. Most of the time you'll want `top` as that has better prominence 9styling-wise) when rendered on the page.

@@ -23,6 +23,12 @@
         - `date`: The value in the results JSON should be parsed as an ISO 8601 date/datetime and output as a date.
         - `datetime`: The value in the results JSON should be parsed as an ISO 8601 date/datetime and output as a datetime.
         - `boolean`: The value of this field in the results JSON is either `true` or `false`, and should be displayed as a green tick or red cross respectively.
+        - `link` - output an `a` element whose `href` and text content is the value of the column in question
+            - `link:tel` - as above but make it a `tel:` link
+            - `link:mailto` - as above but make it a `mailto:` link
+        - `raw` - take the value of the column and output it directly (i.e. as raw HTML - please use sparingly!)
+        - `label` - output the value wrapped in a `span.label`
+            - `label:*` - as above but also add a label sub-class, e.g. `label:primary` is `span.label.label--primary`
         - A `function`: Use the passed function to render the value for the given column for each row. The function will be passed the whole row object, the name of the field (column) in question, and the calculated value of the field (this is useful, for example, if the column is a foreign relation with `foreign__label` style, doing `item[field]` won't get anything useful as the true value is at `item[foreign][label]`.
     - `filter`: The type of filter this column uses. Possible values:
         - `text`: This is a simple 'icontains'-style text lookup.

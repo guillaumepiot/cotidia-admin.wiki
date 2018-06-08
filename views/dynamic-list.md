@@ -66,7 +66,6 @@ class SomeSerializer(AdminModelSerializer):
         field_representation = {
             
             'model_field': {
-                'naming_field': 'name', 
                 'label': 'label',
                 'display': 'verbatim',
                 'filter': 'text', # The 

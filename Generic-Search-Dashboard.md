@@ -23,6 +23,7 @@
         - `date`: The value in the results JSON should be parsed as an ISO 8601 date/datetime and output as a date.
         - `datetime`: The value in the results JSON should be parsed as an ISO 8601 date/datetime and output as a datetime.
         - `boolean`: The value of this field in the results JSON is either `true` or `false`, and should be displayed as a green tick or red cross respectively.
+        - A `function`: Use the passed function to render the value for the given column for each row. The function will be passed the whole row object, the name of the field (column) in question, and the calculated value of the field (this is useful, for example, if the column is a foreign relation with `foreign__label` style, doing `item[field]` won't get anything useful as the true value is at `item[foreign][label]`.
     - `filter`: The type of filter this column uses. Possible values:
         - `text`: This is a simple 'icontains'-style text lookup.
         - `choice`: The user can pick from a defined list of options (see `options` below).

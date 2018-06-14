@@ -15,7 +15,7 @@ Given an app called `cotidia.account`, then the menu will be searched in `cotidi
 In order to set up a menu, add `menu.py` in your app, and then create the `admin_menu` function that returns a list of menu items as dictionaries. See example below:
 
 ```python
-from django.core.urlresolvers import reverse
+from django.urls import reverse
 
 
 def admin_menu(context):

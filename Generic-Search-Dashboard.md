@@ -4,8 +4,20 @@
 
 - `authToken`: The currently-authenticated user's authorisation token to be sent with API requests as the bearer token.
 - `endpoint`: search URL API endpoint. This needs to include anything that will uniquely identify
-- `detailURL`: A prototype URL that is used to generate the actual URL that clicking on a row will take the user to. If this is not specified or is `null`, the rows are not clickable. Otherwise it is in the following form `"/path/to/detail-page/:field"` where any dynamic parts of the URL are specified as 'tag' syntax with a colon followed by the field name to lookup on the final item. Example: `/admin/person/:uuid` will create the URL by replacing `:uuid` with the result item's `uuid` field. the entity being searched (e.g. `?model=investor`)
-- `batchActions`: An optional array (list) of objects (dicts) that correspond to all the batch actions that can be performed on the search results. If this is specified and has at least one item, each search result will have a checkbox next to it to allow for multiple selection. Additionally, if `detailURL` (above) is not set, clicking anywhere in the row will also select the item. Each batch action object should follow the following structure:
+- `detailURL`: A prototype URL that is used to generate the actual URL that clicking on a row will take the user to.
+
+    If this is not specified or is `null`, the rows are not clickable. Otherwise it is in the following form `"/path/to/detail-page/:field"` where any dynamic parts of the URL are specified as 'tag' syntax with a colon followed by the field name to lookup on the final item.
+
+    Example: `/admin/person/:uuid` will create the URL by replacing `:uuid` with the result item's `uuid` field. the entity being searched (e.g. `?model=investor`)
+
+- `batchActions`: An optional array (list) of objects (dicts) that correspond to all the batch actions that can be performed on the search results.
+
+    If this is specified and has at least one item, each search result will have a checkbox next to it to allow for multiple selection.
+
+    Additionally, if `detailURL` (above) is not set, clicking anywhere in the row will also select the item.
+
+    Each batch action object should follow the following structure:
+
     - `action`: A unique identifier to use for internal naming of this batch action.
     - `label`: The human-readable name for this action (shown in the button/dropdown).
     - `endpoint`: A URL to send the list of UUIDs to. This endpoint will be called with a POST request using a content type of `multipart/form-data`, specifying the list of UUIDs as a single parameter `uuids` (which may appear multiple times if there are multiple selections).
@@ -15,22 +27,38 @@
 - `defaultColumns`: an optional (though this really should be passed if you want a usable UI) array (list) of the default (initial) columns that should on the page. Each entry should be the 'internal' identifier of the column (i.e. the keys of the columns array) in the correct order.
 - `defaultOrderBy`: an optional string that represents the default (initial) sort column and direction, in the same format as that which is provided to the eventual search API endpoint (see below), e.g. `-name` for `name` descending. If this is not passed, the first column from `defaultColumns` above will be used.
 - `defaultFilters`: an optional object (dict) that represents the default (initial) filters - the object should be keyed by the columns' internal names and have values that are the filtered values. These should be native types where appropriate (i.e. `boolean`s for boolean filters, `number`s for numeric ones) and only `string`s where the filter's value cannot be represented natively (e.g. dates).
+- `extraFilters`: an optional array (list) of objects (dicts) that represent extra filters to display in the search/filter bar. The objects have the followinf shape:
+    - `field`: The field to send to the search API when the filter is active.
+    - `label`: The human-readable label for this filter.
+    - `type`: The type of filter (only `'boolean'` is supported currently).
 - `overrideStoredConfig`: an optional boolean value (defaults to `false`) that specified whether the above `default*` configurations should override any remembered configuration.
 - `columns`: an object (dict) of all available columns with configuration options for each. The key for each entry is the 'internal' identifier, which will be the field in the results JSON that we use to read the value, and the GET parameter we use to perform any filtering/ordering.
     - `label`: The human-readable label for the column.
-    - `display`: How the field's value should be displayed. Possible values:
+    - `display`: How the field's value should be displayed.
+
+        Initially this was a string-only field, with the display types having configuration passed as positional arguments by sepaarting these aruments wirth a colon in the `display` specification 9see below for how this is used).
+
+        However, in order to actually be able to include colons in some of these arguments, an alternative array syntax can be used here. It works exactly the same as the string syntax, but is an array of the individual arguments, and therefore doesn't require sepaartor colons.
+
+        Possible values:
+
         - `verbatim`: The value as sent in the JSON results should be output as-is.
+        - `currency:[code]`: The value should be formatted as if it were a currency amount. `code` should be a valid currency code (e.g. `currency:GBP` or `currency:USD`) and is not optional.
         - `date`: The value in the results JSON should be parsed as an ISO 8601 date/datetime and output as a date.
         - `datetime`: The value in the results JSON should be parsed as an ISO 8601 date/datetime and output as a datetime.
         - `boolean`: The value of this field in the results JSON is either `true` or `false`, and should be displayed as a green tick or red cross respectively.
-        - `link` - output an `a` element whose `href` and text content is the value of the column in question
-            - `link:tel` - as above but make it a `tel:` link
-            - `link:mailto` - as above but make it a `mailto:` link
-        - `raw` - take the value of the column and output it directly (i.e. as raw HTML - please use sparingly!)
-        - `label` - output the value wrapped in a `span.label`
-            - `label:*` - as above but also add a label sub-class, e.g. `label:primary` is `span.label.label--primary`
+        - `link`: Output an anchor (`a`) element whose `href` and text content is the value of the column in question
+            - `link:tel`: As above but make it a `tel:` link
+            - `link:mailto`: As above but make it a `mailto:` link
+        - `raw`: Take the value of the column and output it directly (i.e. as raw HTML - please use sparingly!)
+        - `label`: Output the value wrapped in a `span.label`
+            - `label:[type]`: As above but also add a label sub-class, e.g. `label:primary` is `span.label.label--primary`
+        - `file:[endpoint]:[extra_data]`: Display a file view/upload/replace widget.
+            `endpoint` is the URL to which an uploaded file should be POSTed. This URL can have a polaceholder in the form `:uuid` which will be replaced with the row's `uuid` field.
+            `extra_data` is an object that allows for passing extra data to the upload script (e.g. `{ public: true }`)
+            It is worth noting that neither of these configuration points are likely to be achievable in the string style syntax. Therefore, to specify `endpoint` with the `:uuid` placeholder, or to specify `extra_data` at all, the array syntax must be used.
         - A `function`: Use the passed function to render the value for the given column for each row. The function will be passed the whole row object, the name of the field (column) in question, and the calculated value of the field (this is useful, for example, if the column is a foreign relation with `foreign__label` style, doing `item[field]` won't get anything useful as the true value is at `item[foreign][label]`.
-    - `filter`: The type of filter this column uses. Possible values:
+    - `filter`: The type of filter this column uses. If `null` or not present the field is not filterable. Possible values:
         - `text`: This is a simple 'icontains'-style text lookup.
         - `choice`: The user can pick from a defined list of options (see `options` below).
         - `boolean`: The user can select from "Yes" and "No" (or both), but the value will be passed into the search query as `"1"` and `"0"` respectively.
@@ -43,10 +71,45 @@
             - `date`: This is a filter where a date picker will be presented to the user allowing them to choose a specific date or a date range. The filter's value will be passed into the search query in the same four (slice-like) formats as for numeric filters, and the dates will be formatted in ISO 8601 `YYYY-MM-DD` format:
                 - `"d"` exactly the date `d`
                 - `"d1:d2"` between `d1` and `d2` (inclusive)
-                - `":d"` which means on or before `d` 
+                - `":d"` which means on or before `d`
                 - `"d:"` which means on or after `d`
-    - `options`: An array (list) of key-value pairs of options for this field if it is a
-      `choice`-type filter. Each entry in the array should be an object (dict) with `value` and `label` keys.
+    - `options`: An array (list) of key-value pairs of options for this field if it is a `choice`-type filter. Each entry in the array should be an object (dict) with `value` and `label` keys.
+    - `orderable`: Whether or not the column is orderable. By default all columns are orderable, so this only need to be specified if you wish to turn ordering off by setting it to `false`. (Note that ordering is also disabled if `categoriseBy` is set, see that option for more details.)
+    - `listHandling`: How the UI should treat a list if it is returned in the results. This is an object with the following shape:
+        - `style`: One of `'string'` or `'element'`
+        - `value`: If style is 'string', it is the string with which to separate list items (e.g. `', '`), if style is 'element' it is the HTML element to use to wrap each list item (e.g. `'div'` or `'p'`).
+        - `props`: If style is 'element' you can also specify props to add to the HTML element wrapper (e.g. `{ className: 'something-here' }`)
+- `globalActions`: An array (list) of objects (dicts) of extra action buttons that will reside in the search/filter bar.
+
+    The buttons, when clicked, trigger a simple action and do not act like batch actions or filters, etc.
+
+    The objects have the following shape:
+
+    - `action`: A unique machine0-readable name to give to the action.
+    - `label`: The human-reasdable label for the action - this will be displayed in the button unless `icon` is also supplied, in which case it'll be used for the button's title (tooltip).
+    - `icon`: A Font Awesome icon to use to make this button an icon-only button.
+    - `func`: The function to call when the button is clicked. The function is passed two arguments:
+        - `data`: An object representing the current state of the filters, ordering, etc. that would be used to generate the query string for the search API endpoint.
+        - `queryString`: The generated query string based on the above data.
+- `categoriseBy`: An object that, if specified, will enable categorisation of the search results. The search results are categorised by a specific column/field and the categorisation is done naïvely in order.
+
+    Ordering is disabled in the UI for all columns, however the `defaultOrderBy` setting will still take effect, and should be used to set a sensible ordering column that complements the `categoriseBy` setting.
+    Categorisation of the search results only works in `table` mode.
+
+    Object has the following shape:
+
+    - `column`: The field/column on the result item to use as the value to track for changes
+    - `display`: How to format that value for display. Specified in the exact same format as column config's `display` property.
+- `config`: An object that specifies extar config for the UI. The object itself and all keys are optional. Possible properties:
+    - `dateFormat`: A formatting string (see [`moment`'s docs](https://momentjs.com/docs/#/displaying/)) that is used to format anything that is considered to be a date. Default `'D MMM YYYY'`.
+    - `datetimeFormat`: A formatting string (see [`moment`'s docs](https://momentjs.com/docs/#/displaying/)) that is used to format anything that is considered to be a datetime. Default `'D MMM YYYY @ HH:mm'`
+    - `primaryColor`: A colour hex string (with `#` prefix) used to colour the selected date range in the date picker (a bit specific I know, but it's specified in code not in CSS so what can I do?). Default `'#00abd3'` (which is Sixteen's default primary colour).
+    - `columnsConfigurable`: Whether columns should be configurable (i.e. the "show columns" button with the modal and checkboxes to turn them on and off). Default `true`.
+    - `listHandling`: How the UI should treat a list if it is returned in the results. This config will be used if none is present on any column with a list, and the default is to separate by the string `', '`. This is an object with the following shape:
+        - `style`: One of `'string'` or `'element'`
+        - `value`: If style is 'string', it is the string with which to separate list items (e.g. `', '`), if style is 'element' it is the HTML element to use to wrap each list item (e.g. `'div'` or `'p'`).
+        - `props`: If style is 'element' you can also specify props to add to the HTML element wrapper (e.g. `{ className: 'something-here' }`)
+
 
 It is possible that we will need to extend the above spec to include minimum and maximum values allowable for number and date filters (and step for number filters). As such, we may introduce a key that handles all filter options, rather than having the filter options on the main config object for a column.
 
@@ -71,7 +134,15 @@ It is possible that we will need to extend the above spec to include minimum and
     defaultFilters: {
         email: '@cotidia.com',
         type: ['unsubscribed'],
+        exclude_archived: true,
     },
+    extraFilters: [
+        {
+            field: 'exclude_archived',
+            label: 'Exclude archived',
+            type: 'boolean',
+        },
+    ],
     overrideStoredConfig: true,
     columns: {
         name: {
@@ -98,6 +169,13 @@ It is possible that we will need to extend the above spec to include minimum and
                     label: 'Removed',
                 },
             ],
+            listHandling: {
+                style: 'element',
+                value: 'div',
+                props: {
+                    className: 'person-type',
+                },
+            }
         },
         enabled: {
             label: 'Enabled',
@@ -105,6 +183,24 @@ It is possible that we will need to extend the above spec to include minimum and
             filter: 'boolean',
         },
     },
+    globalActions: [
+        {
+            action: 'download-csv',
+            label: 'Download CSV',
+            icon: 'download',
+            func: function (data, queryString) {
+                window.open('/api/generic/download/csv' + queryString)
+            }
+        },
+        {
+            action: 'download-pdf',
+            label: 'Download PDF',
+            icon: 'file-pdf',
+            func: function (data, queryString) {
+                window.open('/api/generic/download/pdf' + queryString)
+            }
+        }
+    ]
 }
 ```
 
@@ -170,4 +266,3 @@ The results JSON should return the following structure:
     ]
 }
 ```
-

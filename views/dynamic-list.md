@@ -162,3 +162,20 @@ extra_filters = [
     }
 ]
 ```
+
+We then need to create a custom filter on the serializer:
+
+```python
+def filter_[field_name](self, queryset, value):
+    return queryset.filter([field_name]=value)
+```
+
+E.g.:
+
+```python
+def filter_exclude_z(self, queryset, value):
+        if value == 'true':
+            return queryset.exclude(job_number__istartswith="Z")
+        else:
+            return queryset
+```

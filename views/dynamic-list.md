@@ -1,17 +1,18 @@
-## Including in the project
+# URLs
 
-To include the generic admin dashboard in a project, you must include the following url groups:
+To include the generic admin dashboard in a project, you must include the following urls to your project:
 
 ```python
 url(
-    r'some-url-for-generic-admin',
+    r'admin/generic/',
     include('cotidia.admin.urls.admin', namespace="generic-admin")
 ),
 url(
-    r'some-url-for-generic-api',
+    r'api/generic/',
     include('cotidia.admin.urls.api', namespace="generic-api")
 ),
 ```
+
 You will also need to ensure you have the up to date admin installed. Once you have included the URLS you will be able to access the dynamic admin search at `/your/defined/url/list-object/:call_me_hand_tone2:content_type_id`
 
 ## Custom serialisers

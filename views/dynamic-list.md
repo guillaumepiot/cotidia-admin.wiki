@@ -154,9 +154,9 @@ Options:
 ```python
 extra_filters = [
     {
-        field: 'exclude_z',
-        label: 'Exclude Z jobs',
-        type: 'boolean',
+        'field': 'exclude_z',
+        'label': 'Exclude Z jobs',
+        'type': 'boolean',
     }
 ]
 ```

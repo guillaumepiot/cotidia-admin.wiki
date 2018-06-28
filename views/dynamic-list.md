@@ -66,9 +66,10 @@ class SomeSerializer(AdminModelSerializer):
 Fields from the model in the sub-serializer can now be displayed, or used to filter or order data in the api.
 
 Fields are accessed using the `__` syntax of the django ORM 
-## Customizing serializer fields
 
-You can override any of the default data about a field like so:
+## Customizing the serializer
+
+All options are set inside the `SearchProvider` class:
 
 ```python
 from cotidia.admin.serializers import AdminModelSerializer
@@ -78,29 +79,17 @@ class SomeSerializer(AdminModelSerializer):
         fields = '__all__'
 
     class SearchProvider:
-        display_field = 'id',
-        field_representation = {
-            
-            'model_field': {
-                'label': 'label',
-                'display': 'verbatim',
-                'filter': 'text', # The 
-            },
-
-        }
-        default_columns = ['model_field1', 'model_field2', 'model_field3']
-        list_fields = {
-            "left": {
-                "top": "name",
-                "bottom": "type",
-            },
-            "right": {
-                "top": "price",
-            },
-        }
+        display_field = 'id'
 ```
 
-Where model field is the internal name of a field on `SomeModel`.
+## Data settings
+
+### `default_order_by`
+
+Set which column we should use to order the list if no order information is passed.
+
+E.g.: `default_order_by = 'start_date'`
+
 ### display_field
 
 This is the field that is used to display the serializer if the serializer is used as a sub serializer with `many=True`.

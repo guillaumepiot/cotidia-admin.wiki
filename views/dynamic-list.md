@@ -15,24 +15,39 @@ url(
 
 You will also need to ensure you have the up to date admin installed. Once you have included the URLS you will be able to access the dynamic admin search at `/your/defined/url/list-object/:call_me_hand_tone2:content_type_id`
 
-## Custom serialisers
+# Serialisers
 
-### Using a custom serialiser
+## Import from an expected location
 
-To use a custom serialiser for a model, you must point to it like this from the model:
+By default, the view will try to import the serializer in `app.serializers.ModelDynamicListSerializer`.
+
+## Declare your own serializer
+
+If you need to create your own serializer in another location, yo uwill need to create a custom url view for it:
 
 ```python
-class Lender(models.Model):
-    class SearchProvider:
-        def serializer():
-            from invest.serializers import LenderSerializer
-            return LenderSerializer
-````
+from django.urls import path, reverse_lazy
 
-There are two things to note here:
+from cotidia.admin.views.generic import AdminGenericListView
 
-- The import is inside a function (with no arguments). This is to prevent circular import exceptions due to `ModelSerializers` needing to import the model themselves.
-- This option is defined in the `SearchProvider` class, not the Django `Meta` class.
+from callsheet.serializers.finance import (
+    FinanceCallsheetSerializer
+
+urlpatterns = [
+    path(
+        '',
+        AdminGenericListView.as_view(),
+        {
+            'model': "callsheet",
+            'app_label': "callsheet",
+            'serializer_class': FinanceCallsheetSerializer,
+            'endpoint': reverse_lazy("callsheet-api:finance-main"),
+        },
+        name='finance-main'
+    ),
+]
+
+```
 
 ### Sub serialisers
 

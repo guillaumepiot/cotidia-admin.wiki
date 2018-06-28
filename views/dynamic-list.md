@@ -141,7 +141,7 @@ The column names can be any of the ones that are specified in the column config 
 
 Any of the keys can be excluded, but they must be provided in that shape. If you only want one item of detail on the left or right, just include one of `top` or `bottom` for that sub-dict. Most of the time you'll want `top` as that has better prominence 9styling-wise) when rendered on the page.
 
-## `extra_filters`
+### `extra_filters`
 
 - Type: `list` of `dict`
 

@@ -151,6 +151,8 @@ Options:
 - `label`: the form field label
 - `type`: the type of field
 
+E.g.:
+
 ```python
 extra_filters = [
     {

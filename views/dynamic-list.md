@@ -86,9 +86,11 @@ class SomeSerializer(AdminModelSerializer):
 
 ### `default_order_by`
 
+- Type: `list`
+
 Set which column we should use to order the list if no order information is passed.
 
-E.g.: `default_order_by = 'start_date'`
+E.g.: `default_order_by = ['start_date']`
 
 ### display_field
 

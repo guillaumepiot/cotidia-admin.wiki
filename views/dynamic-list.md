@@ -143,15 +143,15 @@ Any of the keys can be excluded, but they must be provided in that shape. If you
 
 ### `extra_filters`
 
-Declare a dictionary of available filters which are not directly correlated to the model fields. This needs to be used in conjunction with `toolbarFilters` or `sidebarFilters` to appear in the UI.
+Declare a dictionary (where the key of each item is the filter's internal reference) of available filters which are not directly correlated to the model fields. This needs to be used in conjunction with `toolbarFilters` or `sidebarFilters` to actually appear in the UI.
 
 - Type: `dict`
 
 Options:
 
-- `key`: the filter name
 - `label`: the form field label
-- `type`: the type of field
+- `type`: the type of field - `text`, `choice`, `boolean`, `number` or `date`
+- `options`: if the type is `choice`, this is a list of `value`/`label` objects as per a column's filters.
 
 E.g.:
 

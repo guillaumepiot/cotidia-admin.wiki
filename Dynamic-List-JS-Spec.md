@@ -2,15 +2,15 @@
 
 ### Config spec
 
-- `authToken`: The currently-authenticated user's authorisation token to be sent with API requests as the bearer token.
-- `endpoint`: search URL API endpoint. This needs to include anything that will uniquely identify
-- `detailURL`: A prototype URL that is used to generate the actual URL that clicking on a row will take the user to.
+- `authToken`: *required* The currently-authenticated user's authorisation token to be sent with API requests as the bearer token.
+- `endpoint`: *required* The search URL API endpoint. This needs to include anything that will uniquely identify the search, e.g. query string parameters for content type, etc. if using a "generic" endpoint.
+- `detailURL`: *optional* A prototype URL that is used to generate the actual URL that clicking on a row will take the user to.
 
     If this is not specified or is `null`, the rows are not clickable. Otherwise it is in the following form `"/path/to/detail-page/:field"` where any dynamic parts of the URL are specified as 'tag' syntax with a colon followed by the field name to lookup on the final item.
 
     Example: `/admin/person/:uuid` will create the URL by replacing `:uuid` with the result item's `uuid` field. the entity being searched (e.g. `?model=investor`)
 
-- `batchActions`: An optional array (list) of objects (dicts) that correspond to all the batch actions that can be performed on the search results.
+- `batchActions`: *optional* An array (list) of objects (dicts) that correspond to all the batch actions that can be performed on the search results.
 
     If this is specified and has at least one item, each search result will have a checkbox next to it to allow for multiple selection.
 
@@ -24,15 +24,15 @@
     - `onSuccess`: An optional function to call if the endpoint POST response is a `2xx` one. A single argument is passed to the function, which will be the JSON-decoded response text.
     - `onError`: An optional function to call if the endpoint POST response is not `2xx` one (i.e. 4xx or 5xx) or if the request fails entirely. A single argument is passed to the function, which will be either the JSON-decoded response text if the response text can be decoded as JSON or the response text as a single string if not or the exception that was thrown if the request could not be performed.
     - `onComplete`: An optional function to call after the batch action request has been made. This will be called regardless of whether the request succeeded with a `2xx` response, a non-`2xx` response or failed entirely.
-- `defaultColumns`: an optional (though this really should be passed if you want a usable UI) array (list) of the default (initial) columns that should on the page. Each entry should be the 'internal' identifier of the column (i.e. the keys of the columns array) in the correct order.
-- `defaultOrderBy`: an optional string that represents the default (initial) sort column and direction, in the same format as that which is provided to the eventual search API endpoint (see below), e.g. `-name` for `name` descending. If this is not passed, the first column from `defaultColumns` above will be used.
-- `defaultFilters`: an optional object (dict) that represents the default (initial) filters - the object should be keyed by the columns' internal names and have values that are the filtered values. These should be native types where appropriate (i.e. `boolean`s for boolean filters, `number`s for numeric ones) and only `string`s where the filter's value cannot be represented natively (e.g. dates).
-- `extraFilters`: an optional array (list) of objects (dicts) that represent extra filters to display in the search/filter bar. The objects have the followinf shape:
+- `defaultColumns`:  *optional* (while optional, this really should be passed if you want a usable UI, as it's otherwise default to not showing any columns) An array (list) of the default (initial) columns that should on the page. Each entry should be the 'internal' identifier of the column (i.e. the keys of the columns array) in the correct order.
+- `defaultOrderBy`: *optional* A string that represents the default (initial) sort column and direction, in the same format as that which is provided to the eventual search API endpoint (see below), e.g. `-name` for `name` descending. If this is not passed, the first column from `defaultColumns` above will be used.
+- `defaultFilters`: *optional* An object (dict) that represents the default (initial) filters - the object should be keyed by the columns' internal names and have values that are the filtered values. These should be native types where appropriate (i.e. `boolean`s for boolean filters, `number`s for numeric ones) and only `string`s where the filter's value cannot be represented natively (e.g. dates).
+- `extraFilters`: *optional* An array (list) of objects (dicts) that represent extra filters to display in the search/filter bar. The objects have the followinf shape:
     - `field`: The field to send to the search API when the filter is active.
     - `label`: The human-readable label for this filter.
     - `type`: The type of filter (only `'boolean'` is supported currently).
-- `overrideStoredConfig`: an optional boolean value (defaults to `false`) that specified whether the above `default*` configurations should override any remembered configuration.
-- `columns`: an object (dict) of all available columns with configuration options for each. The key for each entry is the 'internal' identifier, which will be the field in the results JSON that we use to read the value, and the GET parameter we use to perform any filtering/ordering.
+- `overrideStoredConfig`: *optional* An boolean value (which defaults to `false` if not present) that specified whether the above `default*` configurations should override any remembered configuration.
+- `columns`: *required* An object (dict) of all available columns with configuration options for each. The key for each entry is the 'internal' identifier, which will be the field in the results JSON that we use to read the value, and the GET parameter we use to perform any filtering/ordering.
     - `label`: The human-readable label for the column.
     - `display`: How the field's value should be displayed.
 
@@ -79,7 +79,7 @@
         - `style`: One of `'string'` or `'element'`
         - `value`: If style is 'string', it is the string with which to separate list items (e.g. `', '`), if style is 'element' it is the HTML element to use to wrap each list item (e.g. `'div'` or `'p'`).
         - `props`: If style is 'element' you can also specify props to add to the HTML element wrapper (e.g. `{ className: 'something-here' }`)
-- `globalActions`: An array (list) of objects (dicts) of extra action buttons that will reside in the search/filter bar.
+- `globalActions`: *optional* An array (list) of objects (dicts) of extra action buttons that will reside in the search/filter bar.
 
     The buttons, when clicked, trigger a simple action and do not act like batch actions or filters, etc.
 
@@ -91,7 +91,7 @@
     - `func`: The function to call when the button is clicked. The function is passed two arguments:
         - `data`: An object representing the current state of the filters, ordering, etc. that would be used to generate the query string for the search API endpoint.
         - `queryString`: The generated query string based on the above data.
-- `categoriseBy`: An object that, if specified, will enable categorisation of the search results. The search results are categorised by a specific column/field and the categorisation is done naïvely in order.
+- `categoriseBy`: *optional* An object that, if specified, will enable categorisation of the search results. The search results are categorised by a specific column/field and the categorisation is done naïvely in order.
 
     Ordering is disabled in the UI for all columns, however the `defaultOrderBy` setting will still take effect, and should be used to set a sensible ordering column that complements the `categoriseBy` setting.
     Categorisation of the search results only works in `table` mode.
@@ -100,7 +100,7 @@
 
     - `column`: The field/column on the result item to use as the value to track for changes
     - `display`: How to format that value for display. Specified in the exact same format as column config's `display` property.
-- `config`: An object that specifies extar config for the UI. The object itself and all keys are optional. Possible properties:
+- `config`: *optional* An object that specifies extar config for the UI. The object itself and all keys are optional. Possible properties:
     - `dateFormat`: A formatting string (see [`moment`'s docs](https://momentjs.com/docs/#/displaying/)) that is used to format anything that is considered to be a date. Default `'D MMM YYYY'`.
     - `datetimeFormat`: A formatting string (see [`moment`'s docs](https://momentjs.com/docs/#/displaying/)) that is used to format anything that is considered to be a datetime. Default `'D MMM YYYY @ HH:mm'`
     - `primaryColor`: A colour hex string (with `#` prefix) used to colour the selected date range in the date picker (a bit specific I know, but it's specified in code not in CSS so what can I do?). Default `'#00abd3'` (which is Sixteen's default primary colour).
@@ -111,7 +111,15 @@
         - `props`: If style is 'element' you can also specify props to add to the HTML element wrapper (e.g. `{ className: 'something-here' }`)
 
 
-It is possible that we will need to extend the above spec to include minimum and maximum values allowable for number and date filters (and step for number filters). As such, we may introduce a key that handles all filter options, rather than having the filter options on the main config object for a column.
+In summary, the following properties are absolutely required:
+
+- `authToken`
+- `columns`
+- `endpoint`
+
+The following are recommended:
+
+- `defaultColumns` - just so that, initially, a user seems something sensible
 
 ## Example JS config
 

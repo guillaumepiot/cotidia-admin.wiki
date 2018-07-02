@@ -230,3 +230,39 @@ E.g.:
 ```python
 primary_color = '#d50000'
 ```
+
+### `date_format`
+
+A formatting string (see [`moment`'s docs](https://momentjs.com/docs/#/displaying/)) that is used to format anything that is considered to be a date. Default `'D MMM YYYY'`.
+
+- Type: `string`
+
+E.g.:
+
+```python
+date_format = 'D MMM YYYY'
+```
+
+### `datetime_format`
+
+A formatting string (see [`moment`'s docs](https://momentjs.com/docs/#/displaying/)) that is used to format anything that is considered to be a datetime. Default `'D MMM YYYY @ HH:mm'`
+
+- Type: `string`
+
+E.g.:
+
+```python
+date_format = 'D MMM YYYY @ HH:mm'
+```
+
+### `columns_configurable`
+
+Whether columns should be configurable (i.e. the "show columns" button with the modal and checkboxes to turn them on and off). Default `True`.
+
+- Type: `boolean`
+
+E.g.:
+
+```python
+columns_configurable = False
+```

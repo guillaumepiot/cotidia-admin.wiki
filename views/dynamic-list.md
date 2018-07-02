@@ -190,3 +190,31 @@ sidebarFilters: [
     'exclude_z_jobs',
 ]
 ```
+
+### `toolbar_filters`
+
+Declare which filters should appear in the toolbar.
+
+- Type: `list`
+
+E.g.:
+
+```python
+toolbarFilters: [
+    'exclude_z_jobs',
+]
+```
+
+### `sidebar_filters`
+
+Declare which filters should appear in the sidebar.
+
+- Type: `list`
+
+E.g.:
+
+```python
+sideFilters: [
+    'exclude_z_jobs',
+]
+```

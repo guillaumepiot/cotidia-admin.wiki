@@ -183,10 +183,10 @@ def filter_exclude_z(self, queryset, value):
 
 > You will then need to add this filter to the toolbar or sidebar filters:
 > ```python
-toolbarFilters: [
+toolbar_filters = [
     'exclude_z_jobs',
 ],
-sidebarFilters: [
+sidebar_filters = [
     'exclude_z_jobs',
 ]
 ```
@@ -200,7 +200,7 @@ Declare which filters should appear in the toolbar.
 E.g.:
 
 ```python
-toolbarFilters: [
+toolbar_filters = [
     'exclude_z_jobs',
 ]
 ```
@@ -214,7 +214,19 @@ Declare which filters should appear in the sidebar.
 E.g.:
 
 ```python
-sidebarFilters: [
+sidebar_filters = [
     'exclude_z_jobs',
 ]
+```
+
+### `primary_color`
+
+Declare the base color to use in the UI (date picker for example).
+
+- Type: `hexcode`
+
+E.g.:
+
+```python
+primary_color = '#d50000'
 ```

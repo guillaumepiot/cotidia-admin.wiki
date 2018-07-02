@@ -27,10 +27,15 @@
 - `defaultColumns`:  *optional* (while optional, this really should be passed if you want a usable UI, as it's otherwise default to not showing any columns) An array (list) of the default (initial) columns that should on the page. Each entry should be the 'internal' identifier of the column (i.e. the keys of the columns array) in the correct order.
 - `defaultOrderBy`: *optional* A string that represents the default (initial) sort column and direction, in the same format as that which is provided to the eventual search API endpoint (see below), e.g. `-name` for `name` descending. If this is not passed, the first column from `defaultColumns` above will be used.
 - `defaultFilters`: *optional* An object (dict) that represents the default (initial) filters - the object should be keyed by the columns' internal names and have values that are the filtered values. These should be native types where appropriate (i.e. `boolean`s for boolean filters, `number`s for numeric ones) and only `string`s where the filter's value cannot be represented natively (e.g. dates).
-- `extraFilters`: *optional* An array (list) of objects (dicts) that represent extra filters to display in the search/filter bar. The objects have the followinf shape:
-    - `field`: The field to send to the search API when the filter is active.
+- `extraFilters`: *optional* An object (dict) that represents extra filters outside of those provided by the columns. The objects are keyed by their internal reference name (which will also be the field/parameter used when sending the filters to the API) and have the following shape:
     - `label`: The human-readable label for this filter.
-    - `type`: The type of filter (only `'boolean'` is supported currently).
+    - `type`: The type of filter (only `'boolean'` is supported currently). Possible values:
+        - `boolean`
+        - `text`
+        - `number`
+        - `date`
+        - `choice`
+    - `options`: If the `type` is set to `'choice'`, this is an array (list) of `value`/`label` object (dicts) that represent the available choices. Only one option can be selected at a given time as the filter will render as a `select`-style dropdown. This is in contradiction to the columns filters, which are presented as a list of checkboxes, multiple of which can be selected. The API should be able to support multiple values, however, as we may work on a way to make this happen in the future.
 - `overrideStoredConfig`: *optional* An boolean value (which defaults to `false` if not present) that specified whether the above `default*` configurations should override any remembered configuration.
 - `columns`: *required* An object (dict) of all available columns with configuration options for each. The key for each entry is the 'internal' identifier, which will be the field in the results JSON that we use to read the value, and the GET parameter we use to perform any filtering/ordering.
     - `label`: The human-readable label for the column.
@@ -100,6 +105,8 @@
 
     - `column`: The field/column on the result item to use as the value to track for changes
     - `display`: How to format that value for display. Specified in the exact same format as column config's `display` property.
+- `toolbarFilters`: *optional* An array (list) or filters to include in the toolbar. This should be an array of the filter's "internal references", and the filters will be output in the order specified.
+- `sidebarFilters`: *optional* An array (list) or filters to include in the sidebar. This should be an array of the filter's "internal references", and the filters will be output in the order specified.
 - `config`: *optional* An object that specifies extar config for the UI. The object itself and all keys are optional. Possible properties:
     - `dateFormat`: A formatting string (see [`moment`'s docs](https://momentjs.com/docs/#/displaying/)) that is used to format anything that is considered to be a date. Default `'D MMM YYYY'`.
     - `datetimeFormat`: A formatting string (see [`moment`'s docs](https://momentjs.com/docs/#/displaying/)) that is used to format anything that is considered to be a datetime. Default `'D MMM YYYY @ HH:mm'`

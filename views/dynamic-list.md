@@ -143,24 +143,25 @@ Any of the keys can be excluded, but they must be provided in that shape. If you
 
 ### `extra_filters`
 
-- Type: `list` of `dict`
+Declare a dictionary of available filters which are not directly correlated to the model fields. This needs to be used in conjunction with `toolbarFilters` or `sidebarFilters` to appear in the UI.
+
+- Type: `dict`
 
 Options:
 
-- `field`: the field to filter by
+- `key`: the filter name
 - `label`: the form field label
 - `type`: the type of field
 
 E.g.:
 
 ```python
-extra_filters = [
-    {
-        'field': 'exclude_z',
+extra_filters = {
+    'exclude_z': {
         'label': 'Exclude Z jobs',
         'type': 'boolean',
     }
-]
+}
 ```
 
 We then need to create a custom filter on the serializer:
@@ -178,4 +179,17 @@ def filter_exclude_z(self, queryset, value):
             return queryset.exclude(job_number__istartswith="Z")
         else:
             return queryset
+```
+
+> You will then need to add this filter to the toolbar or sidebar filters:
+> ```python
+toolbarFilters: [
+    'exclude_z_jobs',
+]
+
+# Or
+
+sidebarFilters: [
+    'exclude_z_jobs',
+],
 ```

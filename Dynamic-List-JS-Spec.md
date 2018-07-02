@@ -29,7 +29,7 @@
 - `defaultFilters`: *optional* An object (dict) that represents the default (initial) filters - the object should be keyed by the columns' internal names and have values that are the filtered values. These should be native types where appropriate (i.e. `boolean`s for boolean filters, `number`s for numeric ones) and only `string`s where the filter's value cannot be represented natively (e.g. dates).
 - `extraFilters`: *optional* An object (dict) that represents extra filters outside of those provided by the columns. The objects are keyed by their internal reference name (which will also be the field/parameter used when sending the filters to the API) and have the following shape:
     - `label`: The human-readable label for this filter.
-    - `type`: The type of filter (only `'boolean'` is supported currently). Possible values:
+    - `filter`: The type of filter. Possible values:
         - `boolean`
         - `text`
         - `number`

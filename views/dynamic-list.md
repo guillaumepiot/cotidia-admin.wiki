@@ -270,6 +270,7 @@ columns_configurable = False
 ### `list_handling`
 
 How the UI should treat a list if it is returned in the results. This config will be used if none is present on any column with a list, and the default is to separate by the string `', '`. This is an object with the following shape:
+
 - Type: `dict`
 
 Options:
@@ -287,5 +288,26 @@ list_handling = {
     'props': {
         'className': 'primary'
     }
+}
+```
+
+### `categorise_by`
+
+An object that, if specified, will enable categorisation of the search results. The search results are categorised by a specific column/field and the categorisation is done naïvely in order.
+
+Ordering is disabled in the UI for all columns, however the `defaultOrderBy` setting will still take effect, and should be used to set a sensible ordering column that complements the `categoriseBy` setting.
+Categorisation of the search results only works in `table` mode.
+
+- Type: `dict`
+
+Options:
+
+- `column`: The field/column on the result item to use as the value to track for changes
+- `display`: How to format that value for display. Specified in the exact same format as column config's `display` property.
+
+```python
+categorise_by = {
+    'column': 'job_date',
+    'display': 'verbatim'
 }
 ```

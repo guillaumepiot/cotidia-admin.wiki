@@ -185,11 +185,8 @@ def filter_exclude_z(self, queryset, value):
 > ```python
 toolbarFilters: [
     'exclude_z_jobs',
-]
-
-# Or
-
+],
 sidebarFilters: [
     'exclude_z_jobs',
-],
+]
 ```

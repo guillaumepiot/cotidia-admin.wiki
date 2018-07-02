@@ -308,6 +308,6 @@ Options:
 ```python
 categorise_by = {
     'column': 'job_date',
-    'display': 'verbatim'
+    'display': 'date'
 }
 ```

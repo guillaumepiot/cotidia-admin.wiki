@@ -214,7 +214,7 @@ Declare which filters should appear in the sidebar.
 E.g.:
 
 ```python
-sideFilters: [
+sidebarFilters: [
     'exclude_z_jobs',
 ]
 ```

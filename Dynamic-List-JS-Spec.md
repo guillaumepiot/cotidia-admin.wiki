@@ -4,6 +4,7 @@
 
 - `authToken`: *required* The currently-authenticated user's authorisation token to be sent with API requests as the bearer token.
 - `endpoint`: *required* The search URL API endpoint. This needs to include anything that will uniquely identify the search, e.g. query string parameters for content type, etc. if using a "generic" endpoint.
+- `title`: *required* The title to output in the header area (`.content__head > .content__title`).
 - `detailURL`: *optional* A prototype URL that is used to generate the actual URL that clicking on a row will take the user to.
 
     If this is not specified or is `null`, the rows are not clickable. Otherwise it is in the following form `"/path/to/detail-page/:field"` where any dynamic parts of the URL are specified as 'tag' syntax with a colon followed by the field name to lookup on the final item.

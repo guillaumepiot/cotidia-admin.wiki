@@ -319,3 +319,12 @@ If specified, clicking on the row will redirect to the item detail view. It is i
 - Type: `string`
 
 Example: `/admin/person/:uuid` will create the URL by replacing `:uuid` with the result item's `uuid` field. the entity being searched (e.g. `?model=investor`)
+
+### `enable_detail_url`
+
+Enable the detail url to be used to click on a table row. Default to `True`.
+
+> Please note that if not set to `False`, you will need to provide another mean of accessing the date, such as a link in one data column.
+
+- Type: `boolean`
+

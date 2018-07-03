@@ -311,3 +311,11 @@ categorise_by = {
     'display': 'date'
 }
 ```
+
+### `detail_url`
+
+If specified, clicking on the row will redirect to the item detail view. It is in the following form `"/path/to/detail-page/:field"` where any dynamic parts of the URL are specified as 'tag' syntax with a colon followed by the field name to lookup on the final item.
+
+- Type: `string`
+
+Example: `/admin/person/:uuid` will create the URL by replacing `:uuid` with the result item's `uuid` field. the entity being searched (e.g. `?model=investor`)

@@ -67,7 +67,7 @@
     - `filter`: The type of filter this column uses. If `null` or not present the field is not filterable. Possible values:
         - `text`: This is a simple 'icontains'-style text lookup.
         - `choice`: The user can pick from a defined list of options (see `options` below).
-        - `boolean`: The user can select from "Yes" and "No" (or both), but the value will be passed into the search query as `"1"` and `"0"` respectively.
+        - `boolean`: The user can select from "Yes" and "No" (or both), but the value will be passed into the search query as `"true"` and `"false"` respectively.
         - Will not yet be handled by the frontend:
             - `number`: This is a numeric filter and will pass its value into the search query in one of four formats, mimicking Python slice syntax:
                 - `"n"` exactly `n`
@@ -91,7 +91,7 @@
 
     The objects have the following shape:
 
-    - `action`: A unique machine0-readable name to give to the action.
+    - `action`: A unique machine-readable name to give to the action.
     - `label`: The human-reasdable label for the action - this will be displayed in the button unless `icon` is also supplied, in which case it'll be used for the button's title (tooltip).
     - `icon`: A Font Awesome icon to use to make this button an icon-only button.
     - `func`: The function to call when the button is clicked. The function is passed two arguments:
@@ -152,13 +152,14 @@ The following are recommended:
         type: ['unsubscribed'],
         exclude_archived: true,
     },
-    extraFilters: [
-        {
-            field: 'exclude_archived',
+    extraFilters: {
+        exclude_archived: {
             label: 'Exclude archived',
-            type: 'boolean',
+            filter: 'boolean',
         },
-    ],
+    },
+    toolbarFilters: ['exclude_archived'],
+    sidebarFilters: ['email', 'exclude_archived', 'enabled'],
     overrideStoredConfig: true,
     columns: {
         name: {
@@ -242,7 +243,7 @@ The query that is sent when a user performs a search will made up as follows:
 
 ### Example search query
 
-    /api/search?content_type_id=89&_q=type+here&_order=-age&name=alex&type=unsubscribed&type=removed&enabled=1
+    /api/search?content_type_id=89&_q=type+here&_order=-age&name=alex&type=unsubscribed&type=removed&enabled=true
     \____________________________/\___________/\__________/\________/\_____________________________/\________/
        The endpoint as specified    Generic       Order    name field     type field is either        enabled
              in the config           query       by age     contains    "unsubscribed" or "removed"   field is
@@ -264,7 +265,7 @@ The results JSON should return the following structure:
 ```json
 {
     "count": 100,
-    "next": "http://example.com/api/search?content_type_id=89&_q=some+search&_order=-age&email=cotidia&enabled=1&offset=5",
+    "next": "http://example.com/api/search?content_type_id=89&_q=some+search&_order=-age&email=cotidia&enabled=true&offset=5",
     "previous": null,
     "results": [
         {

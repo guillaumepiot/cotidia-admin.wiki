@@ -89,7 +89,6 @@
     - `editEndpoint`: The endpoint to send a `PATCH` call to with the field that changed when an edit is saved. Notes:
         - As mentioned, the HTTP verb used will be `PATCH`. The content type will be `multipart/form-data` (not JSON). It will contain only a single key-value pair, the column/field being edited.
         - The current search result will automatically be refreshed if this returns a `2xx` response. Any other response is deemed to be failure, and is not currently handled (i.e. there is no validation).
-            - There is currently a bug in this in that the pagination will be reset to page 1, rather than the current exact view being refreshed.
         - This field can be provided with a `:uuid` placeholder as other endpoints, which is how the endpoint will know which row is being edited. However, unlike the other endpoint configuration keys, *only* `uuid` is supported currently. If more is required I can do this, so just let me know.
 - `globalActions`: *optional* An array (list) of objects (dicts) of extra action buttons that will reside in the search/filter bar.
 

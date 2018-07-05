@@ -328,3 +328,9 @@ Enable the detail url to be used to click on a table row. Default to `True`.
 
 - Type: `boolean`
 
+### `sidebar_starts_shown`
+
+Wether to show the filter sidebar by default. Default to `False`.
+
+- Type: `boolean`
+

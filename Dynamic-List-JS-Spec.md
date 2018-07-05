@@ -122,7 +122,7 @@
         - `style`: One of `'string'` or `'element'`
         - `value`: If style is 'string', it is the string with which to separate list items (e.g. `', '`), if style is 'element' it is the HTML element to use to wrap each list item (e.g. `'div'` or `'p'`).
         - `props`: If style is 'element' you can also specify props to add to the HTML element wrapper (e.g. `{ className: 'something-here' }`)
-
+    - `sidebarStartsShown`: Whether the dynamic list should launch with the filter sidebar already showing (if, it would be able to be shown in the first place).
 
 In summary, the following properties are absolutely required:
 
@@ -197,12 +197,14 @@ The following are recommended:
                 props: {
                     className: 'person-type',
                 },
-            }
+            },
         },
         enabled: {
             label: 'Enabled',
             display: 'boolean',
             filter: 'boolean',
+            editable: true,
+            editEndpoint: '/api/person/:uuid/update',
         },
     },
     globalActions: [
@@ -220,9 +222,13 @@ The following are recommended:
             icon: 'file-pdf',
             func: function (data, queryString) {
                 window.open('/api/generic/download/pdf' + queryString)
-            }
-        }
-    ]
+            },
+        },
+    ],
+    config: {
+        dateFormat: 'MMMM D, YYYY', // American
+        sidebarStartsShown: true,
+    }
 }
 ```
 

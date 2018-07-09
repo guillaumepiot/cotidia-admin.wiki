@@ -334,6 +334,12 @@ Wether to show the filter sidebar by default. Default to `False`.
 
 - Type: `boolean`
 
+### `title`
+
+The title to show in the header. If not supplied, defaults to the verbose plural name of the model, which is fine in most cases.
+
+- Type: `string`
+
 ## Custom methods
 
 ### `get_queryset`

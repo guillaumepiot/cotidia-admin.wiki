@@ -340,6 +340,17 @@ The title to show in the header. If not supplied, defaults to the verbose plural
 
 - Type: `string`
 
+### `global_actions`
+
+A list of actions to include in the footer bar. These actions are not batch actions (i.e. don't rely on selections being made) but are 'global' actions that can be performed at any time. Because these actions are supposed to be related to the current search query, however, the action function is passed the filter dict and query string for the current search. The action function can, however, do what it wants with that information.
+
+Each action is a dict with the following keys:
+
+- `action` - A string representing a unique identifier for the action (recommended to be slug style, e.g. `'export-as-csv'`)
+- `label` - A string that is the text to be output on the button for the action (e.g. `'Download CSV'`)
+- `icon` - An optional string that, if specified, will make a Font Awesome icon be displayed with the button (e.g. `'file-excel'`)
+- `function_template` - A string that points to a template to render in order to get the JS code for the action. Used in a similar way to `function_template` in a `field_representation` field, when its `display` is set to `'function'`. See the [JS doc](Dynamic-List-JS-Spec) for how the function is called.
+
 ## Custom methods
 
 ### `get_queryset`

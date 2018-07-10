@@ -97,8 +97,9 @@
     The objects have the following shape:
 
     - `action`: A unique machine-readable name to give to the action.
-    - `label`: The human-reasdable label for the action - this will be displayed in the button unless `icon` is also supplied, in which case it'll be used for the button's title (tooltip).
+    - `label`: The human-readable label for the action - this will be displayed in the button unless `icon` is also supplied, in which case it'll be used for the button's title (tooltip).
     - `icon`: A Font Awesome icon to use to make this button an icon-only button.
+    - `classes`: Any extra classes to add to the button's classlist.
     - `func`: The function to call when the button is clicked. The function is passed two arguments:
         - `data`: An object representing the current state of the filters, ordering, etc. that would be used to generate the query string for the search API endpoint.
         - `queryString`: The generated query string based on the above data.

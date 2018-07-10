@@ -349,6 +349,7 @@ Each action is a dict with the following keys:
 - `action` - A string representing a unique identifier for the action (recommended to be slug style, e.g. `'export-as-csv'`)
 - `label` - A string that is the text to be output on the button for the action (e.g. `'Download CSV'`)
 - `icon` - An optional string that, if specified, will make a Font Awesome icon be displayed with the button (e.g. `'file-excel'`)
+- `classes` - An optional string that will be added to the `btn`'s classlist if provided.
 - `function_template` - A string that points to a template to render in order to get the JS code for the action. Used in a similar way to `function_template` in a `field_representation` field, when its `display` is set to `'function'`. See the [JS doc](Dynamic-List-JS-Spec) for how the function is called.
 
 ## Custom methods

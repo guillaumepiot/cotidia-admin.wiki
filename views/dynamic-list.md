@@ -21,7 +21,24 @@ You will also need to ensure you have the up to date admin installed. Once you h
 
 By default, if no admin serialiazer is declared, it will create one on the fly. See https://code.cotidia.com/cotidia/core/blob/master/cotidia/core/models.py#L63 for reference.
 
-## Declare your own serializer
+## Create an admin serializer for your model
+
+Inherits from `cotidia.admin.serializers.AdminModelSerializer`:
+
+```python
+class ExampleAdminSerializer(AdminModelSerializer):
+    class Meta:
+        model = Model
+        exclude = [
+            "uuid",
+            "name"
+        ]
+
+    class SearchProvider:
+        display_field = "name"
+```
+
+## Declare your own serializer for the model
 
 You can declare against the model which serializer to use:
 
@@ -35,7 +52,7 @@ class DeclaredSerializerModel(BaseModel):
         admin_serializer = 'app.serializers.DeclaredModelSerializer'
 ```
 
-## Define a custom serializer
+## Define a custom serializer in the urls
 
 If you need to create your own serializer in another location, yo uwill need to create a custom url view for it:
 

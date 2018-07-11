@@ -17,11 +17,25 @@ You will also need to ensure you have the up to date admin installed. Once you h
 
 # Serialisers
 
-## Import from an expected location
+## Auto definition
 
-By default, the view will try to import the serializer in `app.serializers.ModelDynamicListSerializer`.
+By default, if no admin serialiazer is declared, it will create one on the fly. See https://code.cotidia.com/cotidia/core/blob/master/cotidia/core/models.py#L63 for reference.
 
 ## Declare your own serializer
+
+You can declare against the model which serializer to use:
+
+> Ensure that the model is inherited from `cotidia.core.models.BaseModel`
+
+```python
+from cotidia.core.models import BaseModel
+
+class DeclaredSerializerModel(BaseModel):
+    class SearchProvider:
+        admin_serializer = 'app.serializers.DeclaredModelSerializer'
+```
+
+## Define a custom serializer
 
 If you need to create your own serializer in another location, yo uwill need to create a custom url view for it:
 

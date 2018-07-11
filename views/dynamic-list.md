@@ -383,6 +383,18 @@ Each action is a dict with the following keys:
 - `classes` - An optional string that will be added to the `btn`'s classlist if provided.
 - `function_template` - A string that points to a template to render in order to get the JS code for the action. Used in a similar way to `function_template` in a `field_representation` field, when its `display` is set to `'function'`. See the [JS doc](Dynamic-List-JS-Spec) for how the function is called.
 
+```python
+global_actions = [
+    {
+        'action': 'export-as-csv',
+        'label': 'CSV',
+        'icon': 'file-excel',
+        'classes': 'btn--create',
+        'function_template': 'admin/callsheet/finance/js/finance-export-as-csv.js'
+    }
+]
+```
+
 ## Custom methods
 
 ### `get_queryset`

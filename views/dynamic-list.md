@@ -166,6 +166,9 @@ class SearchProvider:
             # Is the field editable
             'editable': True
 
+            # The api endpoint to use for updating the value
+            'editEndpoint': reverse('some-url')
+
             # What style of filter is used. Options:
             #     text, choice, boolean, number, date
             'filter': 'choice'

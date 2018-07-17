@@ -141,9 +141,9 @@ class SearchProvider:
         'field_name': {
             # How the field should be displayed
             # options: 
-            # verbatim, currency:[code](e.g. currency:GBP or currency:USD)
-            # date, datetime, boolean, link, link:tel, link:mailto, raw
-            # label, label:[type], file:[endpoint]:[extra_data], function
+            #     verbatim, currency:[code](e.g. currency:GBP or currency:USD)
+            #     date, datetime, boolean, link, link:tel, link:mailto, raw
+            #     label, label:[type], file:[endpoint]:[extra_data], function
             'display': 'verbatim'
             # This is for calculated fields to allow sensible ordering
             'ordering_fields': ['first_name','last_name'],

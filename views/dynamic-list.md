@@ -139,6 +139,9 @@ A field representation is a way of specifying various properties about how a fie
 class SearchProvider:
     field_representation = {
         'field_name': {
+            # The label at the top of the table
+            'label': 'How the field should be labelled'
+
             # How the field should be displayed
             # options: 
             #     verbatim, currency:[code](e.g. currency:GBP or currency:USD)
@@ -146,10 +149,17 @@ class SearchProvider:
             #     label, label:[type], file:[endpoint]:[extra_data], function
             # For more specific details:
             # https://code.cotidia.com/cotidia/admin/wikis/Dynamic-List-JS-Spec
-            'display': 'verbatim'
+            'display': 'function'
+
             # If the display is "function" you must specify the template the js 
             # function is defined in
             'function_template': 'some/path/to/js/template.js'
+            
+            # Specifies which aggregate to use at the bottom - if missing none
+            # is used. Options: 
+            #     sum, avg
+            "footer": "sum",
+
             # This is for calculated fields to allow sensible ordering
             'ordering_fields': ['first_name', 'last_name'],
         }

@@ -144,6 +144,8 @@ class SearchProvider:
             #     verbatim, currency:[code](e.g. currency:GBP or currency:USD)
             #     date, datetime, boolean, link, link:tel, link:mailto, raw
             #     label, label:[type], file:[endpoint]:[extra_data], function
+            # For more specific details:
+            # https://code.cotidia.com/cotidia/admin/wikis/Dynamic-List-JS-Spec
             'display': 'verbatim'
             # This is for calculated fields to allow sensible ordering
             'ordering_fields': ['first_name', 'last_name'],

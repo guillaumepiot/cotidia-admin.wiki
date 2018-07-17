@@ -143,7 +143,7 @@ class SearchProvider:
             'ordering_fields': ['first_name','last_name']
         }
     }
-
+```
 ## UI settings
 
 ### `default_columns`

@@ -35,6 +35,7 @@ The UI is using Sixteen for styling, although a dedicate set of styles is create
 ## Widgets
 
 - [Typeahead search](widgets/typeahead-search)
+- [Multiple select lookup](widgets/multiple-select-lookup)
 
 ## Settings
 

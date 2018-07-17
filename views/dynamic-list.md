@@ -134,8 +134,15 @@ While technically an optional attribute, if this is ommitted and the serializer 
 E.g.: `display_field = 'job_number'`
 
 ### `field_representation`
-
-@@TODO
+A field representation is a way of specifying various properties about how a field is displayed in the dynamic admin. A default field representation is generated but may be overriden in the search provider.
+```python
+class SearchProvider:
+    field_representation = {
+        'field_name': {
+            # This is for calculated fields to allow sensible ordering
+            'ordering_fields': ['first_name','last_name']
+        }
+    }
 
 ## UI settings
 

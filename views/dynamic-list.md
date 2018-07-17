@@ -162,6 +162,22 @@ class SearchProvider:
 
             # This is for calculated fields to allow sensible ordering
             'ordering_fields': ['first_name', 'last_name'],
+
+            # Is the field editable
+            'editable': True
+
+            # What style of filter is used. Options:
+            #     text, choice, boolean, number, date
+            'filter': 'choice'
+            
+            # Required if filter is "choice" a list of labels and values
+            'options': [{
+                'label': 'A label',
+                'value': 45,
+            },{
+                'label': 'Another label',
+                'value': 23,
+            }]
         }
     }
 ```

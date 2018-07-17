@@ -147,7 +147,7 @@ class SearchProvider:
             #     verbatim, currency:[code](e.g. currency:GBP or currency:USD)
             #     date, datetime, boolean, link, link:tel, link:mailto, raw
             #     label, label:[type], file:[endpoint]:[extra_data], function
-            # For more specific details:
+            # For more specific details (especially for file):
             # https://code.cotidia.com/cotidia/admin/wikis/Dynamic-List-JS-Spec
             'display': 'function'
 
@@ -168,6 +168,10 @@ class SearchProvider:
 
             # The api endpoint to use for updating the value
             'editEndpoint': reverse('some-url')
+
+            # The template that defines what js function should be called
+            # when the field is updated
+            'after_edit_function_template': 'some/js/file.js'
 
             # What style of filter is used. Options:
             #     text, choice, boolean, number, date

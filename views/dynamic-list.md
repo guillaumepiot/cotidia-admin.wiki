@@ -147,6 +147,9 @@ class SearchProvider:
             # For more specific details:
             # https://code.cotidia.com/cotidia/admin/wikis/Dynamic-List-JS-Spec
             'display': 'verbatim'
+            # If the display is "function" you must specify the template the js 
+            # function is defined in
+            'function_template': 'some/path/to/js/template.js'
             # This is for calculated fields to allow sensible ordering
             'ordering_fields': ['first_name', 'last_name'],
         }

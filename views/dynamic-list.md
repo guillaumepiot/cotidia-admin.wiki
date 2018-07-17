@@ -146,7 +146,7 @@ class SearchProvider:
             #     label, label:[type], file:[endpoint]:[extra_data], function
             'display': 'verbatim'
             # This is for calculated fields to allow sensible ordering
-            'ordering_fields': ['first_name','last_name'],
+            'ordering_fields': ['first_name', 'last_name'],
         }
     }
 ```

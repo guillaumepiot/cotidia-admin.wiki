@@ -37,7 +37,7 @@
         - `date`
         - `choice`
     - `options`: If the `type` is set to `'choice'`, this is an array (list) of `value`/`label` object (dicts) that represent the available choices. Only one option can be selected at a given time as the filter will render as a `select`-style dropdown. This is in contradiction to the columns filters, which are presented as a list of checkboxes, multiple of which can be selected. The API should be able to support multiple values, however, as we may work on a way to make this happen in the future.
-- `overrideStoredConfig`: *optional* An boolean value (which defaults to `false` if not present) that specified whether the above `default*` configurations should override any remembered configuration.
+- `ignoreStoredConfig`: *optional* An boolean value (which defaults to `false` if not present) that specified whether the remembered configuration should not be used for this view (and, by extension, any changes to the configuration should not be persisted).
 - `columns`: *required* An object (dict) of all available columns with configuration options for each. The key for each entry is the 'internal' identifier, which will be the field in the results JSON that we use to read the value, and the GET parameter we use to perform any filtering/ordering.
     - `label`: The human-readable label for the column.
     - `display`: How the field's value should be displayed.
@@ -166,7 +166,7 @@ The following are recommended:
     },
     toolbarFilters: ['exclude_archived'],
     sidebarFilters: ['email', 'exclude_archived', 'enabled'],
-    overrideStoredConfig: true,
+    ignoreStoredConfig: true,
     columns: {
         name: {
             label: 'Name',

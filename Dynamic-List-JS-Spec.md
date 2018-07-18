@@ -124,6 +124,13 @@
         - `value`: If style is 'string', it is the string with which to separate list items (e.g. `', '`), if style is 'element' it is the HTML element to use to wrap each list item (e.g. `'div'` or `'p'`).
         - `props`: If style is 'element' you can also specify props to add to the HTML element wrapper (e.g. `{ className: 'something-here' }`)
     - `sidebarStartsShown`: Whether the dynamic list should launch with the filter sidebar already showing (if, it would be able to be shown in the first place).
+- `listFields`: An object that defines the fields (columns) that should be used to render the list view. If this is specified, list view will be made available to the user. The object should have the following shape (though all properties are optional to keep an area blank):
+    - `left`:
+        - `top`: The field that should be rendered in the top-left list item area.
+        - `bottom`: The field that should be rendered in bottom-left list item area.
+    - `right`:
+        - `top`: The field that should be rendered in the top-right list item area.
+        - `bottom`: The field that should be rendered in bottom-right list item area.
 
 In summary, the following properties are absolutely required:
 

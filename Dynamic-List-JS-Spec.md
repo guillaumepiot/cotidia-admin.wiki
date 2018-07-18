@@ -37,7 +37,7 @@
         - `date`
         - `choice`
     - `options`: If the `type` is set to `'choice'`, this is an array (list) of `value`/`label` object (dicts) that represent the available choices. Only one option can be selected at a given time as the filter will render as a `select`-style dropdown. This is in contradiction to the columns filters, which are presented as a list of checkboxes, multiple of which can be selected. The API should be able to support multiple values, however, as we may work on a way to make this happen in the future.
-- `overrideStoredConfig`: *optional* An boolean value (which defaults to `false` if not present) that specified whether the above `default*` configurations should override any remembered configuration.
+- `ignoreStoredConfig`: *optional* An boolean value (which defaults to `false` if not present) that specified whether the remembered configuration should not be used for this view (and, by extension, any changes to the configuration should not be persisted).
 - `columns`: *required* An object (dict) of all available columns with configuration options for each. The key for each entry is the 'internal' identifier, which will be the field in the results JSON that we use to read the value, and the GET parameter we use to perform any filtering/ordering.
     - `label`: The human-readable label for the column.
     - `display`: How the field's value should be displayed.
@@ -68,17 +68,16 @@
         - `text`: This is a simple 'icontains'-style text lookup.
         - `choice`: The user can pick from a defined list of options (see `options` below).
         - `boolean`: The user can select from "Yes" and "No" (or both), but the value will be passed into the search query as `"true"` and `"false"` respectively.
-        - Will not yet be handled by the frontend:
-            - `number`: This is a numeric filter and will pass its value into the search query in one of four formats, mimicking Python slice syntax:
-                - `"n"` exactly `n`
-                - `"m:n"` between `m` and `n` (inclusive)
-                - `":n"` less than `n` (inclusive)
-                - `"n:"` greater than `n` (inclusive)
-            - `date`: This is a filter where a date picker will be presented to the user allowing them to choose a specific date or a date range. The filter's value will be passed into the search query in the same four (slice-like) formats as for numeric filters, and the dates will be formatted in ISO 8601 `YYYY-MM-DD` format:
-                - `"d"` exactly the date `d`
-                - `"d1:d2"` between `d1` and `d2` (inclusive)
-                - `":d"` which means on or before `d`
-                - `"d:"` which means on or after `d`
+        - `number`: This is a numeric filter and will pass its value into the search query in one of four formats, mimicking Python slice syntax:
+            - `"n"` exactly `n`
+            - `"m:n"` between `m` and `n` (inclusive)
+            - `":n"` less than `n` (inclusive)
+            - `"n:"` greater than `n` (inclusive)
+        - `date`: This is a filter where a date picker will be presented to the user allowing them to choose a specific date or a date range. The filter's value will be passed into the search query in the same four (slice-like) formats as for numeric filters, and the dates will be formatted in ISO 8601 `YYYY-MM-DD` format:
+            - `"d"` exactly the date `d`
+            - `"d1:d2"` between `d1` and `d2` (inclusive)
+            - `":d"` which means on or before `d`
+            - `"d:"` which means on or after `d`
     - `options`: An array (list) of key-value pairs of options for this field if it is a `choice`-type filter. Each entry in the array should be an object (dict) with `value` and `label` keys.
     - `orderable`: Whether or not the column is orderable. By default all columns are orderable, so this only need to be specified if you wish to turn ordering off by setting it to `false`. (Note that ordering is also disabled if `categoriseBy` is set, see that option for more details.)
     - `listHandling`: How the UI should treat a list if it is returned in the results. This is an object with the following shape:
@@ -90,6 +89,7 @@
         - As mentioned, the HTTP verb used will be `PATCH`. The content type will be `multipart/form-data` (not JSON). It will contain only a single key-value pair, the column/field being edited.
         - The current search result will automatically be refreshed if this returns a `2xx` response. Any other response is deemed to be failure, and is not currently handled (i.e. there is no validation).
         - This field can be provided with a `:uuid` placeholder as other endpoints, which is how the endpoint will know which row is being edited. However, unlike the other endpoint configuration keys, *only* `uuid` is supported currently. If more is required I can do this, so just let me know.
+    - `afterEdit`: A function that is called if the edit `PATCH` returns a 2xx response code. The new value is passed into that function.
 - `globalActions`: *optional* An array (list) of objects (dicts) of extra action buttons that will reside in the search/filter bar.
 
     The buttons, when clicked, trigger a simple action and do not act like batch actions or filters, etc.
@@ -124,6 +124,13 @@
         - `value`: If style is 'string', it is the string with which to separate list items (e.g. `', '`), if style is 'element' it is the HTML element to use to wrap each list item (e.g. `'div'` or `'p'`).
         - `props`: If style is 'element' you can also specify props to add to the HTML element wrapper (e.g. `{ className: 'something-here' }`)
     - `sidebarStartsShown`: Whether the dynamic list should launch with the filter sidebar already showing (if, it would be able to be shown in the first place).
+- `listFields`: An object that defines the fields (columns) that should be used to render the list view. If this is specified, list view will be made available to the user. The object should have the following shape (though all properties are optional to keep an area blank):
+    - `left`:
+        - `top`: The field that should be rendered in the top-left list item area.
+        - `bottom`: The field that should be rendered in bottom-left list item area.
+    - `right`:
+        - `top`: The field that should be rendered in the top-right list item area.
+        - `bottom`: The field that should be rendered in bottom-right list item area.
 
 In summary, the following properties are absolutely required:
 
@@ -166,7 +173,7 @@ The following are recommended:
     },
     toolbarFilters: ['exclude_archived'],
     sidebarFilters: ['email', 'exclude_archived', 'enabled'],
-    overrideStoredConfig: true,
+    ignoreStoredConfig: true,
     columns: {
         name: {
             label: 'Name',

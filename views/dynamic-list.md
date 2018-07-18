@@ -275,6 +275,30 @@ The column names can be any of the ones that are specified in the column config 
 
 Any of the keys can be excluded, but they must be provided in that shape. If you only want one item of detail on the left or right, just include one of `top` or `bottom` for that sub-dict. Most of the time you'll want `top` as that has better prominence 9styling-wise) when rendered on the page.
 
+### `list_handling`
+
+How the UI should treat a list if it is returned in the results. This config will be used if none is present on any column with a list, and the default is to separate by the string `', '`. This is an object with the following shape:
+
+- Type: `dict`
+
+Options:
+
+- `style`: One of `'string'` or `'element'`
+- `value`: If style is 'string', it is the string with which to separate list items (e.g. `', '`), if style is 'element' it is the HTML element to use to wrap each list item (e.g. `'div'` or `'p'`).
+- `props`: If style is 'element' you can also specify props to add to the HTML element wrapper (e.g. `{ className: 'something-here' }`)
+
+E.g.:
+
+```python
+list_handling = {
+    'style': 'element',
+    'value': 'div',
+    'props': {
+        'className': 'primary'
+    }
+}
+```
+
 ### `extra_filters`
 
 Declare a dictionary (where the key of each item is the filter's internal reference) of available filters which are not directly correlated to the model fields. This needs to be used in conjunction with `toolbarFilters` or `sidebarFilters` to actually appear in the UI.
@@ -399,30 +423,6 @@ E.g.:
 
 ```python
 columns_configurable = False
-```
-
-### `list_handling`
-
-How the UI should treat a list if it is returned in the results. This config will be used if none is present on any column with a list, and the default is to separate by the string `', '`. This is an object with the following shape:
-
-- Type: `dict`
-
-Options:
-
-- `style`: One of `'string'` or `'element'`
-- `value`: If style is 'string', it is the string with which to separate list items (e.g. `', '`), if style is 'element' it is the HTML element to use to wrap each list item (e.g. `'div'` or `'p'`).
-- `props`: If style is 'element' you can also specify props to add to the HTML element wrapper (e.g. `{ className: 'something-here' }`)
-
-E.g.:
-
-```python
-list_handling = {
-    'style': 'element',
-    'value': 'div',
-    'props': {
-        'className': 'primary'
-    }
-}
 ```
 
 ### `categorise_by`

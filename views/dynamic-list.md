@@ -235,6 +235,10 @@ class SearchProvider:
     - As mentioned, the HTTP verb used will be `PATCH`. The content type will be `multipart/form-data` (not JSON). It will contain only a single key-value pair, the column/field being edited.
     - The current search result will automatically be refreshed if this returns a `2xx` response. Any other response is deemed to be failure, and is not currently handled (i.e. there is no validation).
     - This field can be provided with a `:uuid` placeholder as other endpoints, which is how the endpoint will know which row is being edited. However, unlike the other endpoint configuration keys, *only* `uuid` is supported currently.
+- `after_edit_function_template`: The tempalte directory for the function that should run after a value has been updated
+- `footer`: The string representing the aggregate function that should be used for the footer bar. Options:
+    - `avg`
+    - `sum`
 
 ## UI settings
 

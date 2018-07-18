@@ -188,6 +188,54 @@ class SearchProvider:
         }
     }
 ```
+### Field representation options
+- `label`: The human-readable label for the column.
+- `display`: How the field's value should be displayed.
+    Possible values:
+    - `verbatim`: The value as sent in the JSON results should be output as-is.
+    - `currency:[code]`: The value should be formatted as if it were a currency amount. `code` should be a valid currency code (e.g. `currency:GBP` or `currency:USD`) and is not optional.
+    - `date`: The value in the results JSON should be parsed as an ISO 8601 date/datetime and output as a date.
+    - `datetime`: The value in the results JSON should be parsed as an ISO 8601 date/datetime and output as a datetime.
+    - `boolean`: 
+    - `link`: Output the value as a link
+        - `link:tel`: As above but make it a `tel:` link
+        - `link:mailto`: As above but make it a `mailto:` link
+    - `raw`: Take the value of the column and output it directly (i.e. as raw HTML - please use sparingly!)
+    - `label`: Output the value wrapped in a `span.label`
+        - `label:[type]`: As above but also add a label sub-class, e.g. `label:primary` is `span.label.label--primary`
+    @@TODO
+    - `file:[endpoint]:[extra_data]`: Display a file view/upload/replace widget.
+        `endpoint` is the URL to which an uploaded file should be POSTed. This URL can have a polaceholder in the form `:uuid` which will be replaced with the row's `uuid` field.
+        `extra_data` is an object that allows for passing extra data to the upload script (e.g. `{ public: true }`)
+        It is worth noting that neither of these configuration points are likely to be achievable in the string style syntax. Therefore, to specify `endpoint` with the `:uuid` placeholder, or to specify `extra_data` at all, the array syntax must be used.
+    - A `function`: Use the passed function to render the value for the given column for each row. If this value is used you must also include a function_template that contains the  definition of the js function.
+- `filter`: The type of filter this column uses. If `null` or not present the field is not filterable. Possible values:
+    - `text`: This is a simple 'icontains'-style text lookup.
+    - `choice`: The user can pick from a defined list of options (see `options` below).
+    - `boolean`: The user can select from "Yes" and "No" (or both), but the value will be passed into the search query as `"true"` and `"false"` respectively.
+    - Will not yet be handled by the frontend:
+        - `number`: This is a numeric filter and will pass its value into the search query in one of four formats, mimicking Python slice syntax:
+            - `"n"` exactly `n`
+            - `"m:n"` between `m` and `n` (inclusive)
+            - `":n"` less than `n` (inclusive)
+            - `"n:"` greater than `n` (inclusive)
+        - `date`: This is a filter where a date picker will be presented to the user allowing them to choose a specific date or a date range. The filter's value will be passed into the search query in the same four (slice-like) formats as for numeric filters, and the dates will be formatted in ISO 8601 `YYYY-MM-DD` format:
+            - `"d"` exactly the date `d`
+            - `"d1:d2"` between `d1` and `d2` (inclusive)
+            - `":d"` which means on or before `d`
+            - `"d:"` which means on or after `d`
+- `options`: An array (list) of key-value pairs of options for this field if it is a `choice`-type filter. Each entry in the array should be an object (dict) with `value` and `label` keys.
+- `orderable`: Whether or not the column is orderable. By default all columns are orderable, so this only need to be specified if you wish to turn ordering off by setting it to `false`. (Note that ordering is also disabled if `categoriseBy` is set, see that option for more details.)
+- `listHandling`: How the UI should treat a list if it is returned in the results. This is an object with the following shape:
+    - `style`: One of `'string'` or `'element'`
+    - `value`: If style is 'string', it is the string with which to separate list items (e.g. `', '`), if style is 'element' it is the HTML element to use to wrap each list item (e.g. `'div'` or `'p'`).
+    - `props`: If style is 'element' you can also specify props to add to the HTML element wrapper (e.g. `{ className: 'something-here' }`)
+- `editable`: Whether the field is editable directly from the listing. If this is set to `true`, `editEndpoint` must be provided (see below).
+- `editEndpoint`: The endpoint to send a `PATCH` call to with the field that changed when an edit is saved. Notes:
+    - As mentioned, the HTTP verb used will be `PATCH`. The content type will be `multipart/form-data` (not JSON). It will contain only a single key-value pair, the column/field being edited.
+    - The current search result will automatically be refreshed if this returns a `2xx` response. Any other response is deemed to be failure, and is not currently handled (i.e. there is no validation).
+    - This field can be provided with a `:uuid` placeholder as other endpoints, which is how the endpoint will know which row is being edited. However, unlike the other endpoint configuration keys, *only* `uuid` is supported currently.
+
 ## UI settings
 
 ### `default_columns`

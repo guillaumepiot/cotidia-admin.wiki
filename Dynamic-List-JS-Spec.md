@@ -68,17 +68,16 @@
         - `text`: This is a simple 'icontains'-style text lookup.
         - `choice`: The user can pick from a defined list of options (see `options` below).
         - `boolean`: The user can select from "Yes" and "No" (or both), but the value will be passed into the search query as `"true"` and `"false"` respectively.
-        - Will not yet be handled by the frontend:
-            - `number`: This is a numeric filter and will pass its value into the search query in one of four formats, mimicking Python slice syntax:
-                - `"n"` exactly `n`
-                - `"m:n"` between `m` and `n` (inclusive)
-                - `":n"` less than `n` (inclusive)
-                - `"n:"` greater than `n` (inclusive)
-            - `date`: This is a filter where a date picker will be presented to the user allowing them to choose a specific date or a date range. The filter's value will be passed into the search query in the same four (slice-like) formats as for numeric filters, and the dates will be formatted in ISO 8601 `YYYY-MM-DD` format:
-                - `"d"` exactly the date `d`
-                - `"d1:d2"` between `d1` and `d2` (inclusive)
-                - `":d"` which means on or before `d`
-                - `"d:"` which means on or after `d`
+        - `number`: This is a numeric filter and will pass its value into the search query in one of four formats, mimicking Python slice syntax:
+            - `"n"` exactly `n`
+            - `"m:n"` between `m` and `n` (inclusive)
+            - `":n"` less than `n` (inclusive)
+            - `"n:"` greater than `n` (inclusive)
+        - `date`: This is a filter where a date picker will be presented to the user allowing them to choose a specific date or a date range. The filter's value will be passed into the search query in the same four (slice-like) formats as for numeric filters, and the dates will be formatted in ISO 8601 `YYYY-MM-DD` format:
+            - `"d"` exactly the date `d`
+            - `"d1:d2"` between `d1` and `d2` (inclusive)
+            - `":d"` which means on or before `d`
+            - `"d:"` which means on or after `d`
     - `options`: An array (list) of key-value pairs of options for this field if it is a `choice`-type filter. Each entry in the array should be an object (dict) with `value` and `label` keys.
     - `orderable`: Whether or not the column is orderable. By default all columns are orderable, so this only need to be specified if you wish to turn ordering off by setting it to `false`. (Note that ordering is also disabled if `categoriseBy` is set, see that option for more details.)
     - `listHandling`: How the UI should treat a list if it is returned in the results. This is an object with the following shape:

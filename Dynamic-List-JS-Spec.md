@@ -64,6 +64,7 @@
             `extra_data` is an object that allows for passing extra data to the upload script (e.g. `{ public: true }`)
             It is worth noting that neither of these configuration points are likely to be achievable in the string style syntax. Therefore, to specify `endpoint` with the `:uuid` placeholder, or to specify `extra_data` at all, the array syntax must be used.
         - A `function`: Use the passed function to render the value for the given column for each row. The function will be passed the calculated value of the field (for simplicity), the whole row object and the name of the field (column) in question.
+    - `allowWrap`: Whether wrapping should be allowed for the column (defaults to `false`, which means the table columns have `nowrap` applied). Set this to `true` to override that and allow wrapping in this column.
     - `filter`: The type of filter this column uses. If `null` or not present the field is not filterable. Possible values:
         - `text`: This is a simple 'icontains'-style text lookup.
         - `choice`: The user can pick from a defined list of options (see `options` below).

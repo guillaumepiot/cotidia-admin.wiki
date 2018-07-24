@@ -516,6 +516,8 @@ Define the first day of the week used in the inline editor datepicker.
 
 - `type`: integer. Default: `1`
 
+Options:
+
 - `0` Sunday
 - `1` Monday
 - `2` Tuesday

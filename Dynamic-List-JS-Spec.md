@@ -122,6 +122,7 @@
 - `config`: *optional* An object that specifies extar config for the UI. The object itself and all keys are optional. Possible properties:
     - `dateFormat`: A formatting string (see [`moment`'s docs](https://momentjs.com/docs/#/displaying/)) that is used to format anything that is considered to be a date. Default `'D MMM YYYY'`.
     - `datetimeFormat`: A formatting string (see [`moment`'s docs](https://momentjs.com/docs/#/displaying/)) that is used to format anything that is considered to be a datetime. Default `'D MMM YYYY @ HH:mm'`
+    - `weekDayStart`: A number (`0`-`7`) defining which day (`0` and `7` are both Sunday) should be classed as the first day of the week.
     - `primaryColor`: A colour hex string (with `#` prefix) used to colour the selected date range in the date picker (a bit specific I know, but it's specified in code not in CSS so what can I do?). Default `'#00abd3'` (which is Sixteen's default primary colour).
     - `columnsConfigurable`: Whether columns should be configurable (i.e. the "show columns" button with the modal and checkboxes to turn them on and off). Default `true`.
     - `listHandling`: How the UI should treat a list if it is returned in the results. This config will be used if none is present on any column with a list, and the default is to separate by the string `', '`. This is an object with the following shape:

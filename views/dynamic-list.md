@@ -498,6 +498,12 @@ global_actions = [
 ]
 ```
 
+### `ignore_stored_config`
+
+Instruct the dynamic list module to ignore currently stored config in local storage. Essentially reset to its original state.
+
+- `type`: boolean. Default: `False`
+
 ## Custom methods
 
 ### `get_queryset`

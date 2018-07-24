@@ -510,6 +510,20 @@ Add the `table--striped` class to the table and highlight every other row.
 
 - `type`: boolean. Default: `False`
 
+### `week_day_start`
+
+Define the first day of the week used in the inline editor datepicker.
+
+- `type`: integer. Default: `1`
+
+- `0` Sunday
+- `1` Monday
+- `2` Tuesday
+- `3` Wednesday
+- `4` Thursday
+- `5` Friday
+- `6` Saturday
+
 ## Custom methods
 
 ### `get_queryset`

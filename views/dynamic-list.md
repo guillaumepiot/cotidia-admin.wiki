@@ -504,6 +504,12 @@ Instruct the dynamic list module to ignore currently stored config in local stor
 
 - `type`: boolean. Default: `False`
 
+### `table_striped`
+
+Add the `table--striped` class to the table and highlight every other row.
+
+- `type`: boolean. Default: `False`
+
 ## Custom methods
 
 ### `get_queryset`

@@ -188,7 +188,9 @@ class SearchProvider:
         }
     }
 ```
+
 ### Field representation options
+
 - `label`: The human-readable label for the column.
 - `display`: How the field's value should be displayed.
     Possible values:
@@ -249,6 +251,36 @@ class SearchProvider:
 This is the default list of columns to be displayed on the page. The order they are listed dictates the order they will be displayed.
 
 E.g.: `default_columns = ['job_number', 'job_date']`
+
+### `columns`
+
+Group the columns that we want to be available for the user to pick from.
+
+- Type: `list` of `dict`
+
+E.g.
+
+```python
+    class SearchProvider:
+        columns = [
+            {
+                "label": "Lender",
+                "columns": [
+                    'lender',
+                    'lender__company'
+                ]
+            },
+            {
+                "label": "Profile",
+                "columns": [
+                    'profile',
+                    'profile__user__email',
+                    'profile__mobile_number',
+                    'profile__phone_number'
+                ]
+            }
+        ]
+```
 
 ### `list_fields`
 

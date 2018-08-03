@@ -228,6 +228,7 @@ class SearchProvider:
             - `"d:"` which means on or after `d`
 - `options`: An array (list) of key-value pairs of options for this field if it is a `choice`-type filter. Each entry in the array should be an object (dict) with `value` and `label` keys.
 - `orderable`: Whether or not the column is orderable. By default all columns are orderable, so this only need to be specified if you wish to turn ordering off by setting it to `false`. (Note that ordering is also disabled if `categoriseBy` is set, see that option for more details.)
+- `ordering_fields`: a list of field to order by when we sort the column. E.g.: `['first_name', 'last_name']`
 - `listHandling`: How the UI should treat a list if it is returned in the results. This is an object with the following shape:
     - `style`: One of `'string'` or `'element'`
     - `value`: If style is 'string', it is the string with which to separate list items (e.g. `', '`), if style is 'element' it is the HTML element to use to wrap each list item (e.g. `'div'` or `'p'`).

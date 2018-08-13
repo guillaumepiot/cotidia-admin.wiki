@@ -31,9 +31,11 @@ from cotidia.team.models import Team
 
 class TeamList(AdminListView):
     columns = (
-        ('Name', 'name'),
+        # ('Column header', 'Model attr', 'Alias (use for custom template)'),
+        ('Name', 'name', 'template_alias'),
         ('Date Created', 'created_at'),
         ('Active', 'active'),
+        ('Email', 'user.email', 'email'),
     )
     model = Team
 ```

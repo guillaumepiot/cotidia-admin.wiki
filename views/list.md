@@ -42,7 +42,7 @@ class TeamList(AdminListView):
 
 ### Required attributes:
 
-- `columns`: a tuple specifying which field we want to display in each table column. The first item is the field **display name** and the second item if the **attribute name**.
+- `columns`: a tuple specifying which field we want to display in each table column. The first item is the field **display name**, the second item if the **attribute name** and the third *optional* is the **alias name** used to retrieve a custom template e.g. `alias.html`.
 - `model`: the model we want to display in the list.
 
 ### Optional attributes:

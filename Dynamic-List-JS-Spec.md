@@ -31,16 +31,25 @@
 
 - `defaultOrderBy`: *optional* A string that represents the default (initial) sort column and direction, in the same format as that which is provided to the eventual search API endpoint (see below), e.g. `-name` for `name` descending. If this is not passed, the first column from `defaultColumns` above will be used.
 - `defaultFilters`: *optional* An object (dict) that represents the default (initial) filters - the object should be keyed by the columns' internal names and have values that are the filtered values. These should be native types where appropriate (i.e. `boolean`s for boolean filters, `number`s for numeric ones) and only `string`s where the filter's value cannot be represented natively (e.g. dates).
-- `extraFilters`: *optional* An object (dict) that represents extra filters outside of those provided by the columns. The objects are keyed by their internal reference name (which will also be the field/parameter used when sending the filters to the API) and have the following shape:
+- `filters`: *optional* An object (dict) that represents all filters to be used in the system. The objects are keyed by their internal reference name (which will also be the fallback query parameter used when sending the filters to the API) and have the following shape:
     - `label`: The human-readable label for this filter.
     - `filter`: The type of filter. Possible values:
-        - `boolean`
-        - `text`
-        - `number`
-        - `date`
-        - `choice` (this allows the user to select multiple values, and the API should `or` them together)
-        - `choice-single` (user can only make a single selection)
+        - `text`: This is a simple 'icontains'-style text lookup.
+        - `choice`: The user can pick from a defined list of options (see `options` below).
+        - `choice-single`: The user can pick one of a defined list of options (see `options` below).
+        - `boolean`: The user can select from "Yes" and "No" (or both). The value will be passed into the search query as the strings `"true"` and `"false"` respectively.
+        - `number`: This is a numeric filter and will pass its value into the search query in one of four formats, mimicking Python slice syntax:
+            - `"n"` exactly `n`
+            - `"m:n"` between `m` and `n` (inclusive)
+            - `":n"` less than `n` (inclusive)
+            - `"n:"` greater than `n` (inclusive)
+        - `date`: This is a filter where a date picker will be presented to the user allowing them to choose a specific date or a date range. The filter's value will be passed into the search query in the same four (slice-like) formats as for numeric filters, and the dates will be formatted in ISO 8601 `YYYY-MM-DD` format:
+            - `"d"` exactly the date `d`
+            - `"d1:d2"` between `d1` and `d2` (inclusive)
+            - `":d"` which means on or before `d`
+            - `"d:"` which means on or after `d`
     - `options`: If the `type` is set to `'choice'` or `'choice-single'`, this is an array (list) of `value`/`label` object (dicts) that represent the available choices.
+    - `queryParameter`: An *optional* string that will be used as the query parameter for the filter when the search API query string is generated. If this is not provided, the filter's own key in the filter config object will be used.
 - `ignoreStoredConfig`: *optional* An boolean value (which defaults to `false` if not present) that specified whether the remembered configuration should not be used for this view (and, by extension, any changes to the configuration should not be persisted).
 - `columns`: *required* An object (dict) of all available columns with configuration options for each. The key for each entry is the 'internal' identifier, which will be the field in the results JSON that we use to read the value, and the GET parameter we use to perform any filtering/ordering.
     - `label`: The human-readable label for the column.
@@ -70,22 +79,7 @@
         - A `function`: Use the passed function to render the value for the given column for each row. The function will be passed the calculated value of the field (for simplicity), the whole row object and the name of the field (column) in question.
     - `allowWrap`: Whether wrapping should be allowed for the column (defaults to `false`, which means the table columns have `nowrap` applied). Set this to `true` to override that and allow wrapping in this column.
     - `maxWidth`: A maximum width to be applied to the column. This should just be a bare number that represents the width in pixels, e.g. `120`, *not* `120px`.
-    - `filter`: The type of filter this column uses. If `null` or not present the field is not filterable. Possible values:
-        - `text`: This is a simple 'icontains'-style text lookup.
-        - `choice`: The user can pick from a defined list of options (see `options` below).
-        - `choice-single`: The user can pick one of a defined list of options (see `options` below).
-        - `boolean`: The user can select from "Yes" and "No" (or both), but the value will be passed into the search query as `"true"` and `"false"` respectively.
-        - `number`: This is a numeric filter and will pass its value into the search query in one of four formats, mimicking Python slice syntax:
-            - `"n"` exactly `n`
-            - `"m:n"` between `m` and `n` (inclusive)
-            - `":n"` less than `n` (inclusive)
-            - `"n:"` greater than `n` (inclusive)
-        - `date`: This is a filter where a date picker will be presented to the user allowing them to choose a specific date or a date range. The filter's value will be passed into the search query in the same four (slice-like) formats as for numeric filters, and the dates will be formatted in ISO 8601 `YYYY-MM-DD` format:
-            - `"d"` exactly the date `d`
-            - `"d1:d2"` between `d1` and `d2` (inclusive)
-            - `":d"` which means on or before `d`
-            - `"d:"` which means on or after `d`
-    - `options`: An array (list) of key-value pairs of options for this field if it is a `choice`-type filter. Each entry in the array should be an object (dict) with `value` and `label` keys.
+    - `filter`: An *optional* string that defined the filter this column uses. The string should exactly match one of the keys from the filter config object. If this is not provided, set to `null` or does not match an available filter, the column will not be filterable from the table's headers (but may still be filterable if a filter that filters on this column appears in the sidebar or toolbar).
     - `orderable`: Whether or not the column is orderable. By default all columns are orderable, so this only need to be specified if you wish to turn ordering off by setting it to `false`. (Note that ordering is also disabled if `categoriseBy` is set, see that option for more details.)
     - `listHandling`: How the UI should treat a list if it is returned in the results. This is an object with the following shape:
         - `style`: One of `'string'` or `'element'`

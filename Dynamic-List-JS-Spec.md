@@ -1,5 +1,10 @@
 ## Config
 
+### TODO
+
+- Pagination shape update
+- `columns` top-level config item needs detailing better
+
 ### Config spec
 
 #### Top-level config items
@@ -16,21 +21,23 @@
 
 - [`defaultOrderBy`](#user-content-defaultorderby): *optional* A string that represents the default (initial) sort column and direction, in the same format as that which is provided to the eventual search API endpoint (see below), e.g. `-name` for `name` descending. If this is not passed, the first column from `defaultColumns` above will be used.
 
-- [`defaultFilters`](#user-content-defaultfilters): *optional* An object (dict) that represents the default (initial) filters - the object should be keyed by the columns' internal names and have values that are the filtered values. These should be native types where appropriate (i.e. `boolean`s for boolean filters, `number`s for numeric ones) and only `string`s where the filter's value cannot be represented natively (e.g. dates).
+- [`defaultFilters`](#user-content-defaultfilters): *optional* An object (dict) that represents the default (initial) filters.
 
-- [`filters`](#user-content-filters): *optional* An object (dict) that represents all filters to be used in the system.
+- [`filterConfiguration`](#user-content-filterconfiguration): *optional* An object (dict) that represents all filters to be used in the system.
 
 - [`ignoreStoredConfig`](#user-content-ignorestoredconfig): *optional* An boolean value (which defaults to `false` if not present) that specified whether the remembered configuration should not be used for this view (and, by extension, any changes to the configuration should not be persisted).
 
 - [`columnConfiguration`](#user-content-columnconfiguration): *required* An object (dict) of all available columns with configuration options for each.
 
-- [`globalActions`](#user-content-globalactions): *optional* An array (list) of objects (dicts) of extra action buttons that will reside in the search/filter bar.
+- `columns`: *required* An array of objects that defines how to display the columns for picking in the "choose columns" modal.
+
+- [`globalActions`](#user-content-globalactions): *optional* An array (list) of objects (dicts) of extra action buttons that will reside in the search/filter toolbar.
 
 - [`categoriseBy`](#user-content-categoriseby): *optional* An object that, if specified, will enable categorisation of the search results. The search results are categorised by a specific column/field and the categorisation is done naïvely in order.
 
-- [`toolbarFilters`](#user-content-toolbarfilters): *optional* An array (list) or filters to include in the toolbar. This should be an array of the filter's "internal references", and the filters will be output in the order specified.
+- [`toolbarFilters`](#user-content-toolbarfilters): *optional* An array (list) of filters to include in the toolbar. This should be an array of the filter's "internal references", and the filters will be displayed in the order specified.
 
-- [`sidebarFilters`](#user-content-sidebarfilters): *optional* An array (list) or filters to include in the sidebar. This should be an array of the filter's "internal references", and the filters will be output in the order specified.
+- [`sidebarFilters`](#user-content-sidebarfilters): *optional* An array (list) of filters to include in the sidebar. This should be an array of the filter's "internal references", and the filters will be displayed in the order specified.
 
 - [`config`](#user-content-config-1): *optional* An object that specifies extra config for the UI. The object itself and all keys are optional.
 
@@ -99,11 +106,11 @@ If you want a separator/divider column at any point, just use the string `'_sepa
 
 ##### `defaultFilters`
 
-*optional* An object (dict) that represents the default (initial) filters - the object should be keyed by the columns' internal names and have values that are the filtered values. These should be native types where appropriate (i.e. `boolean`s for boolean filters, `number`s for numeric ones) and only `string`s where the filter's value cannot be represented natively (e.g. dates).
+*optional* An object (dict) that represents the default (initial) filters - the object should be keyed by the filters' internal names (i.e. the keys used in the `filterConfiguration` object, **not** query parameter names) and have values that are the values the filter should have. These should be native types where appropriate (i.e. `boolean`s for boolean filters, `number`s for numeric ones) and only `string`s where the filter's value cannot be represented natively (e.g. dates). If a filter should have multiple values, the value should be a JS array of native types as described above.
 
-##### `filters`
+##### `filterConfiguration`
 
-*optional* An object (dict) that represents all filters to be used in the system. The objects are keyed by their internal reference name (which will also be the fallback query parameter used when sending the filters to the API) and have the following shape:
+*optional* An object (dict) that represents all filters to be used in the system. The objects are keyed by their internal reference name and have the following shape:
 
 - `label`: The human-readable label for this filter.
 - `filter`: The type of filter. Possible values:
@@ -122,7 +129,7 @@ If you want a separator/divider column at any point, just use the string `'_sepa
         - `":d"` which means on or before `d`
         - `"d:"` which means on or after `d`
 - `options`: If the `type` is set to `'choice'` or `'choice-single'`, this is an array (list) of `value`/`label` object (dicts) that represent the available choices.
-- `queryParameter`: An *optional* string that will be used as the query parameter for the filter when the search API query string is generated. If this is not provided, the filter's own key in the filter config object will be used.
+- `queryParameter`: An *optional* string that will be used as the query parameter for the filter when the search API query string is generated. If this is not provided, the filter's own key in the `filterConfiguration` object will be used.
 
 ##### `ignoreStoredConfig`
 
@@ -159,7 +166,7 @@ If you want a separator/divider column at any point, just use the string `'_sepa
     - A `function`: Use the passed function to render the value for the given column for each row. The function will be passed the calculated value of the field (for simplicity), the whole row object and the name of the field (column) in question.
 - `allowWrap`: Whether wrapping should be allowed for the column (defaults to `false`, which means the table columns have `nowrap` applied). Set this to `true` to override that and allow wrapping in this column.
 - `maxWidth`: A maximum width to be applied to the column. This should just be a bare number that represents the width in pixels, e.g. `120`, *not* `120px`.
-- `filter`: An *optional* string that defined the filter this column uses. The string should exactly match one of the keys from the filter config object. If this is not provided, set to `null` or does not match an available filter, the column will not be filterable from the table's headers (but may still be filterable if a filter that filters on this column appears in the sidebar or toolbar).
+- `filter`: An *optional* string that defines the filter this column uses. The string should exactly match one of the keys from the `filterConfiguration` object. If this is not provided, set to `null` or does not match an available filter, the column will not be filterable from the table's headers (but may still be filterable elsewhere if a filter that filters on this column appears in the sidebar or toolbar).
 - `orderable`: Whether or not the column is orderable. By default all columns are orderable, so this only need to be specified if you wish to turn ordering off by setting it to `false`. (Note that ordering is also disabled if `categoriseBy` is set, see that option for more details.)
 - `listHandling`: How the UI should treat a list if it is returned in the results. This is an object with the following shape:
     - `style`: One of `'string'` or `'element'`
@@ -174,7 +181,7 @@ If you want a separator/divider column at any point, just use the string `'_sepa
 
 ##### `globalActions`
 
-*optional* An array (list) of objects (dicts) of extra action buttons that will reside in the search/filter bar.
+*optional* An array (list) of objects (dicts) of extra action buttons that will reside in the search/filter toolbar.
 
 The buttons, when clicked, trigger a simple action and do not act like batch actions or filters, etc.
 
@@ -203,11 +210,11 @@ Object has the following shape:
 
 ##### `toolbarFilters`
 
-*optional* An array (list) or filters to include in the toolbar. This should be an array of the filter's "internal references", and the filters will be output in the order specified.
+*optional* An array (list) of filters to include in the toolbar. This should be an array of the filter's "internal references", and the filters will be displayed in the order specified.
 
 ##### `sidebarFilters`
 
-*optional* An array (list) or filters to include in the sidebar. This should be an array of the filter's "internal references", and the filters will be output in the order specified.
+*optional* An array (list) of filters to include in the sidebar. This should be an array of the filter's "internal references", and the filters will be displayed in the order specified.
 
 ##### `config`
 
@@ -263,29 +270,17 @@ The object should have the following shape (though all properties are optional t
         type: ['unsubscribed'],
         exclude_archived: true,
     },
-    extraFilters: {
+    filterConfiguration: {
         exclude_archived: {
             label: 'Exclude archived',
             filter: 'boolean',
         },
-    },
-    toolbarFilters: ['exclude_archived'],
-    sidebarFilters: ['email', 'exclude_archived', 'enabled'],
-    ignoreStoredConfig: true,
-    columnConfiguration: {
         name: {
             label: 'Name',
-            display: 'verbatim',
-            filter: 'text',
-        },
-        email: {
-            label: 'Email',
-            display: 'verbatim',
             filter: 'text',
         },
         type: {
             label: 'Type',
-            display: 'verbatim',
             filter: 'choice',
             options: [
                 {
@@ -297,6 +292,30 @@ The object should have the following shape (though all properties are optional t
                     label: 'Removed',
                 },
             ],
+        },
+        enabled: {
+            label: 'Enabled?',
+            filter: 'boolean',
+            queryParameter: 'is_enabled',
+        },
+    },
+    toolbarFilters: ['exclude_archived'],
+    sidebarFilters: ['email', 'exclude_archived', 'enabled'],
+    ignoreStoredConfig: true,
+    columnConfiguration: {
+        name: {
+            label: 'Name',
+            display: 'verbatim',
+            filter: 'name',
+        },
+        email: {
+            label: 'Email',
+            display: 'verbatim',
+        },
+        type: {
+            label: 'Type',
+            display: 'verbatim',
+            filter: 'type',
             listHandling: {
                 style: 'element',
                 value: 'div',
@@ -308,7 +327,7 @@ The object should have the following shape (though all properties are optional t
         enabled: {
             label: 'Enabled',
             display: 'boolean',
-            filter: 'boolean',
+            filter: 'enabled',
             editable: true,
             editEndpoint: '/api/person/:uuid/update',
         },
@@ -367,6 +386,17 @@ The query that is sent when a user performs a search will made up as follows:
                                                descending    "alex"                                     true
 
 ## Results JSON
+
+> **TODO:** This is out of date now that we have new pagination.
+> -    count: 0,
+> -    current: null,
+> -    next: null,
+> -    previous: null,
+> +    totalResultsCount: 0,
+> +    pageResultCount: 0,
+> +    pageCount: 0,
+> +    page: null,
+
 
 The results JSON should return the following structure:
 

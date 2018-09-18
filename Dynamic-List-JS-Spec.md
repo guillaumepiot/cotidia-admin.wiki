@@ -388,14 +388,22 @@ The query that is sent when a user performs a search will made up as follows:
 ## Results JSON
 
 > **TODO:** This is out of date now that we have new pagination.
-> -    count: 0,
-> -    current: null,
-> -    next: null,
-> -    previous: null,
-> +    totalResultsCount: 0,
-> +    pageResultCount: 0,
-> +    pageCount: 0,
-> +    page: null,
+>
+> We no longer have:
+>
+> - count
+> - current
+> - next
+> - previous
+>
+> But instead use:
+>
+> - totalResultsCount (total number of results in result set)
+> - pageResultCount (number of results returned on this page)
+> - pageCount (total number of pages)
+> - page (current page number)
+>
+> We also send `perPage` and `page` with the query
 
 
 The results JSON should return the following structure:

@@ -22,7 +22,7 @@
 
 - [`ignoreStoredConfig`](#user-content-ignorestoredconfig): *optional* An boolean value (which defaults to `false` if not present) that specified whether the remembered configuration should not be used for this view (and, by extension, any changes to the configuration should not be persisted).
 
-- [`columns`](#user-content-columns): *required* An object (dict) of all available columns with configuration options for each.
+- [`columnConfiguration`](#user-content-columnconfiguration): *required* An object (dict) of all available columns with configuration options for each.
 
 - [`globalActions`](#user-content-globalactions): *optional* An array (list) of objects (dicts) of extra action buttons that will reside in the search/filter bar.
 
@@ -39,6 +39,7 @@
 In summary, the following properties are absolutely required:
 
 - `authToken`
+- `columnConfiguration`
 - `columns`
 - `endpoint`
 
@@ -87,7 +88,7 @@ Each batch action object should follow the following structure:
 
 ##### `defaultColumns`
 
-*optional* (while optional, this really should be passed if you want a usable UI, as it's otherwise default to not showing any columns) An array (list) of the default (initial) columns that should on the page. Each entry should be the 'internal' identifier of the column (i.e. the keys of the columns array) in the correct order.
+*optional* (while optional, this really should be passed if you want a usable UI, as it's otherwise default to not showing any columns) An array (list) of the default (initial) columns that should on the page. Each entry should be the 'internal' identifier of the column (i.e. the keys of the columnConfiguration object) in the correct order.
 
 If you want a separator/divider column at any point, just use the string `'_separator'` as a column's reference.
 
@@ -126,7 +127,7 @@ If you want a separator/divider column at any point, just use the string `'_sepa
 
 *optional* An boolean value (which defaults to `false` if not present) that specified whether the remembered configuration should not be used for this view (and, by extension, any changes to the configuration should not be persisted).
 
-##### `columns`
+##### `columnConfiguration`
 
 *required* An object (dict) of all available columns with configuration options for each. The key for each entry is the 'internal' identifier, which will be the field in the results JSON that we use to read the value, and the GET parameter we use to perform any filtering/ordering.
 
@@ -270,7 +271,7 @@ The object should have the following shape (though all properties are optional t
     toolbarFilters: ['exclude_archived'],
     sidebarFilters: ['email', 'exclude_archived', 'enabled'],
     ignoreStoredConfig: true,
-    columns: {
+    columnConfiguration: {
         name: {
             label: 'Name',
             display: 'verbatim',
@@ -368,9 +369,7 @@ The query that is sent when a user performs a search will made up as follows:
 
 The results JSON should return the following structure:
 
-- `results`: A list of items that match the filters/ordering for the current page. The items should
-  be JSON objects with all fields that are defined in the initial search config's `columns` object,
-  and named exactly the same.
+- `results`: A list of items that match the filters/ordering for the current page. The items should be JSON objects with all fields that are defined in the initial search config's `columnConfiguration` object, and named exactly the same.
 - `count`: The total number of results that match the filters.
 - `next`: The full URL to the next page for this exact search or `null`.
 - `previous`: The full URL to the previous page for this exact search or `null`.

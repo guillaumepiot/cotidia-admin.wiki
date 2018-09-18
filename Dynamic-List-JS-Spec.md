@@ -42,6 +42,7 @@ In summary, the following properties are absolutely required:
 - `columnConfiguration`
 - `columns`
 - `endpoint`
+- `title`
 
 The following are recommended:
 

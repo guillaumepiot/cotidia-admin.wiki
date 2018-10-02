@@ -148,7 +148,7 @@ class SearchProvider:
         "field" = ContainsFilter(field_name="filter", label="A filter", choices=[{"value":"foo", "label":"bar"}]),
     }
 ```
-A list of filters can be found {here}[dynamic-list-view-filters]
+A list of filters can be found [here](dynamic-list-view-filters)
 
 ### `field_representation`
 A field representation is a way of specifying various properties about how a field is displayed in the dynamic admin. A default field representation is generated but may be overriden in the search provider.

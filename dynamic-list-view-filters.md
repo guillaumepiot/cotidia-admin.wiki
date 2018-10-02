@@ -1,0 +1,35 @@
+## Filter lifespan:
+
+A filter has 3 stages in it's lifespan
+- Annotation
+- Building q_object
+- Global Filtering
+
+## Annotation
+This is the first step of each filter being applied it is used to add additional fields to the model for filtering (an example usecase of this is concating first name and last name to search the fullname)
+
+Methods involved:
+
+```python
+def annotate(self, queryset):
+    return queryset
+```
+This takes a queryset and expects a queryset to be returned this should be used for annotating querysets, not for filtering
+
+## Building Q object
+This directly after annotation, before the next filter is annotated.
+
+Method lifespan:
+
+```python
+def get_q_object(self, values):
+```
+Gets given a list of values, and must construct a q_object to filter for all of them. Default behaviour is to `OR` each individual value together
+
+```python
+def parse_value(self, value):
+```
+If you do not want to change the default behaviour of ORing the q_objects for each value, and just want to change the q_object generated for each value, use this method. It gets a single value and returns a q_object
+
+## Global filtering
+This occurs after the queryset filtering it should only be used very rarely. It is for custom filtering that cannot be simply done using q_objects.

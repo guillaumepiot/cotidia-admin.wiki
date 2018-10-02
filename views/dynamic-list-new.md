@@ -94,6 +94,7 @@ class SomeSerializer(BaseDynamicListSerializer):
 
     class SearchProvider:
         display_field = 'name',
+        filters = '__all__'
 ```
 Fields from the model in the sub-serializer can now be displayed, or used to filter or order data in the api.
 
@@ -133,6 +134,20 @@ This is the field that is used to display the serializer if the serializer is us
 While technically an optional attribute, if this is ommitted and the serializer is included as a sub serializer with `many=True` an `AttributeError` will be thrown.
 
 E.g.: `display_field = 'job_number'`
+### `filters` or `exclude_filters`
+Filters is either '__all__' or a list of filters that can be filtered.
+Exclude_filters is a list of filters that should not be filtered.
+Filters are auto-generated.
+
+### `override_filters`
+A dictionary of filters that should be overriden and the filter object to replace it with:
+
+```python
+class SearchProvider:
+    override_filters = {
+        "field" = ContainsFilter(field_name="filter", label="A filter", choices=[{"value":"foo", "label":"bar"}]),
+    }
+```
 
 ### `field_representation`
 A field representation is a way of specifying various properties about how a field is displayed in the dynamic admin. A default field representation is generated but may be overriden in the search provider.

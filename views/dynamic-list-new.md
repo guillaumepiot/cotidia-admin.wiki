@@ -23,10 +23,10 @@ By default, if no admin serialiazer is declared, it will create one on the fly. 
 
 ## Create an admin serializer for your model
 
-Inherits from `cotidia.admin.serializers.AdminModelSerializer`:
+Inherits from `cotidia.admin.serializers.BaseDynamicListSerializer`:
 
 ```python
-class ExampleAdminSerializer(AdminModelSerializer):
+class ExampleAdminSerializer(BaseDynamicListSerializer):
     class Meta:
         model = Model
         exclude = [
@@ -36,6 +36,7 @@ class ExampleAdminSerializer(AdminModelSerializer):
 
     class SearchProvider:
         display_field = "name"
+        filters = "__all__"
 ```
 
 ## Declare your own serializer for the model
@@ -67,7 +68,7 @@ from callsheet.serializers.finance import (
 urlpatterns = [
     path(
         '',
-        AdminGenericListView.as_view(),
+        DynamicListView.as_view(),
         {
             'model': "callsheet",
             'app_label': "callsheet",
@@ -82,10 +83,10 @@ urlpatterns = [
 
 ### Sub serialisers
 
-To display a model through a foreign field, you must use a sub-serializer. Just define the sub-serializer as you normally would in rest_framework. Any sub serializers must extend `AdminModelSerializer`. While not extending this does not currently throw an exception, it may lead to unexpected behavior.
+To display a model through a foreign field, you must use a sub-serializer. Just define the sub-serializer as you normally would in rest_framework. Any sub serializers must extend `BaseDynamicListSerializer`. While not extending this does not currently throw an exception, it may lead to unexpected behavior.
 ```python
-from cotidia.admin.serializers import AdminModelSerializer
-class SomeSerializer(AdminModelSerializer):
+from cotidia.admin.serializers import BaseDynamicListSerializer
+class SomeSerializer(BaseDynamicListSerializer):
     foreign_field = OtherModelSerializer() # Other model can now be accessed by the API
     class Meta:
         model = SomeModel
@@ -103,8 +104,8 @@ Fields are accessed using the `__` syntax of the django ORM
 All options are set inside the `SearchProvider` class:
 
 ```python
-from cotidia.admin.serializers import AdminModelSerializer
-class SomeSerializer(AdminModelSerializer):
+from cotidia.admin.serializers import BaseDynamicListSerializer
+class SomeSerializer(BaseDynamicListSerializer):
     class Meta:
         model = SomeModel
         fields = '__all__'

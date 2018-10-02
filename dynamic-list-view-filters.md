@@ -33,3 +33,7 @@ If you do not want to change the default behaviour of ORing the q_objects for ea
 
 ## Global filtering
 This occurs after the queryset filtering it should only be used very rarely. It is for custom filtering that cannot be simply done using q_objects.
+```python
+def filter(self, queryset, filter_params):
+```
+This takes a queryset and the full ordered_dict of query_params. It expects the filtered queryset to be returned

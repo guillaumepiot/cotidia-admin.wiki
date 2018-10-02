@@ -188,19 +188,6 @@ class SearchProvider:
             # The template that defines what js function should be called
             # when the field is updated
             'after_edit_function_template': 'some/js/file.js'
-
-            # What style of filter is used. Options:
-            #     text, choice, boolean, number, date
-            'filter': 'choice'
-            
-            # Required if filter is "choice" a list of labels and values
-            'options': [{
-                'label': 'A label',
-                'value': 45,
-            },{
-                'label': 'Another label',
-                'value': 23,
-            }]
         }
     }
 ```
@@ -227,22 +214,6 @@ class SearchProvider:
         `extra_data` is an object that allows for passing extra data to the upload script (e.g. `{ public: true }`)
         It is worth noting that neither of these configuration points are likely to be achievable in the string style syntax. Therefore, to specify `endpoint` with the `:uuid` placeholder, or to specify `extra_data` at all, the array syntax must be used.
     - A `function`: Use the passed function to render the value for the given column for each row. If this value is used you must also include a function_template that contains the  definition of the js function.
-- `filter`: The type of filter this column uses. If `null` or not present the field is not filterable. Possible values:
-    - `text`: This is a simple 'icontains'-style text lookup.
-    - `choice`: The user can pick from a defined list of options (see `options` below).
-    - `boolean`: The user can select from "Yes" and "No" (or both), but the value will be passed into the search query as `"true"` and `"false"` respectively.
-    - Will not yet be handled by the frontend:
-        - `number`: This is a numeric filter and will pass its value into the search query in one of four formats, mimicking Python slice syntax:
-            - `"n"` exactly `n`
-            - `"m:n"` between `m` and `n` (inclusive)
-            - `":n"` less than `n` (inclusive)
-            - `"n:"` greater than `n` (inclusive)
-        - `date`: This is a filter where a date picker will be presented to the user allowing them to choose a specific date or a date range. The filter's value will be passed into the search query in the same four (slice-like) formats as for numeric filters, and the dates will be formatted in ISO 8601 `YYYY-MM-DD` format:
-            - `"d"` exactly the date `d`
-            - `"d1:d2"` between `d1` and `d2` (inclusive)
-            - `":d"` which means on or before `d`
-            - `"d:"` which means on or after `d`
-- `options`: An array (list) of key-value pairs of options for this field if it is a `choice`-type filter. Each entry in the array should be an object (dict) with `value` and `label` keys.
 - `orderable`: Whether or not the column is orderable. By default all columns are orderable, so this only need to be specified if you wish to turn ordering off by setting it to `false`. (Note that ordering is also disabled if `categoriseBy` is set, see that option for more details.)
 - `ordering_fields`: a list of field to order by when we sort the column. E.g.: `['first_name', 'last_name']`
 - `listHandling`: How the UI should treat a list if it is returned in the results. This is an object with the following shape:
@@ -348,44 +319,12 @@ list_handling = {
 }
 ```
 
-### `extra_filters`
+### Defining custom filters
 
-Declare a dictionary (where the key of each item is the filter's internal reference) of available filters which are not directly correlated to the model fields. This needs to be used in conjunction with `toolbarFilters` or `sidebarFilters` to actually appear in the UI.
-
-- Type: `dict`
-
-Options:
-
-- `label`: the form field label
-- `type`: the type of field - `text`, `choice`, `boolean`, `number` or `date`
-- `options`: if the type is `choice`, this is a list of `value`/`label` objects as per a column's filters.
-
-E.g.:
+To declare a custom filter you must include it in the `filters` key and then define the type of filter in the overrides section. If it is not in the override filters section it will break.
 
 ```python
-extra_filters = {
-    'exclude_z': {
-        'label': 'Exclude Z jobs',
-        'type': 'boolean',
-    }
-}
-```
 
-We then need to create a custom filter on the serializer:
-
-```python
-def filter_[field_name](self, queryset, value):
-    return queryset.filter([field_name]=value)
-```
-
-E.g.:
-
-```python
-def filter_exclude_z(self, queryset, value):
-        if value == 'true':
-            return queryset.exclude(job_number__istartswith="Z")
-        else:
-            return queryset
 ```
 
 > You will then need to add this filter to the toolbar or sidebar filters:

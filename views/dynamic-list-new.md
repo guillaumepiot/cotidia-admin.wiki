@@ -19,7 +19,7 @@ You will also need to ensure you have the up to date admin installed. Once you h
 
 ## Auto definition
 
-By default, if no admin serialiazer is declared, it will create one on the fly. See https://code.cotidia.com/cotidia/core/blob/master/cotidia/core/models.py#L63 for reference.
+TODO: Auto definition
 
 ## Create an admin serializer for your model
 

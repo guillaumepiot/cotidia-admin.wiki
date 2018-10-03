@@ -37,3 +37,19 @@ This occurs after the queryset filtering it should only be used very rarely. It 
 def filter(self, queryset, filter_params):
 ```
 This takes a queryset and the full ordered_dict of query_params. It expects the filtered queryset to be returned
+
+## Using existing filter classes
+
+Important filter classes:
+
+### BaseFilter
+Most filters are just wrappers around base filter. There are a few fields you can use to customise the base filter without any overriding any methods.
+
+```python
+class BaseFilter(object):
+    field_name = None # The name of the field to filter on
+    lookup_expr = "" # The suffix used to filter if required (ie. `__icontains`, `__iexact`)
+    query_param = "" # The query param to be used in the URL
+    field_type = "" # The type of data the filter is expecting (text, number, date, boolean)
+    label = "" # How the filter should be labelled
+```

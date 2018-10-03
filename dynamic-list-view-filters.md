@@ -53,3 +53,13 @@ class BaseFilter(object):
     field_type = "" # The type of data the filter is expecting (text, number, date, boolean)
     label = "" # How the filter should be labelled
 ```
+
+```python
+class ComparableFilter(BaseFilter):
+    field_regex = None #The regex to detect the filter value
+
+    def data_type(self, value): # The function to parse the filter value into the relevant class
+        return value
+```
+
+

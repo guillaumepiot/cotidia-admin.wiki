@@ -60,6 +60,12 @@ class ComparableFilter(BaseFilter):
 
     def data_type(self, value): # The function to parse the filter value into the relevant class
         return value
+
+# An example of this
+class DateTimeFilter(ComparableFilter):
+    field_regex = r'(\-?[0-9]+(?:\.[0-9]+)?)'
+    data_type = lambda x: datetime.datetime.strptime(x, '%Y-%m-%d').date()
+    type="date"
 ```
 
 

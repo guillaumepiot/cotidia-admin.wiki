@@ -145,7 +145,7 @@ A dictionary of filters that should be overriden and the filter object to replac
 ```python
 class SearchProvider:
     override_filters = {
-        "field" = ContainsFilter(field_name="filter", label="A filter", choices=[{"value":"foo", "label":"bar"}]),
+        "field": ContainsFilter(field_name="filter", label="A filter", choices=[{"value":"foo", "label":"bar"}]),
     }
 ```
 A list of filters can be found [here](dynamic-list-view-filters)

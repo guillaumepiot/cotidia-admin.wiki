@@ -83,7 +83,7 @@ Example: `/admin/person/:uuid` will create the URL by replacing `:uuid` with the
 
 If this is specified and has at least one item, each search result will have a checkbox next to it to allow for multiple selection.
 
-Additionally, if `detailURL` (above) is not set, clicking anywhere in the row will also select the item.
+Additionally, if `detailURL` (above) is *not* set, clicking anywhere in the row will also select the item.
 
 Each batch action object should follow the following structure:
 
@@ -93,6 +93,8 @@ Each batch action object should follow the following structure:
 - `onSuccess`: An optional function to call if the endpoint POST response is a `2xx` one. A single argument is passed to the function, which will be the JSON-decoded response text.
 - `onError`: An optional function to call if the endpoint POST response is not `2xx` one (i.e. 4xx or 5xx) or if the request fails entirely. A single argument is passed to the function, which will be either the JSON-decoded response text if the response text can be decoded as JSON or the response text as a single string if not or the exception that was thrown if the request could not be performed.
 - `onComplete`: An optional function to call after the batch action request has been made. This will be called regardless of whether the request succeeded with a `2xx` response, a non-`2xx` response or failed entirely.
+
+When a batch action succeeds (i.e. the response was a `2xx` one) the current search is re-performed on the assumption that the batch action is likely to have changed *something* about the results (either removing some or changing a displayed field), so you don't need to implement this yourself.
 
 ##### `defaultColumns`
 

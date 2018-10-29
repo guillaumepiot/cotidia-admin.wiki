@@ -137,7 +137,7 @@ If you want a separator/divider column at any point, just use the string `'_sepa
 
 ##### `filterSuggestConfiguration`
 
-If this top-level property is provided and set to a real object, the filter suggestion mode is enabled for this instantiation of the dynamic list. This will override and replace the toolbar search and any toolbar filters supplied (batch actions will still work).]
+*optional* An object (dict) which, if provided and set to a real object, enables "filter suggestion mode" for this instantiation of the dynamic list. This will override and replace the toolbar search and any toolbar filters supplied, but batch actions will still work (i.e. when rows are selected, the filter suggest toolbar will disappear and be replaced by the batch actions toolbar).
 
 Config:
 

@@ -25,6 +25,8 @@
 
 - [`filterConfiguration`](#user-content-filterconfiguration): *optional* An object (dict) that represents all filters to be used in the system.
 
+- [`filterSuggestConfiguration`](#user-content-filtersuggestconfiguration): *optional* An object (dict) that, when present, enables filter suggest mode, and specifies the configuration for it.
+
 - [`ignoreStoredConfig`](#user-content-ignorestoredconfig): *optional* An boolean value (which defaults to `false` if not present) that specified whether the remembered configuration should not be used for this view (and, by extension, any changes to the configuration should not be persisted).
 
 - [`columnConfiguration`](#user-content-columnconfiguration): *required* An object (dict) of all available columns with configuration options for each.
@@ -132,6 +134,30 @@ If you want a separator/divider column at any point, just use the string `'_sepa
         - `"d:"` which means on or after `d`
 - `options`: If the `type` is set to `'choice'` or `'choice-single'`, this is an array (list) of `value`/`label` object (dicts) that represent the available choices.
 - `queryParameter`: An *optional* string that will be used as the query parameter for the filter when the search API query string is generated. If this is not provided, the filter's own key in the `filterConfiguration` object will be used.
+
+##### `filterSuggestConfiguration`
+
+If this top-level property is provided and set to a real object, the filter suggestion mode is enabled for this instantiation of the dynamic list. This will override and replace the toolbar search and any toolbar filters supplied (batch actions will still work).]
+
+Config:
+
+- `mode`: *string*, *required*, *one of* `['algolia', 'api']` - if `'algolia'` I will query Algolia directly, if `'api'` I will query an API using fetch/XHR.
+- `algoliaConfig`: *object*, *required if* mode is `'algolia'`:
+    - `appId`: *string*, *required*
+    - `apiKey`: *string*, *required*
+    - `indexes`: *array*, *required* - array of indexes to search, must be an array even if only one index is to be searched
+    - `filters`: *array* - array of strings that represent filters to "OR" when searching
+- `endpoint`: *string*, *required if* mode is `'api'` - URL of endpoint to send request. Typed text will be sent in as `GET` parameter `q` and the expected output will be as above (i.e. just like Algolia).
+
+In Algolia mode, the standard way that Algolia returns results is parsed and highlighting, etc. is done as standard. The system expects the following keys to be on each result item at a minimum:
+
+- `value` - the machine-readable value for the filter (this will be sent in the search API call)
+- `label` - the human-readable label for the filter value
+- `filter` - the filter's internal name as defined in the [`filterConfiguration`](#user-content-filterconfiguration) configuration
+- Optionally:
+    - `_highlightResult` - I won't go into the details of this as it gets complex - basically the Algolia `_highlightResult` structure - other than to say the fields that make up the keys of this object will be turned from `snake_case` to `Title Caps Case` by converting all underscores to spaces and capitalising each word: `some_field` → `Some Field`, etc.
+
+If in "API" mode, the same goes for the result items, however the endpoint will receive a GET request with an additional parameter `q` (if one already exists in the endpoint provided, it will be overridden by the generated one in the code) that contains the search text. The expected response is a JSON array of suggestions, in the same form as above (i.e. containing `value`, `label` and `filter` at a minimum, and the optional `_highlightResult` structure.
 
 ##### `ignoreStoredConfig`
 

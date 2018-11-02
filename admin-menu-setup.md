@@ -26,6 +26,8 @@ def admin_menu(context):
             "url": reverse("dashboard"),
         },
         {
+            "text": "Settings",
+            "description": "Website settings",
             "icon": "wrench",
             "align_right": True,
             "nav_items": [
@@ -46,6 +48,8 @@ def admin_menu(context):
         },
         {
             "text": str(request.user),
+            "description": "User management links",
+            "icon": "user",
             "align_right": True,
             "nav_items": [
                 {

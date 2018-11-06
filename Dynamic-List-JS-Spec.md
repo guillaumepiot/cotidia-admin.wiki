@@ -132,32 +132,16 @@ If you want a separator/divider column at any point, just use the string `'_sepa
         - `"d1:d2"` between `d1` and `d2` (inclusive)
         - `":d"` which means on or before `d`
         - `"d:"` which means on or after `d`
-- `options`: If the `type` is set to `'choice'` or `'choice-single'`, this is an array (list) of `value`/`label` object (dicts) that represent the available choices.
+- `suggestConfiguration`: If the `type` is set to `'choice'` or `'choice-single'`, this is *required* and should be a ["suggest configuration object"](#user-content-suggest-configuration-object).
 - `queryParameter`: An *optional* string that will be used as the query parameter for the filter when the search API query string is generated. If this is not provided, the filter's own key in the `filterConfiguration` object will be used.
 
 ##### `filterSuggestConfiguration`
 
 *optional* An object (dict) which, if provided and set to a real object, enables "filter suggestion mode" for this instantiation of the dynamic list. This will override and replace the toolbar search and any toolbar filters supplied, but batch actions will still work (i.e. when rows are selected, the filter suggest toolbar will disappear and be replaced by the batch actions toolbar).
 
-Config:
+This key's value should be in the form of a ["suggest configuration object"](#user-content-suggest-configuration-object) with the addition of a field in the "option object" (i.e. the `value`/`label` results from Algolia, the API or the `options` array) to specify *which* filter's value is to be set:
 
-- `mode`: *string*, *required*, *one of* `['algolia', 'api']` - if `'algolia'` I will query Algolia directly, if `'api'` I will query an API using fetch/XHR.
-- `algoliaConfig`: *object*, *required if* mode is `'algolia'`:
-    - `appId`: *string*, *required*
-    - `apiKey`: *string*, *required*
-    - `indexes`: *array*, *required* - array of indexes to search, must be an array even if only one index is to be searched
-    - `filters`: *array* - array of strings that represent filters to "OR" when searching
-- `endpoint`: *string*, *required if* mode is `'api'` - URL of endpoint to send request. Typed text will be sent in as `GET` parameter `q` and the expected output will be as above (i.e. just like Algolia).
-
-In Algolia mode, the standard way that Algolia returns results is parsed and highlighting, etc. is done as standard. The system expects the following keys to be on each result item at a minimum:
-
-- `value` - the machine-readable value for the filter (this will be sent in the search API call)
-- `label` - the human-readable label for the filter value
 - `filter` - the filter's internal name as defined in the [`filterConfiguration`](#user-content-filterconfiguration) configuration
-- Optionally:
-    - `_highlightResult` - I won't go into the details of this as it gets complex - basically the Algolia `_highlightResult` structure - other than to say the fields that make up the keys of this object will be turned from `snake_case` to `Title Caps Case` by converting all underscores to spaces and capitalising each word: `some_field` → `Some Field`, etc.
-
-If in "API" mode, the same goes for the result items, however the endpoint will receive a GET request with an additional parameter `q` (if one already exists in the endpoint provided, it will be overridden by the generated one in the code) that contains the search text. The expected response is a JSON array of suggestions, in the same form as above (i.e. containing `value`, `label` and `filter` at a minimum, and the optional `_highlightResult` structure.
 
 ##### `ignoreStoredConfig`
 
@@ -464,3 +448,27 @@ The results JSON should return the following structure:
     ]
 }
 ```
+
+## Appendix
+
+### Suggest configuration object
+
+- `mode`: *string*, *required*, *one of* `['algolia', 'api', 'options']` - if `'algolia'` I will query Algolia directly, if `'api'` I will query an API using fetch/XHR, if `'options'`, you must provide a definitive list of available options.
+- `algoliaConfig`: *object*, *required if* mode is `'algolia'`:
+    - `appId`: *string*, *required*
+    - `apiKey`: *string*, *required*
+    - `indexes`: *array*, *required* - array of indexes to search, must be an array even if only one index is to be searched
+    - `filters`: *array* - array of strings that represent filters to "OR" when searching
+- `endpoint`: *string*, *required if* mode is `'api'` - URL of endpoint to send request. Typed text will be sent in as `GET` parameter `q` and the expected output will be as above (i.e. just like Algolia).
+- `options`: *array* of *objects*, *required if* mode is `'options'`. This is an array of objects which have the following keys:
+    - `value`: *string*, *required* - the internal value for the option
+    - `label`: *string*, *required* - the label to display for the option
+
+In Algolia mode, the standard way that Algolia returns results is parsed and highlighting, etc. is done as standard. The system expects the following keys to be on each result item at a minimum:
+
+- `value` - the internal ("machine-readable") value for the option (this will be sent in the search API call)
+- `label` - the label ("human-readable") to display for the option
+- Optionally:
+    - `_highlightResult` - I won't go into the details of this as it gets complex - basically the Algolia `_highlightResult` structure - other than to say the fields that make up the keys of this object will be turned from `snake_case` to `Title Caps Case` by converting all underscores to spaces and capitalising each word: `some_field` → `Some Field`, etc.
+
+If in "API" mode, the same goes for the result items, however the endpoint will receive a GET request with an additional parameter `q` (if one already exists in the endpoint provided, it will be overridden by the generated one in the code) that contains the search text. The expected response is a JSON array of suggestions, in the same form as above (i.e. containing `value` and `label` at a minimum, and the optional `_highlightResult` structure.

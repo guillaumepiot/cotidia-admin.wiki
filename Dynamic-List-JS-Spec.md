@@ -185,12 +185,20 @@ This key's value should be in the form of a ["suggest configuration object"](#us
     - `style`: One of `'string'` or `'element'`
     - `value`: If style is 'string', it is the string with which to separate list items (e.g. `', '`), if style is 'element' it is the HTML element to use to wrap each list item (e.g. `'div'` or `'p'`).
     - `props`: If style is 'element' you can also specify props to add to the HTML element wrapper (e.g. `{ className: 'something-here' }`)
-- `editable`: Whether the field is editable directly from the listing. If this is set to `true`, `editEndpoint` must be provided (see below).
-- `editEndpoint`: The endpoint to send a `PATCH` call to with the field that changed when an edit is saved. Notes:
-    - As mentioned, the HTTP verb used will be `PATCH`. The content type will be `multipart/form-data` (not JSON). It will contain only a single key-value pair, the column/field being edited.
-    - The current search result will automatically be refreshed if this returns a `2xx` response. Any other response is deemed to be failure, and is not currently handled (i.e. there is no validation).
-    - This field can be provided with a `:uuid` placeholder as other endpoints, which is how the endpoint will know which row is being edited. However, unlike the other endpoint configuration keys, *only* `uuid` is supported currently. If more is required I can do this, so just let me know.
-- `afterEdit`: A function that is called if the edit `PATCH` returns a 2xx response code. The new value is passed into that function.
+- `editConfiguration`: *object* that defines how editing works for this column's values. Presence of this object (actually technically presence of the `endpoint` key within this object) turns editing on for this column. Possible keys:
+    - `endpoint`: A *required* *string* that defines the endpoint to send a `PATCH` call to with the field that changed when an edit is saved. Notes:
+        - As mentioned, the HTTP verb used will be `PATCH`. The content type will be `multipart/form-data` (not JSON). It will contain only a single key-value pair, the column/field being edited.
+        - The current search result will automatically be refreshed if this returns a `2xx` response. Any other response is deemed to be failure, and is not currently handled (i.e. there is no validation).
+        - This field can be provided with a `:uuid` placeholder as other endpoints, which is how the endpoint will know which row is being edited. However, unlike the other endpoint configuration keys, *only* `uuid` is supported currently. If more is required I can do this, so just let me know.
+    - `type`: A *required* *string* that defines the type of editing widget to use for this column. Available options:
+        - `boolean`
+        - `choice` - This will send an array to the endpoint.
+        - `choice-single`
+        - `date`
+        - `number`
+        - `text`
+    - `onSuccess`: An optional function that is called if the edit `PATCH` returns a 2xx response code. The new value is passed into that function.
+    - `options`: An `array` of `value`/`label` objects that is *required if* `type` is set to `'choice'` or `'choice-simple'` in order to populate the dropdowns. Otherwise it is not used at all.
 
 ##### `globalActions`
 

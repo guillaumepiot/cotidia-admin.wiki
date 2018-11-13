@@ -21,6 +21,8 @@
 
 - [`defaultOrderBy`](#user-content-defaultorderby): *optional* A string that represents the default (initial) sort column and direction, in the same format as that which is provided to the eventual search API endpoint (see below), e.g. `-name` for `name` descending. If this is not passed, the first column from `defaultColumns` above will be used.
 
+- [`defaultPerPage`](#user-content-defaultperpage): *optional* How many to results should appear per page by default.
+
 - [`defaultFilters`](#user-content-defaultfilters): *optional* An object (dict) that represents the default (initial) filters.
 
 - [`filterConfiguration`](#user-content-filterconfiguration): *optional* An object (dict) that represents all filters to be used in the system.
@@ -107,6 +109,19 @@ If you want a separator/divider column at any point, just use the string `'_sepa
 ##### `defaultOrderBy`
 
 *optional* A string that represents the default (initial) sort column and direction, in the same format as that which is provided to the eventual search API endpoint (see below), e.g. `-name` for `name` descending. If this is not passed, the first column from `defaultColumns` above will be used.
+
+##### `defaultPerPage`
+
+*optional* How many results should be displayed per page by default. This 'setting', like `defaultOrderBy`, `defaultFilters`, etc. is subject to being stored in the localstorage config and overridden by it unless `ignoreStoredConfig` is set to `true`.
+
+While this is a number and *any* number an be used, in order to make the UI work properly, the correct options you can use are:
+
+- `25`
+- `50`
+- `75`
+- `100`
+- `150`
+- `200`
 
 ##### `defaultFilters`
 

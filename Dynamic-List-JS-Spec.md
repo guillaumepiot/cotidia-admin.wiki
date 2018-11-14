@@ -13,7 +13,7 @@
 
 - [`endpoint`](#user-content-endpoint): *required* The search URL API endpoint. This needs to include anything that will uniquely identify the search, e.g. query string parameters for content type, etc. if using a "generic" endpoint.
 
-- [`title`](#user-content-title): *required* The title to output in the header area (`.content__head > .content__title`).
+- [`title`](#user-content-title): *options* The title to output in the header area (`.content__head > .content__title`). If not supplied, the header bar will not be rendered.
 
 - [`detailURL`](#user-content-detailurl): *optional* A prototype URL that is used to generate the actual URL that clicking on a row will take the user to.
 
@@ -45,7 +45,13 @@
 
 - [`config`](#user-content-config-1): *optional* An object that specifies extra config for the UI. The object itself and all keys are optional.
 
-- [`listFields`](#user-content-listfields): An object that defines the fields (columns) that should be used to render the list view.
+- [`listFields`](#user-content-listfields): *conditionally required* An object that defines the fields (columns) that should be used to render the list view.
+
+- [`allowedResultsModes`](#user-content-allowedresultsmodes): *optional* An array of strings that define the results modes allowed for this instance of the Dynamic List. If not supplied, will default to `['table']` for table-only view.
+
+- [`defaultResultsMode`](#user-content-defaultresultsmode): *optional* The results mode that will be selected on the first instantiation of the Dynamic List. After this, the "current mode" will be stored in local storage as per the other `default*` configuration properties. Defaults to `'table'`.
+
+- [`mapConfiguration`](#user-content-mapconfiguration): *optional* The configuration for "map" mode.
 
 In summary, the following properties are absolutely required:
 
@@ -53,7 +59,6 @@ In summary, the following properties are absolutely required:
 - `columnConfiguration`
 - `columns`
 - `endpoint`
-- `title`
 
 The following are recommended:
 
@@ -282,6 +287,40 @@ The object should have the following shape (though all properties are optional t
 - `right`:
     - `top`: The field that should be rendered in the top-right list item area.
     - `bottom`: The field that should be rendered in bottom-right list item area.
+
+##### `allowedResultsModes`
+
+*optional, array*
+
+An array of strings that define the results modes allowed for this instance of the Dynamic List. If not supplied, will default to `['table']` for table-only view.
+
+Possible values to choose from:
+
+- `'list'`
+- `'map'`
+- `'table'`
+
+This array, when provided, should contain at least one entry otherwise you might have some fun issues.
+
+##### `defaultResultsMode`
+
+*optional, string*
+
+The results mode that will be selected on the first instantiation of the Dynamic List. After this, the "current mode" will be stored in local storage as per the other `default*` configuration properties. Defaults to `'table'`.
+
+##### `mapConfiguration`
+
+*optional, required if `'map'` is in `allowedResultsModes`*
+
+The configuration object for the "map" results mode. Definition:
+
+- `defaultCoords` - *optional, array of objects* Array of lat/lng co-ordinate objects that define points that should be visible on the map when there are no results to show. You should therefore supply at least two (NE/SW corners or NW/SE corners) to get a sensible zoom on the map in this case, but you can supply as many as you want.
+    - `lat` - *required, number* The latitude of the point in decimal degrees.
+    - `lng` - *required, number* The longitude of the point in decimal degrees.
+- `marker` - *optional, object* An object that defines how to create markers for each result item. If this is not supplied or otherwise invalid, the standard Google Maps red pin marker will be used. For reference, the markers are drawn with a width that is calculated at 10 pixels per character in the text.
+    - `label` *required, string* The field on each result item to use as the value of the marker's label (this is drawn onto the marker itself, as well as being used in its hover tooltip).
+    - `background` *required, string* The field on each result item to use as the value of the marker's background colour.
+    - `foreground` *required, string* The field on each result item to use as the value of the marker's foreground (i.e. text) colour.
 
 ## Example JS config
 

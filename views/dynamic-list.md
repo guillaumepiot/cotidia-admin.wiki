@@ -207,7 +207,7 @@ class SearchProvider:
         - `label:[type]`: As above but also add a label sub-class, e.g. `label:primary` is `span.label.label--primary`
     @@TODO
     - `file:[endpoint]:[extra_data]`: Display a file view/upload/replace widget.
-        `endpoint` is the URL to which an uploaded file should be POSTed. This URL can have a polaceholder in the form `:uuid` which will be replaced with the row's `uuid` field.
+        `endpoint` is the URL to which an uploaded file should be POSTed. This URL can have a placeholder in the form `:uuid` which will be replaced with the row's `uuid` field.
         `extra_data` is an object that allows for passing extra data to the upload script (e.g. `{ public: true }`)
         It is worth noting that neither of these configuration points are likely to be achievable in the string style syntax. Therefore, to specify `endpoint` with the `:uuid` placeholder, or to specify `extra_data` at all, the array syntax must be used.
     - A `function`: Use the passed function to render the value for the given column for each row. If this value is used you must also include a function_template that contains the  definition of the js function.
@@ -485,7 +485,7 @@ If specified, clicking on the row will redirect to the item detail view. It is i
 
 - Type: `string`
 
-Example: `/admin/person/:uuid` will create the URL by replacing `:uuid` with the result item's `uuid` field. the entity being searched (e.g. `?model=investor`)
+Example: `/admin/person/:uuid` will create the URL by replacing `:uuid` with the result item's `uuid` field.
 
 ### `enable_detail_url`
 

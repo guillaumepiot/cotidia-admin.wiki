@@ -9,6 +9,7 @@ The UI is using Sixteen for styling, although a dedicate set of styles is create
 - [List view](views/list)
 - [Dynamic List View](views/dynamic-list)
 - [New Dynamic List View](views/dynamic-list-new)
+- [New Dynamic List Filters](dynamic-list-view-filters)
 - [Detail view](views/detail)
 - [Add view](views/add)
 - [Update view](views/update)

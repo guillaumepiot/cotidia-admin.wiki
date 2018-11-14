@@ -69,3 +69,72 @@ class DateTimeFilter(ComparableFilter):
 ```
 
 
+
+## Common filtering patterns
+
+### Using existing filters
+#### Filter on a different field to the display field
+```python
+filtering_field = serializers.CharField(source="foo.bar")
+
+def SearchProvider:
+    filters = (
+        "filtering_field",
+    )
+
+    override_filters = {
+        "filtering_field": filters.ContainsFilter(
+            label="Filtering field",
+            field_name="foo__bar",
+        )
+    }
+```
+
+#### Creating a choice filter using the model field style choices (tuple)
+```python
+'job_status': admin_filters.ChoiceFilter(
+    label="Job status",
+    field_name="status",
+    options=[
+        {"value":v, "label":l}
+        for v, l in callsheet_settings.JOB_STATUS
+    ]
+),
+```
+
+#### Using custom queryset for foreign key filter
+```python
+admin_filters.ForeignKeyFilter(
+    label="State",
+    field_name="region",
+    queryset=Region.objects.filter(country__code="US")
+
+)
+```
+### Using custom filters
+#### Only offer a subset of model choices
+
+```python
+class StateFilter(filters.ForeignKeyFilter):
+    def get_queryset(self):
+        return Region.objects.filter(country_code="US")
+```
+
+#### Default filter if there is no other filters selected
+```python
+class JoblistDateFilter(admin_filters.DateTimeFilter):
+    def filter(self, queryset, query_params):
+        # Gets all filter keys that are parsed, anything starting with _ is not
+        # for filtering
+        filter_keys = [key for key in query_params.keys() if not key.startswith('_')]
+
+        # If there are not any elements
+        if not filter_keys:
+            
+            # Do some filtering stuff
+            delta = datetime.timedelta(days=settings.JOB_LIST_DATE_RANGE)
+            start_date = timezone.now() - delta
+            start_date = start_date.date()
+            queryset = queryset.filter(date__gte=start_date)
+        return queryset
+```

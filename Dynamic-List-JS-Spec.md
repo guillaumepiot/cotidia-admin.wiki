@@ -318,9 +318,9 @@ The configuration object for the "map" results mode. Definition:
     - `lat` - *required, number* The latitude of the point in decimal degrees.
     - `lng` - *required, number* The longitude of the point in decimal degrees.
 - `marker` - *optional, object* An object that defines how to create markers for each result item. If this is not supplied or otherwise invalid, the standard Google Maps red pin marker will be used. For reference, the markers are drawn with a width that is calculated at 10 pixels per character in the text.
-    - `label` *required, string* The field on each result item to use as the value of the marker's label (this is drawn onto the marker itself, as well as being used in its hover tooltip).
-    - `background` *required, string* The field on each result item to use as the value of the marker's background colour.
-    - `foreground` *required, string* The field on each result item to use as the value of the marker's foreground (i.e. text) colour.
+    - `labelField` *required, string* The field on each result item to use as the value of the marker's label (this is drawn onto the marker itself, as well as being used in its hover tooltip).
+    - `backgroundField` *required, string* The field on each result item to use as the value of the marker's background colour.
+    - `foregroundField` *required, string* The field on each result item to use as the value of the marker's foreground (i.e. text) colour.
 
 ## Example JS config
 

@@ -15,8 +15,6 @@
 
 - [`title`](#user-content-title): *options* The title to output in the header area (`.content__head > .content__title`). If not supplied, the header bar will not be rendered.
 
-- [`detailURL`](#user-content-detailurl): *optional* A prototype URL that is used to generate the actual URL that clicking on a row will take the user to.
-
 - [`batchActions`](#user-content-batchactions): *optional* An array (list) of objects (dicts) that correspond to all the batch actions that can be performed on the search results.
 
 - [`defaultOrderBy`](#user-content-defaultorderby): *optional* A string that represents the default (initial) sort column and direction, in the same format as that which is provided to the eventual search API endpoint (see below), e.g. `-name` for `name` descending. If this is not passed, the first column from `defaultColumns` above will be used.
@@ -77,14 +75,6 @@ The following are recommended:
 ##### `title`
 
 *required* The title to output in the header area (`.content__head > .content__title`).
-
-##### `detailURL`
-
-*optional* A prototype URL that is used to generate the actual URL that clicking on a row will take the user to.
-
-If this is not specified or is `null`, the rows are not clickable. Otherwise it is in the following form `"/path/to/detail-page/:field"` where any dynamic parts of the URL are specified as 'tag' syntax with a colon followed by the field name to lookup on the final item.
-
-Example: `/admin/person/:uuid` will create the URL by replacing `:uuid` with the result item's `uuid` field. the entity being searched (e.g. `?model=investor`)
 
 ##### `batchActions`
 
@@ -274,6 +264,9 @@ Possible properties:
     - `value`: If style is 'string', it is the string with which to separate list items (e.g. `', '`), if style is 'element' it is the HTML element to use to wrap each list item (e.g. `'div'` or `'p'`).
     - `props`: If style is 'element' you can also specify props to add to the HTML element wrapper (e.g. `{ className: 'something-here' }`)
 - `sidebarStartsShown`: Whether the dynamic list should launch with the filter sidebar already showing (if, it would be able to be shown in the first place).
+- `detailURLField`: The field on result items that defines the URL that clicking the row, list item or map marker will redirect the user to.
+    - If this config value is not specified or is `null`, the items will not be clickable.
+    - If the value that this resolves to on an individual item is `null` or the field is not present on the item, or is the empty string (`''`), the item will not be clickable (or in the case of CSS making the item appear clickable that I can't override, clicking it will have no effect).
 
 ##### `listFields`
 

@@ -172,7 +172,9 @@ This key's value should be in the form of a ["suggest configuration object"](#us
     Possible values:
 
     - `verbatim`: The value as sent in the JSON results should be output as-is.
-    - `currency:[code]`: The value should be formatted as if it were a currency amount. `code` should be a valid currency code (e.g. `currency:GBP` or `currency:USD`) and is not optional.
+    - `number`: The value should be formatted as if it were a number in the user's locale (e.g. `2500` -> `2,500` in British English).
+    - `percentage`: The value should be formatted as if it were a percentage amount in the user's locale (e.g. `0.45` -> `45%` in British English).
+    - `currency:[code]`: The value should be formatted as if it were a currency amount in the user's locale. `code` should be a valid currency code (e.g. `currency:GBP` or `currency:USD`) and is *not* optional.
     - `date`: The value in the results JSON should be parsed as an ISO 8601 date/datetime and output as a date.
     - `datetime`: The value in the results JSON should be parsed as an ISO 8601 date/datetime and output as a datetime.
     - `boolean`: The value of this field in the results JSON is either `true` or `false`, and should be displayed as a green tick or red cross respectively.

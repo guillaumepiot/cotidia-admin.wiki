@@ -435,21 +435,31 @@ categorise_by = {
 }
 ```
 
-### `detail_url`
+### `detail_url_field`
 
-If specified, clicking on the row will redirect to the item detail view. It is in the following form `"/path/to/detail-page/:field"` where any dynamic parts of the URL are specified as 'tag' syntax with a colon followed by the field name to lookup on the final item.
+By default, the item detail url is outputted as the `_detail_url` key, which is automatically generated from the base model `get_admin_detail_url()` method.
 
-- Type: `string`
+If you wish to specify a custom detail url key and value, you can add a custom `SerializerMethodField` field and a custom field name (e.g. `my_detail_url`).
 
-Example: `/admin/person/:uuid` will create the URL by replacing `:uuid` with the result item's `uuid` field. the entity being searched (e.g. `?model=investor`)
+Example:
 
-### `enable_detail_url`
+```python
+from cotidia.admin.serializers import AdminModelSerializer
 
-Enable the detail url to be used to click on a table row. Default to `True`.
+class MyAdminSerializer(AdminModelSerializer):
+    my_detail_url = serializers.SerializerMethodField()
+    
+    def get_my_detail_url(self, obj):
+        if obj.get_invoice():
+            return obj.get_invoice().get_absolute_url()
+        else:
+            return 'invoice-not-submitted'
+    
+    class SearchProvider:
+        detail_url_field = 'my_detail_url`
+```
 
-> Please note that if not set to `False`, you will need to provide another mean of accessing the date, such as a link in one data column.
-
-- Type: `boolean`
+> **Please beware that you custom method must starts with `get_` followed by the field name `my_detail_url` for it to work automatically.**
 
 ### `sidebar_starts_shown`
 

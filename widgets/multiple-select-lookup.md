@@ -4,7 +4,7 @@ Changes a multiple option selector (such as `CheckboxMultipleSelect`) to a looku
 
 ## Set up the form
 
-From `cotidia.admin.widgets` we specify the `LookupSelectMultiple` inside the form field:
+From `cotidia.admin.widgets` we specify the `SelectMultipleLookup` inside the form field:
 
 ```python
 from django import forms
@@ -14,12 +14,12 @@ from betterforms.forms import BetterModelForm
 from lender.models import Product
 
 from account.models import Profile
-from cotidia.admin.widgets import LookupSelectMultiple
+from cotidia.admin.widgets import SelectMultipleLookup
 
 
 class Form(BetterModelForm):
     associated_profiles = forms.ModelMultipleChoiceField(
-        widget=LookupSelectMultiple(
+        widget=SelectMultipleLookup(
             attrs={
                 'app_label': 'nativefinanceaccount',
                 'model_name': 'profile',

@@ -93,6 +93,7 @@ Optional attributes are:
 ### Sub serialisers
 
 To display a model through a foreign field, you must use a sub-serializer. Just define the sub-serializer as you normally would in rest_framework. Any sub serializers must extend `BaseDynamicListSerializer`. While not extending this does not currently throw an exception, it may lead to unexpected behavior.
+
 ```python
 from cotidia.admin.serializers import BaseDynamicListSerializer
 
@@ -144,12 +145,15 @@ This is the field that is used to display the serializer if the serializer is us
 While technically an optional attribute, if this is ommitted and the serializer is included as a sub serializer with `many=True` an `AttributeError` will be thrown.
 
 E.g.: `display_field = 'job_number'`
+
 ### `filters` or `exclude_filters`
+
 Filters is either '__all__' or a list of filters that can be filtered.
 Exclude_filters is a list of filters that should not be filtered.
 Filters are auto-generated.
 
 ### `override_filters`
+
 A dictionary of filters that should be overriden and the filter object to replace it with:
 
 ```python
@@ -158,10 +162,13 @@ class SearchProvider:
         "field": ContainsFilter(field_name="filter", label="A filter", choices=[{"value":"foo", "label":"bar"}]),
     }
 ```
+
 A list of filters can be found [here](dynamic-list-view-filters)
 
 ### `field_representation`
+
 A field representation is a way of specifying various properties about how a field is displayed in the dynamic admin. A default field representation is generated but may be overriden in the search provider.
+
 ```python
 class SearchProvider:
     field_representation = {

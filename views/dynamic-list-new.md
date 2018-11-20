@@ -74,12 +74,21 @@ urlpatterns = [
             'app_label': "callsheet",
             'serializer_class': FinanceCallsheetSerializer,
             'endpoint': reverse_lazy("callsheet-api:finance-main"),
+            'template_type': 'padded'
         },
         name='finance-main'
     ),
 ]
 
 ```
+
+Optional attributes are:
+
+* `model`: the model name representation
+* `app_label`: the app label representation
+* `serializer_class`: the dynamic serialiser to use for this view
+* `endpoint`: the url to retrieve the list results
+* `template_type`: the type of template rendering (`fluid`, `padded` or `centered`)
 
 ### Sub serialisers
 

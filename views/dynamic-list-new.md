@@ -95,6 +95,7 @@ Optional attributes are:
 To display a model through a foreign field, you must use a sub-serializer. Just define the sub-serializer as you normally would in rest_framework. Any sub serializers must extend `BaseDynamicListSerializer`. While not extending this does not currently throw an exception, it may lead to unexpected behavior.
 ```python
 from cotidia.admin.serializers import BaseDynamicListSerializer
+
 class SomeSerializer(BaseDynamicListSerializer):
     foreign_field = OtherModelSerializer() # Other model can now be accessed by the API
     class Meta:

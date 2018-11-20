@@ -13,8 +13,6 @@
 
 - [`endpoint`](#user-content-endpoint): *required* The search URL API endpoint. This needs to include anything that will uniquely identify the search, e.g. query string parameters for content type, etc. if using a "generic" endpoint.
 
-- [`title`](#user-content-title): *options* The title to output in the header area (`.content__head > .content__title`). If not supplied, the header bar will not be rendered.
-
 - [`batchActions`](#user-content-batchactions): *optional* An array (list) of objects (dicts) that correspond to all the batch actions that can be performed on the search results.
 
 - [`defaultOrderBy`](#user-content-defaultorderby): *optional* A string that represents the default (initial) sort column and direction, in the same format as that which is provided to the eventual search API endpoint (see below), e.g. `-name` for `name` descending. If this is not passed, the first column from `defaultColumns` above will be used.
@@ -71,10 +69,6 @@ The following are recommended:
 ##### `endpoint`
 
 *required* The search URL API endpoint. This needs to include anything that will uniquely identify the search, e.g. query string parameters for content type, etc. if using a "generic" endpoint.
-
-##### `title`
-
-*required* The title to output in the header area (`.content__head > .content__title`).
 
 ##### `batchActions`
 

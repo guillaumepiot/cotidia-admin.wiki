@@ -1,9 +1,9 @@
 ## Config
 
-### TODO
+### Documentation TODO
 
-- Pagination shape update
-- `columns` top-level config item needs detailing better
+- Add `page`/`perPage` to query (can't remember if they are underscored right now.
+- Detail `columns` top-level config item format.
 
 ### Config spec
 

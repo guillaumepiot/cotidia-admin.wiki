@@ -476,6 +476,8 @@ The results JSON should return the following structure:
 - `count`: The total number of results that match the filters.
 - `next`: The full URL to the next page for this exact search or `null`.
 - `previous`: The full URL to the previous page for this exact search or `null`.
+- `meta`: *optional object* Any metadata for the result set. For now this is *only* used for a string to place in the footer where the pagination usually is, if specified. Eventually we will open this up to other metadata like column totals, etc.
+    - `paginationInfo`: *optional string* If specified, this string will be output in the DynamicList footer in place of the pagination controls. This is currently designed for the "map" results mode, where pagination doesn't make much sense, but it's useful to still display the number of results in the footer. If this s not specific and the DynamicList is in "map" results mode, the pagination will just contain the text "Showing [number_of_results] results", so you only need to specify this should you wish to override that default.
 
 ### Example results JSON
 
@@ -497,7 +499,10 @@ The results JSON should return the following structure:
             "age": 32,
             "enabled": true
         }
-    ]
+    ],
+    "meta": {
+        "paginationInfo": "Showing 2 people from 1 company."
+    }
 }
 ```
 

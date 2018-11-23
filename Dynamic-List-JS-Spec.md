@@ -441,6 +441,8 @@ The query that is sent when a user performs a search will made up as follows:
       times, e.g. `&type=unsubscribed&type=removed` for all items where the `type` field is either
       `"unsubscribed"` or `"removed"`.
 
+> TODO: Add page/perPage to query - can't remember right now if they are underscored.
+
 ### Example search query
 
     /api/search?content_type_id=89&_q=type+here&_order=-age&name=alex&type=unsubscribed&type=removed&enabled=true
@@ -451,31 +453,13 @@ The query that is sent when a user performs a search will made up as follows:
 
 ## Results JSON
 
-> **TODO:** This is out of date now that we have new pagination.
->
-> We no longer have:
->
-> - count
-> - current
-> - next
-> - previous
->
-> But instead use:
->
-> - totalResultsCount (total number of results in result set)
-> - pageResultCount (number of results returned on this page)
-> - pageCount (total number of pages)
-> - page (current page number)
->
-> We also send `perPage` and `page` with the query
-
-
 The results JSON should return the following structure:
 
-- `results`: A list of items that match the filters/ordering for the current page. The items should be JSON objects with all fields that are defined in the initial search config's `columnConfiguration` object, and named exactly the same.
-- `count`: The total number of results that match the filters.
-- `next`: The full URL to the next page for this exact search or `null`.
-- `previous`: The full URL to the previous page for this exact search or `null`.
+- `results`: *required array of objects* A list of items that match the filters/ordering for the current page. The items should be JSON objects with all fields that are defined in the initial search config's `columnConfiguration` object, and named exactly the same.
+- `totalResultsCount`: *required integer* Total number of results in result set.
+- `pageResultCount`: *required integer* Number of results returned on this page.
+- `pageCount`: *required integer* Total number of pages.
+- `page`: *required integer* Current page number.
 - `meta`: *optional object* Any metadata for the result set. For now this is *only* used for a string to place in the footer where the pagination usually is, if specified. Eventually we will open this up to other metadata like column totals, etc.
     - `paginationInfo`: *optional string* If specified, this string will be output in the DynamicList footer in place of the pagination controls. This is currently designed for the "map" results mode, where pagination doesn't make much sense, but it's useful to still display the number of results in the footer. If this s not specific and the DynamicList is in "map" results mode, the pagination will just contain the text "Showing [number_of_results] results", so you only need to specify this should you wish to override that default.
 
@@ -483,9 +467,10 @@ The results JSON should return the following structure:
 
 ```json
 {
-    "count": 100,
-    "next": "http://example.com/api/search?content_type_id=89&_q=some+search&_order=-age&email=cotidia&enabled=true&offset=5",
-    "previous": null,
+    "totalResultsCount": 59,
+    "pageResultCount": 2,
+    "pageCount": 30,
+    "page": 5,
     "results": [
         {
             "name": "Gavin Filmer",

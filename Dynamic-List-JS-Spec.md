@@ -1,13 +1,13 @@
-## Config
+[[_TOC_]]
 
-### Documentation TODO
+## Documentation TODO
 
 - Add `page`/`perPage` to query (can't remember if they are underscored right now.
 - Detail `columns` top-level config item format.
 
-### Config spec
+## Config
 
-#### Top-level config items
+### Top-level config items
 
 - [`authToken`](#user-content-authtoken): *required* The currently-authenticated user's authorisation token to be sent with API requests as the bearer token.
 
@@ -60,17 +60,17 @@ The following are recommended:
 
 - `defaultColumns` - just so that, initially, a user seems something sensible
 
-#### Config items in detail
+### Config items in detail
 
-##### `authToken`
+#### `authToken`
 
 *required* The currently-authenticated user's authorisation token to be sent with API requests as the bearer token.
 
-##### `endpoint`
+#### `endpoint`
 
 *required* The search URL API endpoint. This needs to include anything that will uniquely identify the search, e.g. query string parameters for content type, etc. if using a "generic" endpoint.
 
-##### `batchActions`
+#### `batchActions`
 
 *optional* An array (list) of objects (dicts) that correspond to all the batch actions that can be performed on the search results.
 
@@ -89,17 +89,17 @@ Each batch action object should follow the following structure:
 
 When a batch action succeeds (i.e. the response was a `2xx` one) the current search is re-performed on the assumption that the batch action is likely to have changed *something* about the results (either removing some or changing a displayed field), so you don't need to implement this yourself.
 
-##### `defaultColumns`
+#### `defaultColumns`
 
 *optional* (while optional, this really should be passed if you want a usable UI, as it's otherwise default to not showing any columns) An array (list) of the default (initial) columns that should on the page. Each entry should be the 'internal' identifier of the column (i.e. the keys of the columnConfiguration object) in the correct order.
 
 If you want a separator/divider column at any point, just use the string `'_separator'` as a column's reference.
 
-##### `defaultOrderBy`
+#### `defaultOrderBy`
 
 *optional* A string that represents the default (initial) sort column and direction, in the same format as that which is provided to the eventual search API endpoint (see below), e.g. `-name` for `name` descending. If this is not passed, the first column from `defaultColumns` above will be used.
 
-##### `defaultPerPage`
+#### `defaultPerPage`
 
 *optional* How many results should be displayed per page by default. This 'setting', like `defaultOrderBy`, `defaultFilters`, etc. is subject to being stored in the localstorage config and overridden by it unless `ignoreStoredConfig` is set to `true`.
 
@@ -112,11 +112,11 @@ While this is a number and *any* number an be used, in order to make the UI work
 - `150`
 - `200`
 
-##### `defaultFilters`
+#### `defaultFilters`
 
 *optional* An object (dict) that represents the default (initial) filters - the object should be keyed by the filters' internal names (i.e. the keys used in the `filterConfiguration` object, **not** query parameter names) and have values that are the values the filter should have. These should be native types where appropriate (i.e. `boolean`s for boolean filters, `number`s for numeric ones) and only `string`s where the filter's value cannot be represented natively (e.g. dates). If a filter should have multiple values, the value should be a JS array of native types as described above.
 
-##### `filterConfiguration`
+#### `filterConfiguration`
 
 *optional* An object (dict) that represents all filters to be used in the system. The objects are keyed by their internal reference name and have the following shape:
 
@@ -140,7 +140,7 @@ While this is a number and *any* number an be used, in order to make the UI work
     - If the `type` is set to `'choice'` or `'choice-single'`, is *required* and should be a ["suggest configuration object"](#user-content-suggest-configuration-object).
 - `queryParameter`: An *optional* string that will be used as the query parameter for the filter when the search API query string is generated. If this is not provided, the filter's own key in the `filterConfiguration` object will be used.
 
-##### `filterSuggestConfiguration`
+#### `filterSuggestConfiguration`
 
 *optional* An object (dict) which, if provided and set to a real object, enables "filter suggestion mode" for this instantiation of the dynamic list. This will override and replace the toolbar search and any toolbar filters supplied, but batch actions will still work (i.e. when rows are selected, the filter suggest toolbar will disappear and be replaced by the batch actions toolbar).
 
@@ -148,11 +148,11 @@ This key's value should be in the form of a ["suggest configuration object"](#us
 
 - `filter` - the filter's internal name as defined in the [`filterConfiguration`](#user-content-filterconfiguration) configuration
 
-##### `ignoreStoredConfig`
+#### `ignoreStoredConfig`
 
 *optional* An boolean value (which defaults to `false` if not present) that specified whether the remembered configuration should not be used for this view (and, by extension, any changes to the configuration should not be persisted).
 
-##### `columnConfiguration`
+#### `columnConfiguration`
 
 *required* An object (dict) of all available columns with configuration options for each. The key for each entry is the 'internal' identifier, which will be the field in the results JSON that we use to read the value, and the GET parameter we use to perform any filtering/ordering.
 
@@ -206,7 +206,7 @@ This key's value should be in the form of a ["suggest configuration object"](#us
     - `onSuccess`: An optional function that is called if the edit `PATCH` returns a 2xx response code. The new value is passed into that function.
     - `options`: An `array` of `value`/`label` objects that is *required if* `type` is set to `'choice'` or `'choice-simple'` in order to populate the dropdowns. Otherwise it is not used at all.
 
-##### `globalActions`
+#### `globalActions`
 
 *optional* An array (list) of objects (dicts) of extra action buttons that will reside in the search/filter toolbar.
 
@@ -222,7 +222,7 @@ The objects have the following shape:
     - `data`: An object representing the current state of the filters, ordering, etc. that would be used to generate the query string for the search API endpoint.
     - `queryString`: The generated query string based on the above data.
 
-##### `categoriseBy`
+#### `categoriseBy`
 
 *optional* An object that, if specified, will enable categorisation of the search results. The search results are categorised by a specific column/field and the categorisation is done naïvely in order.
 
@@ -235,15 +235,15 @@ Object has the following shape:
 - `column`: The field/column on the result item to use as the value to track for changes
 - `display`: How to format that value for display. Specified in the exact same format as column config's `display` property.
 
-##### `toolbarFilters`
+#### `toolbarFilters`
 
 *optional* An array (list) of filters to include in the toolbar. This should be an array of the filter's "internal references", and the filters will be displayed in the order specified.
 
-##### `sidebarFilters`
+#### `sidebarFilters`
 
 *optional* An array (list) of filters to include in the sidebar. This should be an array of the filter's "internal references", and the filters will be displayed in the order specified.
 
-##### `config`
+#### `config`
 
 *optional* An object that specifies extar config for the UI. The object itself and all keys are optional.
 
@@ -264,7 +264,7 @@ Possible properties:
     - If this config value is not specified or is `null`, the items will not be clickable.
     - If the value that this resolves to on an individual item is `null` or the field is not present on the item, or is the empty string (`''`), the item will not be clickable (or in the case of CSS making the item appear clickable that I can't override, clicking it will have no effect).
 
-##### `listFields`
+#### `listFields`
 
 An object that defines the fields (columns) that should be used to render the list view. If this is specified, list view will be made available to the user.
 
@@ -277,7 +277,7 @@ The object should have the following shape (though all properties are optional t
     - `top`: The field that should be rendered in the top-right list item area.
     - `bottom`: The field that should be rendered in bottom-right list item area.
 
-##### `allowedResultsModes`
+#### `allowedResultsModes`
 
 *optional, array*
 
@@ -291,13 +291,13 @@ Possible values to choose from:
 
 This array, when provided, should contain at least one entry otherwise you might have some fun issues.
 
-##### `defaultResultsMode`
+#### `defaultResultsMode`
 
 *optional, string*
 
 The results mode that will be selected on the first instantiation of the Dynamic List. After this, the "current mode" will be stored in local storage as per the other `default*` configuration properties. Defaults to `'table'`.
 
-##### `mapConfiguration`
+#### `mapConfiguration`
 
 *optional, required if `'map'` is in `allowedResultsModes`*
 
@@ -311,7 +311,7 @@ The configuration object for the "map" results mode. Definition:
     - `backgroundField` *required, string* The field on each result item to use as the value of the marker's background colour.
     - `foregroundField` *required, string* The field on each result item to use as the value of the marker's foreground (i.e. text) colour.
 
-## Example JS config
+### Example JS config
 
 ```js
 {

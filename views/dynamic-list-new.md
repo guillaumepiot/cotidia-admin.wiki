@@ -552,9 +552,10 @@ By default, the serializer view will return all record. If you wish to provide y
 E.g.:
 
 ```python
-@staticmethod
-def get_queryset(self):
-    return CallSheet.objects.filter(invoice_status='PAID')
+class __SearchProvider__:
+    @staticmethod
+    def get_queryset():
+        return CallSheet.objects.filter(invoice_status='PAID')
 ```
 
 > Please note that it must be a queryset of the same model as specified in the serializer's meta class.

@@ -1,5 +1,7 @@
 ## Pre-made filters
-### Base filter
+
+### Text filters:
+#### Base filter
 The base filter on which all other  filters are made - you will not need to use
 this directly
 
@@ -7,25 +9,18 @@ kwargs:
 - `type` <required> - how the filter should be displayed
 - `field_name` <required> - the name of the filter field
 - `lookup_expr` - the lookup expression to be used on the field (ie
-  `_____icontains`)
+  `__icontains`)
 - `query_param` - The query parameter to use for the filter
 - `label` - The label used for displaying the filter
 - `default_q_obj` - The q obj to use if no value is passed
 
-### Contains filters
-Display type: `text`
+#### Filters based on the base filter
 
-Checks that a field contains the value passed in is basically a base filter with
-`__icontains` in the `lookup_expr` by default
+- [Contains filter](filters/contains_filter.md)
+- [Exact filter](filters/exact_filter.md)
 
-
-### Exact filters
-Display type: `text`
-
-Checks that a field matches the value passed in exactly is basically a base filter with
-`__iexact` in the `lookup_expr` by default
-
-### Comparable Filter
+### Range filters: 
+#### Comparable Filter
 The base filter that requires any data ranges it has a specialised `parse_value`
 function that gets the ranges out of the url arg passed
 
@@ -36,86 +31,27 @@ Kwargs:
   the client (ie `(\-?[0-9]+(?:\.[0-9]+)?)` for numbers. Notice how it is
   wrapped in parenthesis
 
-### Numeric Filter
-Display type: `numeric`
+#### Filters based on the comparable filter
 
-A filter for filtering numeric values/ranges. Basically a comparable filter with
-```python
-field_regex = r'(\-?[0-9]+(?:\.[0-9]+)?)'
-data_type = Decimal
-```
+- [Numeric filter](filters/numeric_filter.md)
+- [Date filter](filters/date_filter.md)
 
-### DateTime Filter
-Display type: `date`
+### Lookup filters:
 
-A filter for filtering dates/date ranges. A comparable filter with 
-```python
-field_regex = r'([0-9]{4}-[0-9]{2}-[0-9]{2})'
-data_type = lambda self, x: datetime.datetime.strptime(x, '%Y-%m-%d').date()
-```
+Lookup filters use a dropdown style with a typeahead search. There are different
+sources of the values for the lookahead widget
 
-### Toggle filter
-Display type: `boolean`
+- [Choice filter](filters/choice_filter.md)
+- [Foreign key filter](filters/foreign_key_filter.md)
+- [API filter](filters/api_filter.md)
+- [Algolia filter](filters/algolia_filter.md)
 
-The base filter for toggle filters
+### Toggle based filters:
 
-Kwargs:
-- `true_value` - The q_obj to use if true is passed
-- `false_value` - The q_obj to use if false is passed
+Filters that can have one of two values
 
-There are also get_true_value and get_false_value that can be used for more
-specialised queries
-
-### Boolean filter
-Display type: `boolean`
-
-Builds on the toggle filter to filter on boolean DB values
-
-### Choice filter
-Display type: `choice`
-
-The base filter for filtering by a list of options
-
-Kwargs:
-- options - A list of options in the form
-  ```python
-  {"label": "something", "value": "something else}`
-  ```
-
-### Foreign key filter
-Display type: `choice`
-
-Used for querying models automatically generates the options from the model's
-queryset
-
-Kwargs
-- model_class - The model to generate choices for
-- queryset - The queryset to use for generating choices
-
-<One of the two kwargs is required>
-
-### API filter
-Display type: `choice`
-
-A choice field that get's it's values from an API
-
-Kwargs
-- `endpoint` <required> - The api endpoint that returns value label pairs
-
-### Algolia Filter
-Display type: `choice`
-
-A choice field that get's it's values from Algolia
-
-kwargs
-- `algolia_indexes` - The list of indexes to search defaults to
-  `[settings.ALGOLIA_DEFAULT_INDEX]`
-- `algolia_filters` - A list of filters to make sure you are getting the right
-  data
-- `algolia_api_key` - The search api key for algolia - defaults to
-  `settings.ALGOLIA_SEARCH_API_KEY`
-- `algolia_app_id` - The app_id for algolia - defaults to
-  `settings.ALGOLIA["APPLICATION_ID"]`
+- [Toggle filter](filters/toggle_filter.md)
+- [Boolean filter](filters/boolean_filter.md)
 
 ## Developing filters - Filter lifespan:
 

@@ -1,7 +1,34 @@
 ## Pre-made filters
 
-### Text filters:
-#### Base filter
+
+### Filters based on the base filter
+- [Contains filter](filters/contains_filter)
+- [Exact filter](filters/exact_filter)
+
+### Filters based on the comparable filter
+
+- [Numeric filter](filters/numeric_filter)
+- [Date filter](filters/date_filter)
+
+### Lookup filters:
+
+Lookup filters use a dropdown style with a typeahead search. There are different
+sources of the values for the lookahead widget
+
+- [Choice filter](filters/choice_filter)
+- [Foreign key filter](filters/foreign_key_filter)
+- [API filter](filters/api_filter)
+- [Algolia filter](filters/algolia_filter)
+
+### Toggle based filters:
+
+Filters that can have one of two values
+
+- [Toggle filter](filters/toggle_filter)
+- [Boolean filter](filters/boolean_filter)
+
+## Building block filters - for creating your own
+### Base filter
 The base filter on which all other  filters are made - you will not need to use
 this directly
 
@@ -14,13 +41,8 @@ kwargs:
 - `label` - The label used for displaying the filter
 - `default_q_obj` - The q obj to use if no value is passed
 
-#### Filters based on the base filter
 
-- [Contains filter](filters/contains_filter.md)
-- [Exact filter](filters/exact_filter.md)
-
-### Range filters: 
-#### Comparable Filter
+### Comparable Filter
 The base filter that requires any data ranges it has a specialised `parse_value`
 function that gets the ranges out of the url arg passed
 
@@ -31,27 +53,11 @@ Kwargs:
   the client (ie `(\-?[0-9]+(?:\.[0-9]+)?)` for numbers. Notice how it is
   wrapped in parenthesis
 
-#### Filters based on the comparable filter
+### Toggle filter
 
-- [Numeric filter](filters/numeric_filter.md)
-- [Date filter](filters/date_filter.md)
+See [toggle filter docs](filters/toggle_filter)
 
-### Lookup filters:
 
-Lookup filters use a dropdown style with a typeahead search. There are different
-sources of the values for the lookahead widget
-
-- [Choice filter](filters/choice_filter.md)
-- [Foreign key filter](filters/foreign_key_filter.md)
-- [API filter](filters/api_filter.md)
-- [Algolia filter](filters/algolia_filter.md)
-
-### Toggle based filters:
-
-Filters that can have one of two values
-
-- [Toggle filter](filters/toggle_filter.md)
-- [Boolean filter](filters/boolean_filter.md)
 
 ## Developing filters - Filter lifespan:
 

@@ -35,9 +35,9 @@
 
 - [`categoriseBy`](#user-content-categoriseby): *optional* An object that, if specified, will enable categorisation of the search results. The search results are categorised by a specific column/field and the categorisation is done naïvely in order.
 
-- [`toolbarFilters`](#user-content-toolbarfilters): *optional* An array (list) of filters to include in the toolbar. This should be an array of the filter's "internal references", and the filters will be displayed in the order specified.
+- [`toolbarFilters`](#user-content-toolbarfilters): *optional* The filters to include in the toolbar. See description for details.
 
-- [`sidebarFilters`](#user-content-sidebarfilters): *optional* An array (list) of filters to include in the sidebar. This should be an array of the filter's "internal references", and the filters will be displayed in the order specified.
+- [`sidebarFilters`](#user-content-sidebarfilters): *optional* The filters to include in the sidebar. See description for details.
 
 - [`config`](#user-content-config-1): *optional* An object that specifies extra config for the UI. The object itself and all keys are optional.
 
@@ -235,13 +235,29 @@ Object has the following shape:
 - `column`: The field/column on the result item to use as the value to track for changes
 - `display`: How to format that value for display. Specified in the exact same format as column config's `display` property.
 
-#### `toolbarFilters`
-
-*optional* An array (list) of filters to include in the toolbar. This should be an array of the filter's "internal references", and the filters will be displayed in the order specified.
-
 #### `sidebarFilters`
 
+*optional* The filters to include in the toolbar.
+
+This item can take two main forms: a simple string array or an array of objects.
+
+When the form is a string list, the list should be a list of filters' "internal references", and the filters will be displayed in the order specified.
+
+When a list of objects in included, the object signifies a collapsible area that includes a header and a list of filters as per above. The two formats may be mixed, so the `sidebarFilters` config prop can be a list of a string then an object and then a string and then an object. The UI won't look amazingly great but it *is* supported.
+
+The object has the following shape:
+
+- `title`: *required string* The title of the group, used in the header.
+- `defaultOpen`: *optional boolean*, default *false* Whether the group starts "open" on page load. The "open" state of a filter group is not stored in local storage like other settings in the app, so is not preserved between refreshes.
+- `filters`: *required string array* The list of filters to include in the group. The strings should match the "internal references" of the available filters.
+
+While including a "sub-object" inside the `filters` array of a filter group is probably supported by the system, the UI was not designed for this, so it will likely not work quite right. Don't do it.
+
+#### `toolbarFilters`
+
 *optional* An array (list) of filters to include in the sidebar. This should be an array of the filter's "internal references", and the filters will be displayed in the order specified.
+
+Technically the format as specified above in `sidebarFilters` is supported for the configuration. However, because the toolbar doesn't currently have a way to include disclosure sections, the filter list is flattened to a single level of filters.
 
 #### `config`
 

@@ -3,8 +3,6 @@
 Example of how to use the base filter:
 
 ```python
-from django.db.models import Q
-
 from cotidia.admin import filters as admin_filters
 from cotidia.admin.serializers import BaseDynamicListSerializer
 

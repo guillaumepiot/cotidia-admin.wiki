@@ -30,3 +30,19 @@ class SearchProvider:
         )
     }
 ```
+
+```python
+from django.db.models import Q
+
+from cotidia.admin import filters as admin_filters
+
+
+class SearchProvider:
+    override_filters = {
+            "show_incomplete": admin_filters.ToggleFilter(
+                field_name="status",
+                true_value=Q(status="INCOMPLETE"),
+                default_q_obj=~Q(status="INCOMPLETE"),
+            )
+        }
+```

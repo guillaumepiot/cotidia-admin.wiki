@@ -16,6 +16,8 @@ filter, so for now we should use default_q_object to get a on/off behaviour
 
 
 ```python
+from django.db.models import Q
+
 from cotidia.admin import filters as admin_filters
 
 

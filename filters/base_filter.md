@@ -11,6 +11,10 @@ from cotidia.admin.serializers import BaseDynamicListSerializer
 
 class MyModelSerializer(BaseDynamicListSerializer):
 
+    class Meta:
+        model = MyModel
+        fields = "__all__"
+
     class SearchProvider:
         filters = ["occurrence__uuid"]
         toolbar_filters = ["occurrence__uuid"]

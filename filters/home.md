@@ -1,5 +1,7 @@
 ## Pre-made filters
 
+### Base filter
+- [Base filter](filters/base_filter)
 
 ### Filters based on the base filter
 - [Contains filter](filters/contains_filter)

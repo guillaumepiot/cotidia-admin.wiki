@@ -136,6 +136,9 @@ Set which column we should use to order the list if no order information is pass
 
 E.g.: `default_order_by = 'start_date'`
 
+### ignore_stored_config
+If this set it to True, then no data will be stored in application data
+
 ### `display_field`
 
 - Type: `string`
@@ -249,6 +252,7 @@ class SearchProvider:
     - `sum`
 
 ## UI settings
+
 
 ### `default_columns`
 

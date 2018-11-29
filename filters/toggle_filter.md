@@ -42,7 +42,7 @@ from cotidia.admin import filters as admin_filters
 class SearchProvider:
     filters = ["show_incomplete"]
     toolbar_filters = ["show_incomplete"]
-   sidebar_filters = ["show_incomplete"]
+    sidebar_filters = ["show_incomplete"]
     override_filters = {
             "show_incomplete": admin_filters.ToggleFilter(
                 field_name="show_incomplete",

@@ -16,11 +16,14 @@ filter, so for now we should use default_q_object to get a on/off behaviour
 
 
 ```python
+from cotidia.admin import filters as admin_filters
+
+
 class SearchProvider:
     override_filters = {
         'client_is_friendly': admin_filters.ToggleFilter(
             field_name="is_friendly",
-            true_value=Q(description__icontains="friendly")
+            true_value=Q(description__icontains="friendly"),
             default_q_obj=Q(description__icontains="angry")
         )
     }

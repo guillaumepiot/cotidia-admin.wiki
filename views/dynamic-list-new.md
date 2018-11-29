@@ -136,8 +136,11 @@ Set which column we should use to order the list if no order information is pass
 
 E.g.: `default_order_by = 'start_date'`
 
-### ignore_stored_config
-If this set it to True, then no data will be stored in application data
+### `ignore_stored_config`
+
+-Type: `boolean`
+
+If this set it to True, then no filters will be stored in the app_data this is useful for when you do not want the filters to be carried over to the next view (ie using a default filter in the url)
 
 ### `display_field`
 

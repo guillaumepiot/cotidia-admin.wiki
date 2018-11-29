@@ -31,6 +31,8 @@ class SearchProvider:
     }
 ```
 
+Using negative filtering:
+
 ```python
 from django.db.models import Q
 

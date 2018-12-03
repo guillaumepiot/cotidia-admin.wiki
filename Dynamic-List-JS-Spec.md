@@ -247,6 +247,7 @@ When a list of objects in included, the object signifies a collapsible area that
 
 The object has the following shape:
 
+- `name`: *required string* The "internal" name given to the filter group. This can be anything you want, but should be unique as it refers to a single filter group specifically. This is only used internally to identify groups and for nothing else.
 - `title`: *required string* The title of the group, used in the header.
 - `defaultOpen`: *optional boolean*, default *false* Whether the group starts "open" on page load. The "open" state of a filter group is not stored in local storage like other settings in the app, so is not preserved between refreshes.
 - `filters`: *required string array* The list of filters to include in the group. The strings should match the "internal references" of the available filters.

@@ -124,3 +124,15 @@ class ExampleDetail(AdminDetailView):
         )
         return fieldsets
 ```
+
+## URL rule
+
+The detail url view can support both ID and UUID as primary lookup. In order for this to work, we must have a non-restrictive (e.g. regex) url path so both an `int` and `uuid` can be passed. The detail view will then handle logic of figuring out which one to use.
+
+Example:
+
+```python
+urlpatterns = [
+   path("<pk>", InvoiceDetail.as_view(), name="invoice-detail"),
+]
+```

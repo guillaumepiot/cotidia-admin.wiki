@@ -76,7 +76,7 @@ The following are recommended:
 
 If this is specified and has at least one item, each search result will have a checkbox next to it to allow for multiple selection.
 
-Additionally, if `detailURL` (above) is *not* set, clicking anywhere in the row will also select the item.
+Additionally, if detail url/modal is *not* enabled, clicking anywhere in the row will also select the item.
 
 Each batch action object should follow the following structure:
 
@@ -333,11 +333,12 @@ The configuration object for the "map" results mode. Definition:
 
 ### Example JS config
 
+This is probably out of date, but it may help.
+
 ```js
 {
     authToken: '184a578daa474379a5a8e86ba553f879',
     endpoint: '/api/products/search',
-    detailURL: '/admin/person/list/:id',
     batchActions: [
         {
             action: 'match',
@@ -437,7 +438,11 @@ The configuration object for the "map" results mode. Definition:
     config: {
         dateFormat: 'MMMM D, YYYY', // American
         sidebarStartsShown: true,
-    }
+        detailConfig: {
+            mode: 'url',
+            urlField: '_detail_url',
+        },
+    },
 }
 ```
 

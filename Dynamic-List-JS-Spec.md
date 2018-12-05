@@ -277,9 +277,12 @@ Possible properties:
     - `value`: If style is 'string', it is the string with which to separate list items (e.g. `', '`), if style is 'element' it is the HTML element to use to wrap each list item (e.g. `'div'` or `'p'`).
     - `props`: If style is 'element' you can also specify props to add to the HTML element wrapper (e.g. `{ className: 'something-here' }`)
 - `sidebarStartsShown`: Whether the dynamic list should launch with the filter sidebar already showing (if, it would be able to be shown in the first place).
-- `detailURLField`: The field on result items that defines the URL that clicking the row, list item or map marker will redirect the user to.
-    - If this config value is not specified or is `null`, the items will not be clickable.
-    - If the value that this resolves to on an individual item is `null` or the field is not present on the item, or is the empty string (`''`), the item will not be clickable (or in the case of CSS making the item appear clickable that I can't override, clicking it will have no effect).
+- `detailConfig`: An object that represents whether the items in table and map mode can be clicked on to show more detail. If this is not provided, no items will be clickable for detail (though they may still be clickable to select for batch actions).
+    - `mode`: What detail mode to use: `'url'` or `'modal'`. In `url` mode, `urlField` is a required extra object property, in `modal` mode, `modalComponentReference` is a required extra property (and `modalComponentProps` is an optional extra property).
+    - `urlField`: *required if* `mode` is `'url'` - A *string* that refers to the field on result items that defines the URL that clicking the row, list item or map marker will redirect the user to.
+        - If the value that this resolves to on an individual item is `null` or the field is not present on the item, or is the empty string (`''`), the item will not be clickable (or in the case of CSS making the item appear clickable that I can't override, clicking it will have no effect).
+    - `modalComponentReference`: *required if* `mode` is `'modal'` - A *string* that refers to the property of the browser's `window` object on which to find the actual component to use inside the modal. For example, if your component can be found on `window.MyBestComponent`, this property should be `'MyBestComponent'`. Sorry you can't just pass the reference directly in, but redux.
+    - `modalComponentProps`: *optional*, only used if `mode` is `'modal'` - An *object* whose entries will be passed as props to the component referenced in `modalComponentReference`. In addition to the entries in this object, the item as clicked in the UI will be passed as the `item` prop (and overrides any `item` key in this object).
 
 #### `listFields`
 

@@ -150,7 +150,7 @@ This key's value should be in the form of a ["suggest configuration object"](#us
 
 #### `ignoreStoredConfig`
 
-*optional* An boolean value (which defaults to `false` if not present) that specified whether the remembered configuration should not be used for this view (and, by extension, any changes to the configuration should not be persisted).
+*optional* A boolean value (which defaults to `false` if not present) that specified whether the remembered configuration should not be used for this view (and, by extension, any changes to the configuration should not be persisted).
 
 #### `columnConfiguration`
 
@@ -283,6 +283,8 @@ Possible properties:
         - If the value that this resolves to on an individual item is `null` or the field is not present on the item, or is the empty string (`''`), the item will not be clickable (or in the case of CSS making the item appear clickable that I can't override, clicking it will have no effect).
     - `modalComponentReference`: *required if* `mode` is `'modal'` - A *string* that refers to the property of the browser's `window` object on which to find the actual component to use inside the modal. For example, if your component can be found on `window.MyBestComponent`, this property should be `'MyBestComponent'`. Sorry you can't just pass the reference directly in, but redux.
     - `modalComponentProps`: *optional*, only used if `mode` is `'modal'` - An *object* whose entries will be passed as props to the component referenced in `modalComponentReference`. In addition to the entries in this object, the item as clicked in the UI will be passed as the `item` prop (and overrides any `item` key in this object).
+- `filterTagBarVisible`: *boolean* Whether the filter tag bar is shown. Defaults to `false`.
+- `searchVisible`: *boolean* Whether the search box is shown. Default to `true`. If there is a filter suggest configuration, the search box will not be shown as the filter suggest box is in its place. You'd likely want to enable the filter tag bar in this case.
 
 #### `listFields`
 

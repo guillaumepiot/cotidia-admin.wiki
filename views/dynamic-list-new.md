@@ -521,6 +521,16 @@ global_actions = [
 ]
 ```
 
+Example function template:
+
+```javascript
+function (data, queryString) {
+  window.open("{% url 'callsheet-admin:finance-export-csv' %}" + queryString)
+}
+```
+
+> A function that returns a URL. The function takes the data object and the current filter setup as a query string. Using the query string is useful to reload the data with the same parameters in another view.
+
 ### `ignore_stored_config`
 
 Instruct the dynamic list module to ignore currently stored config in local storage. Essentially reset to its original state.

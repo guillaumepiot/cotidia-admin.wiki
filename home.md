@@ -6,9 +6,8 @@ The UI is using Sixteen for styling, although a dedicate set of styles is create
 
 ## Admin views
 
-- [List view](views/list)
-- [Dynamic List View](views/dynamic-list-new)
-    - [Dynamic List Filters](filters/home)
+- [List View](views/dynamic-list-new)
+    - [Filters](filters/home)
 - [Detail view](views/detail)
 - [Add view](views/add)
 - [Update view](views/update)
@@ -17,6 +16,7 @@ The UI is using Sixteen for styling, although a dedicate set of styles is create
 
 Deprecated:
 
+- [List view](views/list)
 - [Dynamic List View V1](views/dynamic-list)
 
 ## Templates

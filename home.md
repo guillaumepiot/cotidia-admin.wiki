@@ -7,14 +7,17 @@ The UI is using Sixteen for styling, although a dedicate set of styles is create
 ## Admin views
 
 - [List view](views/list)
-- [Dynamic List View](views/dynamic-list)
-- [New Dynamic List View](views/dynamic-list-new)
-- [New Dynamic List Filters](filters/home)
+- [Dynamic List View](views/dynamic-list-new)
+    - [Dynamic List Filters](filters/home)
 - [Detail view](views/detail)
 - [Add view](views/add)
 - [Update view](views/update)
 - [Delete view](views/delete)
 - [Export view (CSV/PDF)](views/export)
+
+Deprecated:
+
+- [Dynamic List View V1](views/dynamic-list)
 
 ## Templates
 

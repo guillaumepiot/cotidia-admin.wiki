@@ -25,16 +25,18 @@ TODO: Auto definition
 
 ## Create an admin serializer for your model
 
-Inherits from `cotidia.admin.serializers.BaseDynamicListSerializer`:
+Declare a custom serializer for your model to specify the list options (columns, filters, etc...).
 
 ```python
-class ExampleAdminSerializer(BaseDynamicListSerializer):
+from django.contrib.auth.models import Group
+
+from cotidia.admin.serializers import BaseDynamicListSerializer
+
+
+class GroupAdminSerializer(BaseDynamicListSerializer):
     class Meta:
-        model = Model
-        exclude = [
-            "uuid",
-            "name"
-        ]
+        model = Group
+        exclude = ["id"]
 
     class SearchProvider:
         display_field = "name"

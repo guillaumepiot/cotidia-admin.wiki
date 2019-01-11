@@ -1,4 +1,6 @@
-# URLs
+## List view
+
+## URLs
 
 To include the generic admin dashboard in a project, you must include the following urls to your project:
 
@@ -15,9 +17,9 @@ url(
 
 You will also need to ensure you have the up to date admin installed. Once you have included the URLS you will be able to access the dynamic admin search at `/your/defined/url/list-object/:call_me_hand_tone2:content_type_id`
 
-# Serialisers
+## Serialisers
 
-## Auto definition
+### Auto definition
 
 TODO: Auto definition
 
@@ -39,7 +41,7 @@ class ExampleAdminSerializer(BaseDynamicListSerializer):
         filters = "__all__"
 ```
 
-## Declare your own serializer for the model
+### Declare your own serializer for the model
 
 You can declare against the model which serializer to use:
 
@@ -53,7 +55,7 @@ class DeclaredSerializerModel(BaseModel):
         admin_serializer = 'app.serializers.DeclaredModelSerializer'
 ```
 
-## Define a custom serializer in the urls
+### Define a custom serializer in the urls
 
 If you need to create your own serializer in another location, yo uwill need to create a custom url view for it:
 

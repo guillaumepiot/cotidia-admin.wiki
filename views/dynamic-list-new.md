@@ -175,6 +175,17 @@ class SearchProvider:
 
 A list of filters can be found [here](dynamic-list-view-filters)
 
+### `general_query_fields`
+
+A list of fields to be query against for the general search.
+
+Example:
+
+```python
+class SearchProvider:
+        general_query_fields = ["name"]
+```
+
 ### `field_representation`
 
 A field representation is a way of specifying various properties about how a field is displayed in the dynamic admin. A default field representation is generated but may be overriden in the search provider.

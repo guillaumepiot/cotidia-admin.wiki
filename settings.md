@@ -64,3 +64,15 @@ ADMIN_GLOBAL_SEARCH = [
     {"model": "course.Occurrence", "fields": ["course__title"]},
 ]
 ```
+
+### `ADMIN_SITE_LOGO`
+
+*Default:* `None`
+
+Provide a path for a logo to display instead of the site name text.
+
+### `ADMIN_SHOW_BRANDING`
+
+*Default:* `True`
+
+Show the Cotidia.Connect branding.

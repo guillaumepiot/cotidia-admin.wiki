@@ -44,7 +44,7 @@ Deprecated:
 
 ## Settings
 
-- `ADMIN_MENU_DEFINITION` *(default: {})*: specify a list of application in the order to appear in the menu
+- [View settings](settings)
 
 ## Signals
 

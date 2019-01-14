@@ -575,6 +575,35 @@ Options:
 - `6` Saturday
 - `7` Sunday
 
+### `allowed_results_modes`
+
+List the type of display we want to allow.
+
+Example:
+
+```python
+allowed_results_modes = ["table", "list"]
+```
+
+### `default_results_mode`
+
+Which display to show by default.
+
+```python
+default_results_mode = "list"
+```
+
+### `default_results_mode`
+
+Which field to display on each list item corner.
+
+```python
+        list_fields = {
+            "left": {"top": "name", "bottom": "tags"},
+            "right": {"top": "latest_job_verbal", "bottom": "jobs_link"},
+        }
+```
+
 ## Custom methods
 
 ### `get_queryset`

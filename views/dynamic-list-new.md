@@ -579,10 +579,40 @@ Options:
 
 List the type of display we want to allow.
 
+Available modes are:
+
+- table
+- list
+- map
+
+
 Example:
 
 ```python
-allowed_results_modes = ["table", "list"]
+allowed_results_modes = ["table", "list", "map"]
+```
+
+Example with map:
+
+```python
+allowed_results_modes = ["table", "list", "map"]
+        default_results_mode = "list"
+        list_fields = {
+            "left": {"top": "name", "bottom": "address"},
+            "right": {"top": "dob", "bottom": ""},
+        }
+        default_per_page = 10000  # Show "most" results on the map
+        map_configuration = {
+            "defaultCoords": [
+                {"lat": 57.3165865, "lng": -13.4594233},
+                {"lat": 50.3232307, "lng": 5.0124407},
+            ],
+            "marker": {
+                "labelField": "name",
+                "foregroundField": "marker_foreground_color",
+                "backgroundField": "marker_background_color",
+            },
+        }
 ```
 
 ### `default_results_mode`

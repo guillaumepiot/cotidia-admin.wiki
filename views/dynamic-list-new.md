@@ -54,7 +54,7 @@ from cotidia.core.models import BaseModel
 
 class DeclaredSerializerModel(BaseModel):
     class SearchProvider:
-        admin_serializer = 'app.serializers.DeclaredModelSerializer'
+        dynamic_list_serializer = 'app.serializers.DeclaredModelSerializer'
 ```
 
 ### Define a custom serializer in the urls

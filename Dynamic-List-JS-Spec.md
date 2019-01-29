@@ -283,6 +283,11 @@ Possible properties:
         - If the value that this resolves to on an individual item is `null` or the field is not present on the item, or is the empty string (`''`), the item will not be clickable (or in the case of CSS making the item appear clickable that I can't override, clicking it will have no effect).
     - `modalComponentReference`: *required if* `mode` is `'modal'` - A *string* that refers to the property of the browser's `window` object on which to find the actual component to use inside the modal. For example, if your component can be found on `window.MyBestComponent`, this property should be `'MyBestComponent'`. Sorry you can't just pass the reference directly in, but redux.
     - `modalComponentProps`: *optional*, only used if `mode` is `'modal'` - An *object* whose entries will be passed as props to the component referenced in `modalComponentReference`. In addition to the entries in this object, the item as clicked in the UI will be passed as the `item` prop (and overrides any `item` key in this object).
+    - `modalConfiguration`: *optional*, only used if `mode` is `'modal'` - An *object* whose entries control the actual hosting modal. Currently available options are:
+        - `padded`: *boolean, optional* Whether to pad the modal's body, defaults to `false`.
+        - `size`: *string, optional* One of the modal sizes:
+            - `'full-width'` (default)
+            - Others I can't remember right now, see sixteen/Cotidia UI. If you want a no-size-specific modal, just use `'default'` or similar.
 - `filterTagBarVisible`: *boolean* Whether the filter tag bar is shown. Defaults to `false`.
 - `searchVisible`: *boolean* Whether the search box is shown. Default to `true`. If there is a filter suggest configuration, the search box will not be shown as the filter suggest box is in its place. You'd likely want to enable the filter tag bar in this case.
 

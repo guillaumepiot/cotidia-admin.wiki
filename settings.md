@@ -65,6 +65,8 @@ ADMIN_GLOBAL_SEARCH = [
 ]
 ```
 
+Display value: by default it will use `model.__str__()` method but you can create your own. It needs to be called `model.search_repr()` and will automatically get used if it exists.
+
 ### `ADMIN_SITE_LOGO`
 
 *Default:* `None`
